@@ -1,0 +1,151 @@
+{
+  "home": {
+    "hero": {
+      "eyebrow": "Récit à la une",
+      "category": "Carnet de vol",
+      "title": "L'heure d'avant le vent",
+      "lead": "Sur la crête, à l'aube, l'air décide encore du genre de journée qu'il fera. Un décollage calme, un long vol plané, et les petites décisions qui gardent un vol doux.",
+      "cta": "Explorer les récits",
+      "readTime": "8 min de lecture",
+      "imageAlt": "Une aile de parapente au-dessus de crêtes de pins brumeuses à l'aube, avec une lumière chaude à l'horizon."
+    },
+    "rail": {
+      "stories": {
+        "eyebrow": "Lire",
+        "title": "Récits d'altitude"
+      },
+      "events": {
+        "eyebrow": "Rencontrer",
+        "title": "Rassemblements à rejoindre"
+      },
+      "athletes": {
+        "eyebrow": "Portraits",
+        "title": "Visages du vol"
+      },
+      "videos": {
+        "eyebrow": "Regarder",
+        "title": "Courts métrages"
+      }
+    },
+    "stories": {
+      "thermals": {
+        "title": "La fenêtre de quatre heures",
+        "category": "Carnet de vol",
+        "readTime": "7 min de lecture",
+        "alt": "Une aile de parapente au-dessus de dunes côtières dans une lumière dorée.",
+        "excerpt": "Pourquoi les premières thermiques de la journée valent le réveil matinal, et comment lire une vallée encore endormie.",
+        "body": "Une thermique ne se trouve pas, elle s'accepte. Avant le lever du soleil, la vallée n'est qu'une couche froide, et la première bulle d'air chaud arrive sans prévenir : un frémissement dans l'aile, puis un virage qui tient enfin. Nous avons attendu sur le décollage nord, les suspentes triées, en regardant la brume descendre comme une eau qui cherche un drain. À 06 h 12, nous étions au-dessus de la ligne de crête, et la journée entière s'ouvrait."
+      },
+      "delta": {
+        "title": "Lire une rivière à 900 mètres",
+        "category": "Navigation",
+        "readTime": "5 min de lecture",
+        "alt": "Chenaux turquoise et bancs de sédiments ocre formant un delta au crépuscule.",
+        "excerpt": "Bancs de sable, chenaux et ponts forment une carte que l'on peut mémoriser depuis l'air, si l'on sait quoi regarder.",
+        "body": "Vu de haut, une rivière cesse d'être une ligne et devient une décision. Les bancs larges et pâles sont peu profonds et lents ; l'eau sombre est profonde et garde sa forme. Nous nous sommes entraînés à nommer trois repères avant chaque virage : un pont, une confluence, un coude qui accroche la lumière. Au troisième passage, la carte était dans nos têtes plutôt que sur nos genoux, et le retour était simplement le chenal le plus large vers l'ouest."
+      },
+      "murmuration": {
+        "title": "Ce que sait un vol d'étourneaux",
+        "category": "Air",
+        "readTime": "6 min de lecture",
+        "alt": "Un vol dense d'étourneaux ondule au-dessus de zones humides sous un ciel pâle.",
+        "excerpt": "Les étourneaux n'ont pas de chef. Ils ont une règle : rester proche, garder l'espace, imiter son voisin.",
+        "body": "La forme change avant qu'on l'entende. Un oiseau tourne, puis le virage se propage dans le vol comme une main qui frôle un tissu. Personne ne commande ; chaque oiseau surveille quelques voisins et copie le plus petit mouvement. Nous avons passé une heure au sol à essayer de prédire le pli suivant et nous en avons réussi deux sur dix. Le vol ne se donne pas en spectacle. Il résout un problème que nous ne pouvons qu'observer."
+      },
+      "ridge": {
+        "title": "Le vent de crête, lentement",
+        "category": "Technique",
+        "readTime": "8 min de lecture",
+        "alt": "Un petit planeur blanc glisse au-dessus de crêtes boisées avec de la brume dans les vallées.",
+        "excerpt": "Un long passage bas le long d'une crête boisée enseigne la patience plus vite que n'importe quel briefing.",
+        "body": "Le vent de crête récompense le pilote qui arrive tôt et repart tard. La bande d'air ascendant est étroite, parfois moins large qu'une route, et les arbres en dessous la rendent plus étroite encore. Nous avons parcouru le même kilomètre six fois, chaque passage un peu plus haut et un peu plus silencieux. La leçon ne portait pas sur la vitesse. Elle portait sur la tenue d'une ligne, sur le sol qui monte doucement, et sur la confiance que la crête serait encore là au passage suivant."
+      },
+      "summit": {
+        "title": "Heures de nuit, air calme",
+        "category": "Notes de terrain",
+        "readTime": "4 min de lecture",
+        "alt": "Une aile de deltaplane se détache sur un ciel étoilé au-dessus d'une lueur urbaine.",
+        "excerpt": "Voler après la nuit tomber est un autre sport : moins de repères, un air plus doux, et un horizon à croire sur parole.",
+        "body": "La nuit, les repères habituels disparaissent et les instruments deviennent des collègues plutôt que des secours. L'air est plus lisse, la radio plus silencieuse, et chaque lumière en dessous rappelle la distance réelle au sol. Nous avons gardé le vol court : une montée, un large virage, une approche. Le but n'était pas d'être courageux. C'était de laisser le ciel aussi calme que nous l'avions trouvé."
+      },
+      "cliffs": {
+        "title": "La côte aux premières lumières",
+        "category": "Reportage photo",
+        "readTime": "9 min de lecture",
+        "alt": "Falaises maritimes et vagues turquoise vues d'un avion léger, oiseaux marins à proximité.",
+        "excerpt": "Six images d'un seul matin au-dessus des falaises, quand l'eau hésitait encore sur sa couleur.",
+        "body": "La côte change de caractère tous les quelques centaines de mètres. Une plage devient une paroi, la paroi devient un stack, et le stack retient un anneau d'eau blanche qui ne se répète jamais tout à fait. Nous avons fait un tour avec le soleil encore derrière la pointe et regardé la ligne d'ombre glisser sur la baie. Six images plus tard, la lumière avait gagné, l'eau était devenue verte, et le matin était terminé."
+      }
+    },
+    "athletes": {
+      "nour": {
+        "name": "Nour Belkacem",
+        "discipline": "Parapente",
+        "country": "Tunisie",
+        "note": "Vole sur la crête de son club et enseigne la technique de décollage le week-end."
+      },
+      "ilan": {
+        "name": "Ilan Vasseur",
+        "discipline": "Vol à voile",
+        "country": "France",
+        "note": "Cherche l'onde dans les Alpes et note chaque montée dans un carnet."
+      },
+      "mira": {
+        "name": "Mira Okonkwo",
+        "discipline": "Voltige aérienne",
+        "country": "Nigeria",
+        "note": "Compose des programmes jugés autour de lignes fluides et de matins tôt."
+      },
+      "tomas": {
+        "name": "Tomás Ferrer",
+        "discipline": "Parachutisme",
+        "country": "Espagne",
+        "note": "Moniteur de voile qui pense que les atterrissages méritent autant de travail que les sorties."
+      },
+      "aline": {
+        "name": "Aline Rocher",
+        "discipline": "Course de drones",
+        "country": "Canada",
+        "note": "Assemble ses propres quads et court les portes dans un entrepôt reconverti."
+      }
+    },
+    "videos": {
+      "dawn-line": {
+        "title": "Ligne d'aube",
+        "category": "Vol à voile",
+        "duration": "0:42",
+        "alt": "Vue aérienne lente au-dessus de crêtes brumeuses au lever du soleil."
+      },
+      "ridge-run": {
+        "title": "Suivre la crête",
+        "category": "Parapente",
+        "duration": "1:18",
+        "alt": "Un planeur se détache au-dessus d'une crête boisée dans la lumière du matin."
+      },
+      "night-gates": {
+        "title": "Portes de nuit",
+        "category": "Course de drones",
+        "duration": "0:56",
+        "alt": "Une aile sur un ciel étoilé, au-dessus d'une lueur urbaine lointaine."
+      }
+    }
+  },
+  "rail": {
+    "previous": "Cartes précédentes",
+    "next": "Cartes suivantes",
+    "viewAll": "Tout voir",
+    "showLess": "Réduire",
+    "of": "sur"
+  },
+  "dialog": {
+    "close": "Fermer"
+  },
+  "story": {
+    "note": "Un récit de fiction écrit pour ce projet étudiant."
+  },
+  "video": {
+    "label": "Lecteur vidéo",
+    "unsupported": "Votre navigateur ne peut pas lire cette vidéo.",
+    "note": "Un court clip de synthèse réalisé pour ce projet."
+  }
+}

@@ -3,14 +3,14 @@ import en from './en.json';
 import fr from './fr.json';
 import ar from './ar.json';
 import { readStorage, writeStorage } from '../utils/storage';
-import { LANGUAGE_STORAGE_KEY, DEFAULT_LANGUAGE, RTL_LANGUAGES } from '../constants/i18nConfig';
 import {
-  SITE_ORIGIN,
+  LANGUAGE_STORAGE_KEY,
+  LEGACY_LANGUAGE_STORAGE_KEY,
+  DEFAULT_LANGUAGE,
+  RTL_LANGUAGES,
+} from '../constants/i18nConfig';
+import {
   SUPPORTED_LANGUAGES,
-  LANGUAGE_PATHS,
-  OPEN_GRAPH_LOCALES,
-  PAGE_META,
-  SOCIAL_IMAGE,
   buildLanguageUrl,
   isSupportedLanguage,
   languageFromPathname,
@@ -19,6 +19,22 @@ import {
 } from './languageRoutes';
 
 const dictionaries = { en, fr, ar };
+
+// Sprint translation parts: one file per sprint per language in src/i18n/parts/.
+const partModules = import.meta.glob('./parts/*.json', { eager: true });
+
+function mergeParts(language) {
+  const merged = {};
+  for (const [path, module] of Object.entries(partModules)) {
+    const match = path.match(/\/parts\/([^.]+)\.([a-z]{2})\.json$/);
+    if (!match) continue;
+    const [, , lang] = match;
+    if (lang !== language) continue;
+    const data = module?.default ?? module ?? {};
+    Object.assign(merged, data);
+  }
+  return merged;
+}
 
 /**
  * Language for the current browser location, plus the canonical URL to
@@ -37,50 +53,22 @@ export function resolveBrowserLanguage() {
     pathname,
     search,
     hash,
-    storedLanguage: readStorage(LANGUAGE_STORAGE_KEY),
+    storedLanguage:
+      readStorage(LANGUAGE_STORAGE_KEY) ?? readStorage(LEGACY_LANGUAGE_STORAGE_KEY),
     browserLanguage,
   });
 }
 
 const getValue = (dictionary, key) => key.split('.').reduce((value, part) => value?.[part], dictionary);
 
-/** Keeps the document's language, direction, title and metadata in step with the language. */
+/**
+ * Keeps the document language and direction in step with the interface.
+ * Titles, descriptions, canonicals and social tags belong to the route and
+ * are applied by src/lib/meta.js, so they can never disagree with the page.
+ */
 function applyDocumentLanguage(language, isRtl) {
-  const meta = PAGE_META[language];
-  const canonical = SITE_ORIGIN + LANGUAGE_PATHS[language];
-
   document.documentElement.lang = language;
   document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
-  document.title = meta.title;
-  document.querySelector('meta[name="description"]')?.setAttribute('content', meta.description);
-  document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonical);
-  document.querySelector('meta[property="og:url"]')?.setAttribute('content', canonical);
-  document.querySelector('meta[property="og:title"]')?.setAttribute('content', meta.title);
-  document.querySelector('meta[property="og:description"]')?.setAttribute('content', meta.description);
-  document.querySelector('meta[property="og:image"]')?.setAttribute('content', SOCIAL_IMAGE.url);
-  document.querySelector('meta[property="og:image:alt"]')?.setAttribute('content', meta.imageAlt);
-  document.querySelector('meta[property="og:locale"]')?.setAttribute('content', OPEN_GRAPH_LOCALES[language]);
-  document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', meta.title);
-  document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', meta.description);
-  document.querySelector('meta[name="twitter:image"]')?.setAttribute('content', SOCIAL_IMAGE.url);
-  document.querySelector('meta[name="twitter:image:alt"]')?.setAttribute('content', meta.imageAlt);
-
-  const alternateLocales = SUPPORTED_LANGUAGES
-    .filter((code) => code !== language)
-    .map((code) => OPEN_GRAPH_LOCALES[code]);
-  document.querySelectorAll('meta[property="og:locale:alternate"]').forEach((element, index) => {
-    element.setAttribute('content', alternateLocales[index] ?? '');
-  });
-
-  // Dynamic Arabic font stylesheet loading (the prerendered Arabic page already
-  // includes a static link with this id, so this only runs for client-side switches).
-  if (isRtl && !document.getElementById('arabic-font')) {
-    const link = document.createElement('link');
-    link.id = 'arabic-font';
-    link.rel = 'stylesheet';
-    link.href = 'https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap';
-    document.head.appendChild(link);
-  }
 }
 
 const I18nContext = createContext(null);
@@ -91,7 +79,10 @@ export function I18nProvider({ children, initialLanguage }) {
   const [language, setLanguageState] = useState(
     () => initialLanguage ?? resolveBrowserLanguage().language,
   );
-  const dictionary = dictionaries[language] || dictionaries.en;
+  const dictionary = useMemo(
+    () => ({ ...(dictionaries[language] || dictionaries.en), ...mergeParts(language) }),
+    [language],
+  );
   const isRtl = RTL_LANGUAGES.has(language);
 
   // A language switch is a real URL change (no page reload). The URL and the

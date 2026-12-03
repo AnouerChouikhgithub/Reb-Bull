@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import {
   LANGUAGE_PATHS,
   PAGE_META,
-  SOCIAL_IMAGE,
   SUPPORTED_LANGUAGES,
   buildLanguageUrl,
   languageFromPathname,
@@ -67,7 +66,6 @@ describe('language routes', () => {
       expect(PAGE_META[language].description.length).toBeGreaterThan(10);
       expect(PAGE_META[language].imageAlt.length).toBeGreaterThan(10);
     }
-    expect(SOCIAL_IMAGE.path).toBe('/og-image.png');
-    expect(SOCIAL_IMAGE.width / SOCIAL_IMAGE.height).toBeCloseTo(1200 / 630, 5);
+
   });
 });

@@ -1,0 +1,44 @@
+{
+  "gallery": {
+    "eyebrow": "Gallery",
+    "title": "Take your wings",
+    "intro": "Six aerial views about gaining height. Thumbnails load on demand, only the displayed image is mounted full size, and its neighbours are preloaded at the same size.",
+    "carousel": "Image carousel",
+    "previous": "Previous image",
+    "next": "Next image",
+    "showSlide": "Show image",
+    "creditNote": "Visuals created for this project — full credits in CREDITS.md.",
+    "slides": {
+      "thermals": {
+        "title": "Thermals",
+        "place": "Coastal dunes, golden hour",
+        "alt": "A paraglider wing glides above coastal sand dunes in late golden light."
+      },
+      "delta": {
+        "title": "Delta",
+        "place": "River mouth from above, dusk",
+        "alt": "Turquoise channels and ochre sediment banks form a river delta at dusk."
+      },
+      "murmuration": {
+        "title": "Murmuration",
+        "place": "Starlings over the wetlands",
+        "alt": "A dense flock of starlings ripples above flat wetlands under a pale blue sky."
+      },
+      "ridge": {
+        "title": "Ridgeline",
+        "place": "Sailplane above the forest",
+        "alt": "A small white sailplane glides over wooded ridges with morning mist in the valleys."
+      },
+      "summit": {
+        "title": "Night at altitude",
+        "place": "Hang glider under the stars",
+        "alt": "A hang glider wing is silhouetted against a star-filled night sky with a distant city glow on the horizon."
+      },
+      "cliffs": {
+        "title": "Cliffs",
+        "place": "Coastline from a light aircraft",
+        "alt": "Sea cliffs and breaking turquoise waves seen from a light aircraft, with seabirds flying nearby."
+      }
+    }
+  }
+}

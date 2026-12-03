@@ -1,12 +1,18 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { writeStorage } from '../utils/storage';
-import { STORAGE_KEYS, THEMES, DEFAULT_THEME } from '../constants/theme';
+import { readStorage, writeStorage } from '../utils/storage';
+import { STORAGE_KEYS, LEGACY_STORAGE_KEYS, THEMES, DEFAULT_THEME } from '../constants/theme';
 
 const ThemeContext = createContext(null);
 
 const getInitialTheme = () => {
   if (typeof document === 'undefined') return DEFAULT_THEME;
-  return document.documentElement.dataset.theme === THEMES.light ? THEMES.light : DEFAULT_THEME;
+  const theme = document.documentElement.dataset.theme === THEMES.light ? THEMES.light : DEFAULT_THEME;
+  // One-time migration from the portfolio-era key.
+  const legacy = readStorage(LEGACY_STORAGE_KEYS.theme);
+  if (legacy && !readStorage(STORAGE_KEYS.theme)) {
+    writeStorage(STORAGE_KEYS.theme, theme);
+  }
+  return theme;
 };
 
 const prefersReducedMotion = () => (
@@ -63,10 +69,14 @@ export function ThemeProvider({ children }) {
     }
 
     // The attribute flip must happen *inside* the transition callback so the
-    // captured "old" frame is the previous palette.
-    document.startViewTransition(() => {
+    // captured "old" frame is the previous palette. If the tab is hidden while
+    // the transition runs, the browser aborts it; settle both promises so the
+    // rejection is not reported as an uncaught error.
+    const transition = document.startViewTransition(() => {
       commit(next);
     });
+    transition.ready.catch(() => {});
+    transition.finished.catch(() => {});
   }, [commit, theme]);
 
   const value = useMemo(() => ({ theme, setTheme, toggleTheme }), [theme, toggleTheme]);

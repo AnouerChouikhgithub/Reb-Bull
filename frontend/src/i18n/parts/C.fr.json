@@ -1,0 +1,44 @@
+{
+  "gallery": {
+    "eyebrow": "Galerie",
+    "title": "Prends tes ailes",
+    "intro": "Six vues aériennes sur le fait de prendre de la hauteur. Les vignettes se chargent à la demande, seule l'image affichée est montée en grand et ses voisines sont préchargées à la même taille.",
+    "carousel": "Carrousel d'images",
+    "previous": "Image précédente",
+    "next": "Image suivante",
+    "showSlide": "Afficher l'image",
+    "creditNote": "Visuels créés pour ce projet — crédits détaillés dans CREDITS.md.",
+    "slides": {
+      "thermals": {
+        "title": "Thermiques",
+        "place": "Dunes côtières, heure dorée",
+        "alt": "Une voile de parapente plane au-dessus de dunes côtières dans la lumière dorée de fin de journée."
+      },
+      "delta": {
+        "title": "Delta",
+        "place": "Embouchure vue du ciel, crépuscule",
+        "alt": "Des chenaux turquoise et des bancs de sédiments ocre dessinent un delta au crépuscule."
+      },
+      "murmuration": {
+        "title": "Murmuration",
+        "place": "Étourneaux au-dessus des marais",
+        "alt": "Un vol dense d'étourneaux ondule au-dessus de marais plats sous un ciel bleu pâle."
+      },
+      "ridge": {
+        "title": "Ligne de crête",
+        "place": "Planeur au-dessus des forêts",
+        "alt": "Un petit planeur blanc glisse au-dessus de crêtes boisées et de brume matinale dans les vallées."
+      },
+      "summit": {
+        "title": "Nuit en altitude",
+        "place": "Aile delta sous les étoiles",
+        "alt": "La silhouette d'une aile delta se découpe devant un ciel nocturne étoilé, avec la lueur lointaine d'une ville à l'horizon."
+      },
+      "cliffs": {
+        "title": "Falaises",
+        "place": "Littoral vu d'un avion léger",
+        "alt": "Des falaises maritimes et des vagues turquoise vues d'un avion léger, des oiseaux de mer volant au premier plan."
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "sprintA": {
+    "header": {
+      "brand": "Prends tes ailes",
+      "brandHome": "Prends tes ailes — accueil",
+      "navLabel": "Navigation principale",
+      "navChallenge": "Le défi",
+      "navDisciplines": "Disciplines",
+      "navGallery": "Galerie",
+      "navEvents": "Événements",
+      "navContact": "Contact",
+      "navNotice": "Mentions",
+      "menuOpen": "Ouvrir le menu",
+      "searchOpen": "Rechercher sur le site",
+      "langLabel": "Choisir la langue",
+      "themeToLight": "Activer le thème clair",
+      "themeToDark": "Activer le thème sombre"
+    },
+    "menu": {
+      "title": "Menu",
+      "close": "Fermer le menu",
+      "navLabel": "Sections du site",
+      "appearance": "Apparence",
+      "note": "Projet étudiant non officiel pour la Nuit de l'Info."
+    },
+    "search": {
+      "title": "Rechercher",
+      "close": "Fermer la recherche",
+      "label": "Rechercher sur le site",
+      "placeholder": "Discipline, événement, section…",
+      "hint": "Recherchez parmi les sections, disciplines et événements.",
+      "resultsLabel": "Résultats",
+      "noResults": "Aucun résultat. Essayez un autre mot.",
+      "sections": "Sections",
+      "disciplines": "Disciplines",
+      "events": "Événements"
+    },
+    "hero": {
+      "eyebrow": "Nuit de l'Info · Projet étudiant",
+      "title": "Prends tes ailes",
+      "lead": "Vingt-quatre heures pour imaginer, construire et faire décoller une idée. Notre équipe relève le défi avec un site léger, accessible et entièrement fait maison.",
+      "fact1": "24 h pour créer",
+      "fact2": "3 langues, dont l'arabe",
+      "fact3": "Aucun visuel de marque réutilisé",
+      "cta": "À propos du projet"
+    },
+    "footer": {
+      "disclaimer": "Projet étudiant non officiel, non affilié à Red Bull",
+      "navLabel": "Navigation de pied de page",
+      "languageLabel": "Langue",
+      "noticeTitle": "Projet étudiant non officiel",
+      "notice": "Ce site est une participation étudiante indépendante au défi « Prends tes ailes » de la Nuit de l'Info. Il n'est ni affilié, ni approuvé, ni sponsorisé par Red Bull, les organisateurs de l'événement ou ses partenaires. Tous les visuels et textes sont originaux : aucun logo, photographie ou police de marque n'est utilisé.",
+      "madeBy": "Conçu et codé par une équipe étudiante pendant le défi.",
+      "linksLabel": "Liens du site",
+      "disclaimer": "Projet étudiant non officiel, non affilié à Red Bull",
+      "year": "Nuit de l'Info · 2026",
+      "backToTop": "Retour en haut"
+    }
+  }
+}

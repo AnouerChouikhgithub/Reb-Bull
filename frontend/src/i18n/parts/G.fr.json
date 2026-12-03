@@ -1,0 +1,97 @@
+{
+  "sprintG": {
+    "athletePortraitAlt": "Portrait de {name} en vol fictif au-dessus des crêtes.",
+    "storyFigureAlt": "Un vol fictif à l'aube au-dessus de la ligne de crête, utilisé comme figure dans l'article.",
+    "storyFigureCaption": "Une scène fictive créée pour ce projet étudiant.",
+    "event": {
+      "heroAlt": "Une scène fictive pour {title}."
+    },
+    "share": {
+      "title": "Partager cet article",
+      "copy": "Copier le lien",
+      "native": "Partager…",
+      "copied": "Lien copié",
+      "copyLabel": "Copier ce lien"
+    },
+    "chart": {
+      "title": "Une carrière en un regard",
+      "intro": "Podiums par saison pour {name}.",
+      "season": "Saison",
+      "podiums": "Podiums",
+      "caption": "Podiums par saison, 2021–2025.",
+      "note": "Résultats fictifs créés pour ce projet étudiant."
+    },
+    "contact": {
+      "privacyNote": "Votre nom et votre e-mail servent uniquement à répondre à ce message.",
+      "privacyLink": "Comment votre message est traité"
+    },
+    "searchGroups": {
+      "sections": "Section",
+      "disciplines": "Discipline",
+      "events": "Événement",
+      "story": "Reportage",
+      "athlete": "Athlète"
+    },
+    "storyAlt": {
+      "first-light-over-the-dunes": "Une aile de parapente au-dessus des dunes côtières aux premières lueurs.",
+      "the-quiet-line": "Un planeur au-dessus de crêtes boisées, avec de la brume dans les vallons.",
+      "one-breath-before-release": "Un parachutiste au-dessus de la côte dans la dernière lumière de l'après-midi.",
+      "gates-at-blue-hour": "Une porte de course éclairée sous un ciel bleu profond en début de soirée."
+    },
+    "stories": {
+      "thermals-over-the-ridge": {
+        "title": "Les thermiques au-dessus de la crête",
+        "standfirst": "Une matinée de poussière, d'oiseaux et de lecture des nuages, instruments rangés.",
+        "coverAlt": "Un parapente qui monte dans un thermique au-dessus d'une ligne de crête rocheuse.",
+        "body": {
+          "p1": "Nous avons laissé les instruments dans le sac. Un thermique s'annonce d'abord comme de la poussière soulevée sur un chemin, puis comme un cerf-volant d'hirondelles qui tourne au-dessus des pins.",
+          "p2": "L'aile a trouvé la bulle avant moi : un léger mou dans les freins, une dérive à droite, et le vario dans la poitrine plutôt que sur la barre.",
+          "p3": "La montée était assez lente pour regarder la vallée se réveiller. Un tracteur a traversé deux fois le même champ pendant que nous tournions dans le même cercle.",
+          "p4": "Les nuages sont la partie honnête du sport. Une base plate annonce une ascendance faible ; une base nette dit qu'elle est coupée d'en haut.",
+          "p5": "Nous avons atterri avant que la journée ne se renforce, plié à l'ombre, et noté trois signes : poussière, oiseaux, nuage. Aucun chiffre, aucune trace, et un meilleur vol."
+        }
+      },
+      "cliffs-at-first-light": {
+        "title": "La côte aux premières lueurs",
+        "standfirst": "Six images d'une seule matinée au-dessus des falaises, quand l'eau hésitait encore sur sa couleur.",
+        "coverAlt": "Des falaises marines et une eau turquoise vues d'un avion léger à l'aube.",
+        "body": {
+          "p1": "La côte change de caractère tous les quelques centaines de mètres : une plage devient une paroi, la paroi devient un stack, et le stack rassemble un anneau d'eau blanche.",
+          "p2": "Nous avons fait un tour alors que le soleil était encore derrière la pointe, et regardé la ligne d'ombre glisser sur la baie comme un rideau lent.",
+          "p3": "L'eau en dessous était grise sur une image et verte sur la suivante. Rien n'avait changé dans la mer ; seul l'angle avait changé.",
+          "p4": "Six images plus tard, la lumière avait gagné, l'eau était devenue turquoise et la matinée appartenait aux gens sur la plage.",
+          "p5": "Nous sommes rentrés au-dessus des mêmes falaises, désormais simples et lumineuses, et nous avons atterri avec du sable dans le sac et du sel sur l'objectif."
+        }
+      }
+    },
+    "privacy": {
+      "eyebrow": "Mentions légales",
+      "title": "Confidentialité, cookies et crédits",
+      "intro": "Ce que ce projet étudiant fait de votre nom et de votre e-mail, ce qu'il stocke dans votre navigateur, et qui l'a réalisé.",
+      "updated": "Dernière mise à jour le 3 décembre 2026",
+      "contactLink": "Ouvrir la page de contact",
+      "legalLabel": "Mentions légales et confidentialité",
+      "footerPrivacy": "Confidentialité et données",
+      "footerCookies": "Cookies",
+      "footerCredit": "Crédits",
+      "sections": {
+        "data": {
+          "title": "Le formulaire de contact",
+          "body": "Votre nom, votre e-mail, votre sujet et votre message sont envoyés à la fonction de contact du projet uniquement pour que l'équipe puisse répondre. Rien n'est ajouté à une liste de diffusion, vendu ou transmis à Red Bull ou à un partenaire d'événement. Les messages sont conservés pendant la durée du challenge, puis supprimés."
+        },
+        "cookies": {
+          "title": "Cookies et stockage du navigateur",
+          "body": "Aucun cookie d'analyse, de publicité ou tiers n'est déposé. Le site stocke deux valeurs dans votre navigateur : votre thème et votre langue. Elles ne quittent jamais l'appareil, et effacer les données du site les supprime."
+        },
+        "credit": {
+          "title": "Crédits et affiliation",
+          "body": "Une participation étudiante non officielle au défi Nuit de l'Info 2026. Tous les récits, personnes, événements et images sont fictifs et ont été créés pour ce projet. Ce site n'est ni affilié, ni approuvé, ni sponsorisé par Red Bull."
+        },
+        "contact": {
+          "title": "Questions sur vos données",
+          "body": "Passez par la page de contact et choisissez Le projet étudiant. Vous pouvez demander une copie d'un message envoyé, ou sa suppression."
+        }
+      }
+    }
+  }
+}

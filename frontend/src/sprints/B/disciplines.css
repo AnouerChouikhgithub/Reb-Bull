@@ -1,0 +1,116 @@
+/* Sprint B — disciplines catalogue. Logical properties keep the RTL build
+   mirrored without a second stylesheet. */
+
+.disciplines {
+    padding: clamp(3.5rem, 8vw, 6rem) 0;
+}
+
+.disciplines__header {
+    max-width: 46rem;
+    margin: 0 auto var(--space-6);
+    text-align: center;
+}
+
+.disciplines__eyebrow {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.disciplines__title {
+    margin-block-start: var(--space-3);
+    font-size: var(--text-h2);
+}
+
+.disciplines__intro {
+    margin-block-start: var(--space-3);
+    color: var(--muted);
+}
+
+.disciplines__filters {
+    display: flex;
+    justify-content: center;
+    margin-block-end: var(--space-6);
+}
+
+.disciplines__field,
+.events__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    font-size: var(--text-sm);
+    color: var(--muted);
+}
+
+.disciplines__field select {
+    min-height: 44px;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+}
+
+.disciplines__grid {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-4);
+}
+
+.discipline-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+    width: 100%;
+    height: 100%;
+    padding: var(--space-5);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    color: inherit;
+    text-align: start;
+    cursor: pointer;
+    transition:
+        border-color var(--transition),
+        background-color var(--transition),
+        transform var(--transition);
+}
+
+.discipline-card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-2px);
+}
+
+.discipline-card__level {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+}
+
+.discipline-card__name {
+    font-size: var(--text-lg);
+}
+
+.discipline-card__summary {
+    color: var(--muted);
+    font-size: var(--text-sm);
+}
+
+.disciplines__loading {
+    text-align: center;
+    color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .discipline-card:hover {
+        transform: none;
+    }
+}

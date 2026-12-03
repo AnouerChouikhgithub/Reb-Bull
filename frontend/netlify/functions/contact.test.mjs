@@ -21,7 +21,8 @@ function request(body, { method = 'POST', headers = {}, ip = `203.0.113.${++ipCo
 const validBody = {
   from_name: 'Anouer Chouikh',
   from_email: 'anouer@example.com',
-  phone: '+216 12 345 678',
+  category: 'field-notes',
+  subject: 'A question about the project',
   message: 'Hello from the test suite.',
 };
 
@@ -78,13 +79,17 @@ describe('contact function', () => {
     expect(await response.json()).toEqual({ ok: true });
   });
 
-  it('rejects invalid names, phones and oversized messages', async () => {
+  it('rejects invalid names, topics, subjects and oversized messages', async () => {
     for (const body of [
       { ...validBody, from_name: 'Anouer123' },
       { ...validBody, from_name: 'a'.repeat(201) },
-      { ...validBody, phone: '12' },
-      { ...validBody, message: 'x'.repeat(5001) },
       { ...validBody, from_email: 'invalid' },
+      { ...validBody, category: 'unknown-topic' },
+      { ...validBody, category: '' },
+      { ...validBody, subject: '' },
+      { ...validBody, subject: 'ab' },
+      { ...validBody, subject: 'x'.repeat(121) },
+      { ...validBody, message: 'x'.repeat(5001) },
     ]) {
       const response = await handler(request(body));
       expect(response.status, JSON.stringify(body).slice(0, 80)).toBe(400);

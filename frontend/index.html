@@ -1,80 +1,74 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="description" content="Anouer Chouikh — Engineering & Innovation Portfolio" />
-    <title>Anouer — Engineering & Innovation Portfolio</title>
-    <link rel="canonical" href="https://anouer-chouikh.netlify.app/en/" />
-    <link rel="alternate" hreflang="en" href="https://anouer-chouikh.netlify.app/en/" />
-    <link rel="alternate" hreflang="fr" href="https://anouer-chouikh.netlify.app/fr/" />
-    <link rel="alternate" hreflang="ar" href="https://anouer-chouikh.netlify.app/ar/" />
-    <link rel="alternate" hreflang="x-default" href="https://anouer-chouikh.netlify.app/en/" />
+
+    <title>Prends tes ailes — Nuit de l'Info</title>
+    <meta
+      name="description"
+      content="Prends tes ailes — an unofficial student entry for the Nuit de l'Info about flight, people and gatherings in the air."
+    />
+    <link rel="canonical" href="/en/" />
+    <link rel="alternate" hreflang="en" href="/en/" />
+    <link rel="alternate" hreflang="fr" href="/fr/" />
+    <link rel="alternate" hreflang="ar" href="/ar/" />
+    <link rel="alternate" hreflang="x-default" href="/en/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Prends tes ailes" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="/en/" />
+    <meta property="og:title" content="Prends tes ailes — Nuit de l'Info" />
+    <meta property="og:description" content="Flight notes, athletes and gatherings — a fictional airfield built for a student challenge." />
+    <meta property="og:image" content="/og-cover.jpg" />
+    <meta property="og:image:alt" content="A paraglider wing above a dawn ridge line." />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Prends tes ailes — Nuit de l'Info" />
+    <meta name="twitter:description" content="Flight notes, athletes and gatherings — a fictional airfield built for a student challenge." />
+    <meta name="twitter:image" content="/og-cover.jpg" />
+    <meta name="twitter:image:alt" content="A paraglider wing above a dawn ridge line." />
+
+    <meta name="theme-color" content="#0b1426" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <link rel="apple-touch-icon" href="/og-cover.jpg" />
+
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/archivo-black-latin.woff2"
+      crossorigin
+    />
+
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
     <script>
       (() => {
         try {
-          const savedTheme = localStorage.getItem('portfolio-theme');
-          document.documentElement.dataset.theme = savedTheme === 'light' ? 'light' : 'dark';
+          const saved = localStorage.getItem('prendstesailes-theme')
+            || localStorage.getItem('portfolio-theme');
+          document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark';
         } catch {
           document.documentElement.dataset.theme = 'dark';
         }
-      })();
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Preload the Arabic face up front when the visitor is Arabic-first,
-         so the Cairo swap does not cause a layout shift after hydration. -->
-    <script>
-      (() => {
         try {
-          const params = new URLSearchParams(window.location.search);
-          const stored = localStorage.getItem('portfolio-language');
-          const browser = (navigator.language || 'en').slice(0, 2);
-          const lang = params.get('lang') || stored || browser;
-          if (lang === 'ar') {
-            const link = document.createElement('link');
-            link.rel = 'preload';
-            link.as = 'style';
-            link.href = 'https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap';
-            link.onload = () => { link.rel = 'stylesheet'; };
-            document.head.appendChild(link);
-          }
+          const match = /^\/(en|fr|ar)(\/|$)/.exec(window.location.pathname);
+          const language = match ? match[1] : 'en';
+          document.documentElement.lang = language;
+          document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
         } catch {
-          /* storage / navigator access denied — nothing to preload */
+          // keep the English defaults
         }
       })();
     </script>
-    <!-- Non-blocking: media="print" keeps the stylesheet off the critical path;
-         onload applies it. <noscript> below covers visitors without JavaScript. -->
+
     <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
-      media="print"
-      onload="this.media='all'"
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B1426'/%3E%3Cpath d='M16 24C12.6 21.4 8.6 20.4 4 21.2c3.7-4.4 8.1-5.8 13-4.2M16 24c3.4-2.6 7.4-3.6 12-2.8-3.7-4.4-8.1-5.8-13-4.2' fill='none' stroke='%23F5A524' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='9' r='2.2' fill='%236ED6C9'/%3E%3C/svg%3E"
     />
-    <link rel="icon" href="/AnouerChouikhLogo.ico" />
-    <link rel="preload" as="image" href="/me2-main.webp" type="image/webp" fetchpriority="high" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Anouer Chouikh" />
-    <meta property="og:title" content="Anouer — Engineering & Innovation Portfolio" />
-    <meta property="og:description" content="Anouer Chouikh — Engineering & Innovation Portfolio" />
-    <meta property="og:url" content="https://anouer-chouikh.netlify.app/en/" />
-    <meta property="og:image" content="https://anouer-chouikh.netlify.app/og-image.png" />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Anouer Chouikh portfolio homepage" />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:locale:alternate" content="fr_FR" />
-    <meta property="og:locale:alternate" content="ar_AR" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Anouer — Engineering &amp; Innovation Portfolio" />
-    <meta name="twitter:description" content="Anouer Chouikh — Engineering &amp; Innovation Portfolio" />
-    <meta name="twitter:image" content="https://anouer-chouikh.netlify.app/og-image.png" />
-    <meta name="twitter:image:alt" content="Anouer Chouikh portfolio homepage" />
-    <noscript>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" />
-    </noscript>
   </head>
   <body>
     <div id="root"></div>

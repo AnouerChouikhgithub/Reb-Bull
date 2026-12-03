@@ -1,0 +1,197 @@
+{
+  "sprintF": {
+    "nav": {
+      "home": "Home",
+      "stories": "Field notes",
+      "athletes": "Athletes",
+      "search": "Search",
+      "contact": "Contact"
+    },
+    "common": {
+      "minutes": "min read",
+      "loading": "Loading…",
+      "home": "Back to home",
+      "fictional": "All people, places and events on this site are fictional.",
+      "notFoundTitle": "This page is not in the logbook",
+      "notFoundBody": "The link may be old, or the page may never have been filed.",
+      "notFoundAction": "Back to the homepage"
+    },
+    "story": {
+      "eyebrow": "Field notes",
+      "progressLabel": "Reading progress",
+      "published": "Published",
+      "athleteLink": "Meet the athlete",
+      "relatedTitle": "More like this",
+      "relatedIntro": "Three more notes from the same air."
+    },
+    "athlete": {
+      "eyebrow": "People",
+      "factDiscipline": "Discipline",
+      "factCountry": "Country",
+      "factBase": "Based in",
+      "factSince": "Flying since",
+      "railTitle": "Field notes",
+      "railIntro": "Stories from this pilot's airspace.",
+      "fictionalNote": "Fictional athlete created for this student project."
+    },
+    "contact": {
+      "eyebrow": "Contact",
+      "title": "Talk to the field desk",
+      "intro": "A question about a story, a flight or the project itself? Choose a topic, read the short answer, then write to the student team.",
+      "unofficialLabel": "Unofficial student project — not affiliated with Red Bull.",
+      "unofficialBody": "Your message goes to the student team behind this site. It is never sent to Red Bull, to an event organiser or to a partner.",
+      "chooserLabel": "What is your message about?",
+      "chooserHint": "Pick one topic to filter the short answers. The form keeps the same choice, and you can change it there.",
+      "clearChoice": "Show all topics",
+      "faqTitle": "Short answers",
+      "faqIntro": "Two answers per topic. Pick a topic above to narrow them down.",
+      "formTitle": "Send a message",
+      "categories": {
+        "field-notes": {
+          "label": "Stories & field notes",
+          "description": "Corrections, story ideas, reuse."
+        },
+        "flights": {
+          "label": "Flights & safety",
+          "description": "Training paths, conditions, gear."
+        },
+        "events": {
+          "label": "Events & community",
+          "description": "Attending, volunteering, access."
+        },
+        "project": {
+          "label": "The student project",
+          "description": "Who we are, sources, credits."
+        }
+      },
+      "faq": {
+        "field-notes": {
+          "suggest": {
+            "q": "Can I suggest a story?",
+            "a": "Yes. Tell us the place, the discipline and why it matters in one or two sentences. We read every suggestion, though we cannot promise coverage."
+          },
+          "reuse": {
+            "q": "Can I reuse an article or a visual?",
+            "a": "The text and visuals were made for this student project. Ask first and say where they would appear; we usually agree to non-commercial use with credit."
+          }
+        },
+        "flights": {
+          "training": {
+            "q": "Do you offer flight training?",
+            "a": "No. This is an editorial student project, not a flight school. For lessons, contact a certified school near you."
+          },
+          "safety": {
+            "q": "Can you tell me if conditions are safe to fly?",
+            "a": "No. We do not make go/no-go decisions. The flights in our stories are fictional; real decisions belong to qualified instructors and pilots."
+          }
+        },
+        "events": {
+          "attend": {
+            "q": "Can I attend the events on this site?",
+            "a": "The events are fictional examples made for the challenge. There is no venue and nothing to book."
+          },
+          "volunteer": {
+            "q": "Can I join the team or volunteer?",
+            "a": "This build is a closed student entry. You can still use the project topic to send feedback or ask a question."
+          }
+        },
+        "project": {
+          "who": {
+            "q": "Who receives my message?",
+            "a": "The student team behind this unofficial entry. Messages are not forwarded to Red Bull or to any event organiser."
+          },
+          "official": {
+            "q": "Is this an official Red Bull site?",
+            "a": "No. It is an independent student project for the Nuit de l'Info challenge, not affiliated with, endorsed by or sponsored by Red Bull."
+          }
+        }
+      }
+    },
+    "countries": {
+      "tn": "Tunisia",
+      "fr": "France",
+      "ng": "Nigeria"
+    },
+    "stories": {
+      "first-light-over-the-dunes": {
+        "title": "First light over the dunes",
+        "standfirst": "A borrowed wing, a coastal launch and the hour when the air finally goes still.",
+        "body": {
+          "p1": "The dunes are still cold when the first wing is laid out on the sand. Lina checks the lines twice, not because anything looks wrong, but because the ritual makes the wait bearable.",
+          "p2": "At this hour the wind has not decided what it wants to be. It slides along the ridge, lifts a handful of sand, then disappears. Everyone watches the grass on the crest.",
+          "p3": "When it settles, the launch takes four steps. The wing fills, the sand falls away, and the coastline opens below like a map that has been folded for years.",
+          "p4": "There is no engine to cover the silence. Only the fabric above, the hiss of air, and the small corrections that keep the flight level.",
+          "p5": "Forty minutes later, the beach is warm and the day belongs to other people. The wing is packed, the logbook signed, and the morning already feels borrowed from somewhere else."
+        }
+      },
+      "the-quiet-line": {
+        "title": "The quiet line",
+        "standfirst": "No engine, no hurry: reading a ridge line from the cockpit of a sailplane.",
+        "body": {
+          "p1": "A sailplane does not climb because the pilot is brave. It climbs because the air is doing something the instruments can only hint at.",
+          "p2": "Milo traces the ridge with one hand on the stick and the other resting on the trim. The variometer gives a thin, patient tone.",
+          "p3": "Below, the forest is a dark rug with seams of mist. Above, the sky offers no obvious door. The trick is to stay curious without chasing every suggestion.",
+          "p4": "The good line is rarely the dramatic one. It is the slow, steady lift that lets you keep the field within reach and the afternoon in front of you.",
+          "p5": "When the tone fades, he turns away without regret. The landing is not a failure; it is the last line of the same sentence."
+        }
+      },
+      "one-breath-before-release": {
+        "title": "One breath before release",
+        "standfirst": "Inside the last thirty seconds before the door opens.",
+        "body": {
+          "p1": "The cabin is louder than anyone expects. Everyone has their own way of listening: straps, engine, the tap of a glove against a knee.",
+          "p2": "The door opens and the world becomes a bright rectangle. The first jumper leaves without ceremony. Then the second. Then the air is yours.",
+          "p3": "There is no time for a speech. One breath, a nod to the instructor, and the step that turns a familiar body into a falling one.",
+          "p4": "Freefall is not empty. It is full of small tasks: altitude, heading, the shape of your arms, the face of the person beside you.",
+          "p5": "The canopy opens with a sound like a held note released. The ground stops rushing and starts waiting, and the last part of the flight is quiet enough to think."
+        }
+      },
+      "gates-at-blue-hour": {
+        "title": "Gates at blue hour",
+        "standfirst": "An empty car park becomes a race course when the light drops.",
+        "body": {
+          "p1": "The course is built from plastic gates and tape. By daylight it looks like a temporary mistake. At blue hour, with the LEDs on, it looks like a small city.",
+          "p2": "Aya walks the line once, then again, counting the turns out loud. The fastest route is not always the shortest one; it is the one she can repeat.",
+          "p3": "The first heat is cautious. The second is not. The quadcopter cuts the gate, banks hard and disappears behind a stack of tyres.",
+          "p4": "On the monitor, the world tilts and spins. On the ground, nobody moves. The race is decided in the small gap between seeing and reacting.",
+          "p5": "When the final buzzer goes, the car park returns to being a car park. The gates are stacked, the batteries counted, and the night is already being re-flown in conversation."
+        }
+      }
+    },
+    "athletes": {
+      "lina-sarraf": {
+        "name": "Lina Sarraf",
+        "intro": "Lina flies a paraglider out of Sousse and teaches newcomers to read the wind before they touch the lines.",
+        "base": "Sousse, Tunisia"
+      },
+      "milo-varenne": {
+        "name": "Milo Varenne",
+        "intro": "Milo has spent more hours in a sailplane than in a car, and still describes every flight as a lesson in patience.",
+        "base": "Saint-Auban, France"
+      },
+      "aya-okonkwo": {
+        "name": "Aya Okonkwo",
+        "intro": "Aya builds and races small quadcopters, and treats every empty car park as a possible course.",
+        "base": "Lagos, Nigeria"
+      }
+    },
+    "search": {
+      "eyebrow": "Archive",
+      "title": "Search the field notes",
+      "intro": "Stories and people from this fictional airfield. The index is a small static file, loaded only when you open this page.",
+      "label": "Search by keyword",
+      "placeholder": "dunes, glide, night…",
+      "loading": "Loading the index…",
+      "error": "The index could not be loaded. Check your connection and try again.",
+      "queryEcho": "Results for",
+      "countOne": "1 result",
+      "countMany": "results",
+      "empty": "Nothing matches that search.",
+      "emptyHint": "Try a discipline, a place or a shorter word.",
+      "clear": "Clear search",
+      "typeStory": "Story",
+      "typeAthlete": "Athlete",
+      "hint": "Type a word to search. Try “dunes”, “glide” or “Lina”."
+    }
+  }
+}

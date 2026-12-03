@@ -13,17 +13,9 @@
 
 import { DEFAULT_LANGUAGE } from '../constants/i18nConfig.js';
 
-export const SITE_ORIGIN = 'https://anouer-chouikh.netlify.app';
+export const SITE_ORIGIN = '';
 
 export const SUPPORTED_LANGUAGES = ['en', 'fr', 'ar'];
-
-export const SOCIAL_IMAGE = {
-  path: '/og-image.png',
-  url: `${SITE_ORIGIN}/og-image.png`,
-  width: 1200,
-  height: 630,
-  type: 'image/png',
-};
 
 export const LANGUAGE_PATHS = {
   en: '/en/',
@@ -39,19 +31,19 @@ export const OPEN_GRAPH_LOCALES = {
 
 export const PAGE_META = {
   en: {
-    title: 'Anouer — Engineering & Innovation Portfolio',
-    description: 'Anouer Chouikh — Engineering & Innovation Portfolio',
-    imageAlt: 'Anouer Chouikh portfolio homepage',
+    title: 'Prends tes ailes',
+    description: 'Student entry — Nuit de l\'Info',
+    imageAlt: 'Prends tes ailes',
   },
   fr: {
-    title: "Anouer — Portfolio d'ingénierie et d'innovation",
-    description: "Anouer Chouikh — Portfolio d'ingénierie et d'innovation",
-    imageAlt: "Page d'accueil du portfolio d'Anouer Chouikh",
+    title: 'Prends tes ailes',
+    description: 'Participation etudiante — Nuit de l\'Info',
+    imageAlt: 'Prends tes ailes',
   },
   ar: {
-    title: 'أنور شويخ — معرض هندسة وابتكار',
-    description: 'أنور شويخ — معرض هندسة وابتكار',
-    imageAlt: 'الصفحة الرئيسية لمعرض أنور شويخ',
+    title: 'Prends tes ailes',
+    description: 'مشاركة طالب — Nuit de l\'Info',
+    imageAlt: 'Prends tes ailes',
   },
 };
 

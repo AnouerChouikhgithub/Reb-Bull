@@ -1,0 +1,237 @@
+{
+  "sprintD": {
+    "eyebrow": "Events",
+    "title": "Go where the air moves",
+    "intro": "A small, fictional calendar of meet-ups, open days and races. Every event here was invented for this student project.",
+    "tabsLabel": "Event timeframe",
+    "tabs": {
+      "upcoming": "Upcoming",
+      "past": "Past"
+    },
+    "filtersLabel": "Filter events",
+    "disciplineLegend": "Discipline",
+    "cityLegend": "City",
+    "whenLegend": "When",
+    "allDisciplines": "All disciplines",
+    "allCities": "All cities",
+    "clearFilters": "Clear filters",
+    "resultsCount": "{count} events shown",
+    "resultsCountOne": "1 event shown",
+    "resultsNone": "No events match these filters",
+    "emptyTitle": "Nothing matches those filters",
+    "emptyBody": "Try another city or discipline, or clear the filters to see the whole calendar.",
+    "timeframe": {
+      "all": "All dates",
+      "next30": "Next 30 days",
+      "next90": "Next 90 days",
+      "last30": "Last 30 days",
+      "last90": "Last 90 days"
+    },
+    "status": {
+      "announced": "Tickets soon",
+      "tickets": "Tickets on sale",
+      "sold-out": "Sold out",
+      "replay": "Replay available"
+    },
+    "cities": {
+      "annecy": "Annecy",
+      "dubai": "Dubai",
+      "las-vegas": "Las Vegas",
+      "empuriabrava": "Empuriabrava",
+      "saint-auban": "Saint-Auban",
+      "tokyo": "Tokyo"
+    },
+    "disciplines": {
+      "all": "All disciplines",
+      "paragliding": "Paragliding",
+      "paramotor": "Paramotor",
+      "aerobatics": "Aerobatics",
+      "skydiving": "Skydiving",
+      "gliding": "Gliding",
+      "drone-racing": "Drone racing"
+    },
+    "events": {
+      "spring-wing-festival": {
+        "title": "Spring Wing Festival",
+        "description": "Two days of free-flight demos, beginner workshops and sunset landings beside the lake.",
+        "info": "Demo flights run all afternoon on the south slope. The beginner workshop starts at 10:00 and the sunset briefing at 18:30."
+      },
+      "night-flight-challenge": {
+        "title": "Night Flight Challenge",
+        "description": "A lit navigation course flown after dusk, with ground crews and timed gates.",
+        "info": "Briefing at 20:00, first launch at 21:00. The gates stay lit for the whole window and ground crews reset the course between runs."
+      },
+      "aerobatics-open": {
+        "title": "Aerobatics Open",
+        "description": "Judged sequences and freestyle runs from licensed pilots over the desert.",
+        "info": "The box opens at 10:00 with judged sequences first. Freestyle starts after 14:00 and a public judging talk follows the last run."
+      },
+      "skydive-weekend": {
+        "title": "Skydive Weekend",
+        "description": "Coached jumps, canopy workshops and a long-table dinner at the drop zone.",
+        "info": "Loads start at 09:00 and run until sunset. Canopy workshops are on the hour and dinner is served at the drop zone cafe."
+      },
+      "glide-and-learn": {
+        "title": "Glide and Learn",
+        "description": "Club open day with simulator sessions, short flights and weather talks.",
+        "info": "Simulator slots run every 20 minutes from 10:00, with short instructional flights whenever the ridge works."
+      },
+      "drone-arena-cup": {
+        "title": "Drone Arena Cup",
+        "description": "Indoor FPV racing with qualifying heats and a floodlit final.",
+        "info": "Doors at 11:30, qualifying from 12:00, final at 17:00. The simulator corner stays open all day."
+      },
+      "lake-line-soar": {
+        "title": "Lake Line Soar",
+        "description": "A single-task distance run along the lake ridge, followed by a community picnic.",
+        "info": "Task briefing at 09:30 and the window opens at 10:00. The picnic starts when the last pilot lands."
+      },
+      "desert-gate-sprint": {
+        "title": "Desert Gate Sprint",
+        "description": "Short, timed gate runs over open sand with a novice-friendly briefing.",
+        "info": "Scrutineering from 09:00 and the first run at 10:00. Each pilot gets three timed passes."
+      },
+      "canyon-air-show": {
+        "title": "Canyon Air Show",
+        "description": "A late-season display of formation passes and solo sequences above the canyon rim.",
+        "info": "Gates at 11:00 and displays from 12:00. The final formation pass closes the show at 15:00."
+      },
+      "thermal-cup": {
+        "title": "Thermal Cup",
+        "description": "A club-level thermal race with a short task and a debrief over coffee.",
+        "info": "Grid at 08:30 and launch at 09:00. The debrief follows the last landing in the clubhouse."
+      }
+    },
+    "eventPage": {
+      "back": "All events",
+      "kicker": "Fictional event",
+      "demoNote": "Demo only: this student prototype makes no booking, payment or email.",
+      "tabsLabel": "Event details",
+      "info": "Info",
+      "rules": "Rules",
+      "faq": "FAQ",
+      "infoHeading": "What happens",
+      "rulesHeading": "Rules on the day",
+      "faqHeading": "Questions",
+      "relatedHeading": "Related stories",
+      "readTime": "{minutes} min read",
+      "notFound": "This event could not be found."
+    },
+    "actions": {
+      "announced": "Get a reminder",
+      "tickets": "Get tickets",
+      "sold-out": "Join the waitlist",
+      "replay": "Watch the replay"
+    },
+    "rules": {
+      "paragliding": {
+        "intro": "Free-flight events follow the site brief and the local airspace rules.",
+        "r1": "Check in at the briefing tent before you unpack.",
+        "r2": "Fly the marked ridge line; there is no landing in the picnic area.",
+        "r3": "Yield to tandem and school wings, and keep 50 m from other pilots."
+      },
+      "paramotor": {
+        "intro": "Powered events run under the launch marshal's call.",
+        "r1": "No launch without a helmet check and a radio on the event channel.",
+        "r2": "Hold the marked altitude band over the course.",
+        "r3": "Land only in the designated strip, with the engine off past the cone."
+      },
+      "aerobatics": {
+        "intro": "Display pilots fly a published box and a fixed sequence.",
+        "r1": "Brief at 09:30; no take-off before the box is open.",
+        "r2": "Stay inside the hard deck and the lateral limits.",
+        "r3": "Abort the sequence if the crowd-line marshal waves you off."
+      },
+      "skydiving": {
+        "intro": "Jumps run on the drop zone's own safety rules.",
+        "r1": "Have your gear checked by a coach before every load.",
+        "r2": "Follow the canopy pattern and the landing order.",
+        "r3": "No low turns below 300 m."
+      },
+      "gliding": {
+        "intro": "Club flying follows the winch and aerotow brief.",
+        "r1": "Sign the launch sheet before you rig.",
+        "r2": "Give way to aircraft on final and to the winch cable.",
+        "r3": "No ridge running below the marked safe height."
+      },
+      "drone-racing": {
+        "intro": "Arena rules keep pilots and spectators apart.",
+        "r1": "Bind and test in the pit area only.",
+        "r2": "Fly the gates in order; a missed gate costs a lap.",
+        "r3": "Land immediately on the marshal's whistle."
+      }
+    },
+    "faq": {
+      "paragliding": {
+        "q1": "Can I try flying without experience?",
+        "a1": "Yes: beginner workshops and tandem flights are offered, weather permitting.",
+        "q2": "What should I bring?",
+        "a2": "Windproof layers, water and shoes you can walk in. We provide the wing and helmet."
+      },
+      "paramotor": {
+        "q1": "Do I need a licence?",
+        "a1": "Yes for the timed course; passenger rides are flown by licensed pilots.",
+        "q2": "When is the best time to watch?",
+        "a2": "An hour after dusk, when the gates are lit and the air is calm."
+      },
+      "aerobatics": {
+        "q1": "Is the show suitable for children?",
+        "a1": "Yes. The loudest runs are announced, and the viewing area is set back from the box.",
+        "q2": "Can I meet the pilots?",
+        "a2": "Pilots come to the crowd line after the last display, around 15:30."
+      },
+      "skydiving": {
+        "q1": "Can spectators watch?",
+        "a1": "Yes, from the terrace. Landing patterns are called over the speakers.",
+        "q2": "Do I need my own gear?",
+        "a2": "No. Coaches lend canopies and rigs for the workshop jumps."
+      },
+      "gliding": {
+        "q1": "Are short flights available?",
+        "a1": "Instructional flights are offered between simulator sessions, if the ridge works.",
+        "q2": "Is the clubhouse open?",
+        "a2": "All day, with coffee, weather charts and a quiet room for briefings."
+      },
+      "drone-racing": {
+        "q1": "Can beginners try?",
+        "a1": "Yes: the simulator corner is free and a coach sets you up.",
+        "q2": "Are there seats?",
+        "a2": "Bleachers run along the long side, with the pit area behind glass."
+      }
+    },
+    "stories": {
+      "ridge-reading": {
+        "title": "Reading a valley before launch",
+        "excerpt": "Three wind signs to check before you clip in, from the flag to the water."
+      },
+      "pack-light": {
+        "title": "Packing a wing in a crosswind",
+        "excerpt": "A calmer, faster fold for days when the grass will not stay still."
+      },
+      "night-lines": {
+        "title": "Night lines over the dunes",
+        "excerpt": "What it takes to light a four-kilometre course without a single dark gate."
+      },
+      "fair-judging": {
+        "title": "Judging a sequence fairly",
+        "excerpt": "How three judges score the same figure and still disagree."
+      },
+      "calm-box": {
+        "title": "The calm before the box",
+        "excerpt": "A pilot's minute-by-minute routine before the first figure."
+      },
+      "canopy-first": {
+        "title": "Your first canopy briefing",
+        "excerpt": "The five calls that keep a busy landing area calm."
+      },
+      "thermals": {
+        "title": "Thermals without instruments",
+        "excerpt": "Reading dust, birds and the shape of a cloud."
+      },
+      "gate-tuning": {
+        "title": "Tuning a quad for tight gates",
+        "excerpt": "Small changes to rates that make a 180 feel like a 90."
+      }
+    }
+  }
+}

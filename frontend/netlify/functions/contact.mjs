@@ -1,7 +1,6 @@
 import {
   VALIDATION,
-  isValidPhoneNumber,
-  normalizePhoneNumber,
+  isContactCategory,
 } from "../../src/constants/formValidation.js";
 
 const JSON_HEADERS = {
@@ -159,7 +158,7 @@ export default async (req) => {
   const body = parsed.body;
   if (!isPlainObject(body)) return json({ error: "Invalid JSON" }, 400);
 
-  const { from_name, from_email, phone, message, website } = body;
+  const { from_name, from_email, category, subject, message, website } = body;
 
   // Honeypot: bots fill this, humans never see it.
   if (website) return json({ ok: true });
@@ -167,15 +166,17 @@ export default async (req) => {
   if (
     !isString(from_name)
     || !isString(from_email)
+    || !isString(category)
+    || !isString(subject)
     || !isString(message)
-    || (phone !== undefined && !isString(phone))
   ) {
     return json({ error: "Invalid fields" }, 400);
   }
 
   const name = from_name.trim();
   const email = from_email.trim();
-  const phoneNumber = normalizePhoneNumber(phone);
+  const topic = category.trim();
+  const subjectLine = subject.trim();
   const msg = message.trim();
 
   if (
@@ -185,7 +186,10 @@ export default async (req) => {
     || !email
     || email.length > VALIDATION.maxEmailLength
     || !VALIDATION.emailPattern.test(email)
-    || (phoneNumber && !isValidPhoneNumber(phoneNumber))
+    || !isContactCategory(topic)
+    || !subjectLine
+    || subjectLine.length < VALIDATION.minSubjectLength
+    || subjectLine.length > VALIDATION.maxSubjectLength
     || !msg
     || msg.length > VALIDATION.maxMessageLength
   ) {
@@ -217,7 +221,8 @@ export default async (req) => {
         template_params: {
           from_name: name,
           from_email: email,
-          phone: phoneNumber || "N/A",
+          category: topic,
+          subject: subjectLine,
           message: msg,
         },
       }),

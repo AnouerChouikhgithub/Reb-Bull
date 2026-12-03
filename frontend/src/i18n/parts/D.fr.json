@@ -1,0 +1,237 @@
+{
+  "sprintD": {
+    "eyebrow": "Événements",
+    "title": "Là où l'air bouge",
+    "intro": "Un petit calendrier fictif de rencontres, de portes ouvertes et de courses. Chaque événement a été inventé pour ce projet étudiant.",
+    "tabsLabel": "Période des événements",
+    "tabs": {
+      "upcoming": "À venir",
+      "past": "Passés"
+    },
+    "filtersLabel": "Filtrer les événements",
+    "disciplineLegend": "Discipline",
+    "cityLegend": "Ville",
+    "whenLegend": "Quand",
+    "allDisciplines": "Toutes les disciplines",
+    "allCities": "Toutes les villes",
+    "clearFilters": "Effacer les filtres",
+    "resultsCount": "{count} événements affichés",
+    "resultsCountOne": "1 événement affiché",
+    "resultsNone": "Aucun événement ne correspond à ces filtres",
+    "emptyTitle": "Aucun résultat pour ces filtres",
+    "emptyBody": "Essayez une autre ville ou une autre discipline, ou effacez les filtres pour voir tout le calendrier.",
+    "timeframe": {
+      "all": "Toutes les dates",
+      "next30": "30 prochains jours",
+      "next90": "90 prochains jours",
+      "last30": "30 derniers jours",
+      "last90": "90 derniers jours"
+    },
+    "status": {
+      "announced": "Billets bientôt",
+      "tickets": "Billets en vente",
+      "sold-out": "Complet",
+      "replay": "Rediffusion disponible"
+    },
+    "cities": {
+      "annecy": "Annecy",
+      "dubai": "Dubaï",
+      "las-vegas": "Las Vegas",
+      "empuriabrava": "Empuriabrava",
+      "saint-auban": "Saint-Auban",
+      "tokyo": "Tokyo"
+    },
+    "disciplines": {
+      "all": "Toutes les disciplines",
+      "paragliding": "Parapente",
+      "paramotor": "Paramoteur",
+      "aerobatics": "Acrobatie aérienne",
+      "skydiving": "Chute libre",
+      "gliding": "Vol à voile",
+      "drone-racing": "Course de drones"
+    },
+    "events": {
+      "spring-wing-festival": {
+        "title": "Festival des ailes du printemps",
+        "description": "Deux jours de démonstrations de vol libre, d'ateliers pour débutants et d'atterrissages au coucher du soleil au bord du lac.",
+        "info": "Les vols de démonstration se succèdent tout l'après-midi sur le versant sud. L'atelier débutants commence à 10 h et le briefing du coucher du soleil à 18 h 30."
+      },
+      "night-flight-challenge": {
+        "title": "Défi du vol de nuit",
+        "description": "Un parcours de navigation éclairé, volé après la tombée de la nuit, avec équipes au sol et portes chronométrées.",
+        "info": "Briefing à 20 h, premier décollage à 21 h. Les portes restent éclairées pendant toute la fenêtre et les équipes au sol réinitialisent le parcours entre les passages."
+      },
+      "aerobatics-open": {
+        "title": "Open d'acrobatie aérienne",
+        "description": "Des enchaînements jugés et des vols libres de pilotes brevetés au-dessus du désert.",
+        "info": "Le box ouvre à 10 h avec les enchaînements jugés. Le freestyle commence après 14 h et une présentation publique du jugement suit le dernier passage."
+      },
+      "skydive-weekend": {
+        "title": "Week-end de chute libre",
+        "description": "Des sauts encadrés, des ateliers de pilotage sous voile et un dîner en table longue à la zone de saut.",
+        "info": "Les rotations commencent à 9 h et se poursuivent jusqu'au coucher du soleil. Les ateliers sous voile ont lieu à chaque heure et le dîner est servi au café de la zone."
+      },
+      "glide-and-learn": {
+        "title": "Vol à voile découverte",
+        "description": "Journée portes ouvertes du club avec simulateur, vols courts et causeries sur la météo.",
+        "info": "Les créneaux simulateur sont proposés toutes les 20 minutes à partir de 10 h, avec de courts vols d'instruction dès que la crête fonctionne."
+      },
+      "drone-arena-cup": {
+        "title": "Coupe de l'arène de drones",
+        "description": "Des courses FPV en salle, avec séries qualificatives et une finale sous les projecteurs.",
+        "info": "Ouverture des portes à 11 h 30, qualifications à 12 h, finale à 17 h. Le coin simulateur reste ouvert toute la journée."
+      },
+      "lake-line-soar": {
+        "title": "Vol de ligne au-dessus du lac",
+        "description": "Une épreuve de distance en une seule tâche le long de la crête du lac, suivie d'un pique-nique communautaire.",
+        "info": "Briefing de tâche à 9 h 30 et ouverture de la fenêtre à 10 h. Le pique-nique commence à l'atterrissage du dernier pilote."
+      },
+      "desert-gate-sprint": {
+        "title": "Sprint des portes du désert",
+        "description": "Des passages de portes courts et chronométrés au-dessus du sable, avec un briefing adapté aux débutants.",
+        "info": "Vérifications à partir de 9 h et premier passage à 10 h. Chaque pilote dispose de trois passages chronométrés."
+      },
+      "canyon-air-show": {
+        "title": "Meeting aérien du canyon",
+        "description": "Un meeting de fin de saison avec des passages en formation et des enchaînements solo au-dessus du canyon.",
+        "info": "Ouverture à 11 h et présentations à partir de 12 h. Le dernier passage en formation clôt le meeting à 15 h."
+      },
+      "thermal-cup": {
+        "title": "Coupe des pompes",
+        "description": "Une course de pompes au niveau du club, avec une tâche courte et un débriefing autour d'un café.",
+        "info": "Mise en grille à 8 h 30 et décollage à 9 h. Le débriefing suit le dernier atterrissage au club-house."
+      }
+    },
+    "eventPage": {
+      "back": "Tous les événements",
+      "kicker": "Événement fictif",
+      "demoNote": "Démonstration uniquement : ce prototype étudiant ne réalise aucune réservation, aucun paiement et aucun envoi d'e-mail.",
+      "tabsLabel": "Détails de l'événement",
+      "info": "Infos",
+      "rules": "Règles",
+      "faq": "FAQ",
+      "infoHeading": "Au programme",
+      "rulesHeading": "Règles du jour",
+      "faqHeading": "Questions",
+      "relatedHeading": "Articles liés",
+      "readTime": "{minutes} min de lecture",
+      "notFound": "Cet événement est introuvable."
+    },
+    "actions": {
+      "announced": "Recevoir un rappel",
+      "tickets": "Prendre des billets",
+      "sold-out": "Rejoindre la liste d'attente",
+      "replay": "Voir la rediffusion"
+    },
+    "rules": {
+      "paragliding": {
+        "intro": "Les événements de vol libre suivent le briefing du site et les règles de l'espace aérien local.",
+        "r1": "Présentez-vous à la tente de briefing avant de déballer votre aile.",
+        "r2": "Volez sur la ligne de crête balisée ; l'atterrissage dans la zone de pique-nique est interdit.",
+        "r3": "Laissez la priorité aux voiles biplaces et écoles, et gardez 50 m des autres pilotes."
+      },
+      "paramotor": {
+        "intro": "Les événements motorisés se déroulent sous les ordres du chef de piste.",
+        "r1": "Pas de décollage sans contrôle du casque et radio sur le canal de l'événement.",
+        "r2": "Tenez la bande d'altitude balisée au-dessus du parcours.",
+        "r3": "Atterrissez uniquement dans la bande prévue, moteur coupé après le cône."
+      },
+      "aerobatics": {
+        "intro": "Les pilotes de présentation volent dans un box publié et un enchaînement fixe.",
+        "r1": "Briefing à 9 h 30 ; pas de décollage avant l'ouverture du box.",
+        "r2": "Restez sous le plafond dur et dans les limites latérales.",
+        "r3": "Interrompez l'enchaînement si le commissaire de la ligne de public vous le signale."
+      },
+      "skydiving": {
+        "intro": "Les sauts suivent les règles de sécurité propres à la zone de saut.",
+        "r1": "Faites vérifier votre équipement par un moniteur avant chaque rotation.",
+        "r2": "Respectez le circuit sous voile et l'ordre d'atterrissage.",
+        "r3": "Pas de virages bas sous 300 m."
+      },
+      "gliding": {
+        "intro": "Le vol club suit le briefing treuil et remorquage.",
+        "r1": "Signez la feuille de décollage avant de monter l'appareil.",
+        "r2": "Laissez la priorité aux appareils en finale et au câble du treuil.",
+        "r3": "Pas de vol de crête sous la hauteur de sécurité balisée."
+      },
+      "drone-racing": {
+        "intro": "Les règles de l'arène séparent les pilotes du public.",
+        "r1": "Appairage et tests uniquement dans la zone des stands.",
+        "r2": "Passez les portes dans l'ordre ; une porte manquée coûte un tour.",
+        "r3": "Atterrissez immédiatement au coup de sifflet du commissaire."
+      }
+    },
+    "faq": {
+      "paragliding": {
+        "q1": "Puis-je voler sans expérience ?",
+        "a1": "Oui : des ateliers débutants et des vols biplaces sont proposés, si la météo le permet.",
+        "q2": "Que faut-il apporter ?",
+        "a2": "Des couches coupe-vent, de l'eau et des chaussures pour marcher. Nous fournissons l'aile et le casque."
+      },
+      "paramotor": {
+        "q1": "Faut-il une licence ?",
+        "a1": "Oui pour le parcours chronométré ; les vols passagers sont assurés par des pilotes brevetés.",
+        "q2": "Quel est le meilleur moment pour regarder ?",
+        "a2": "Une heure après le crépuscule, quand les portes sont éclairées et l'air calme."
+      },
+      "aerobatics": {
+        "q1": "Le meeting convient-il aux enfants ?",
+        "a1": "Oui. Les passages les plus bruyants sont annoncés et la zone de spectateurs est en retrait du box.",
+        "q2": "Puis-je rencontrer les pilotes ?",
+        "a2": "Les pilotes viennent à la ligne de public après la dernière présentation, vers 15 h 30."
+      },
+      "skydiving": {
+        "q1": "Les spectateurs sont-ils admis ?",
+        "a1": "Oui, depuis la terrasse. Les circuits d'atterrissage sont annoncés par haut-parleur.",
+        "q2": "Faut-il son propre matériel ?",
+        "a2": "Non. Les moniteurs prêtent voiles et harnais pour les sauts d'atelier."
+      },
+      "gliding": {
+        "q1": "Des vols courts sont-ils possibles ?",
+        "a1": "Des vols d'instruction sont proposés entre les sessions simulateur, si la crête fonctionne.",
+        "q2": "Le club-house est-il ouvert ?",
+        "a2": "Toute la journée, avec café, cartes météo et une salle calme pour les briefings."
+      },
+      "drone-racing": {
+        "q1": "Les débutants peuvent-ils essayer ?",
+        "a1": "Oui : le coin simulateur est gratuit et un moniteur vous installe.",
+        "q2": "Y a-t-il des places assises ?",
+        "a2": "Des gradins longent le grand côté, avec la zone des stands derrière une vitre."
+      }
+    },
+    "stories": {
+      "ridge-reading": {
+        "title": "Lire une vallée avant le décollage",
+        "excerpt": "Trois signes de vent à vérifier avant de s'attacher, du drapeau à l'eau."
+      },
+      "pack-light": {
+        "title": "Plier une aile dans le travers",
+        "excerpt": "Un pliage plus calme et plus rapide pour les jours où l'herbe ne tient pas en place."
+      },
+      "night-lines": {
+        "title": "Lignes de nuit au-dessus des dunes",
+        "excerpt": "Ce qu'il faut pour éclairer un parcours de quatre kilomètres sans une seule porte sombre."
+      },
+      "fair-judging": {
+        "title": "Juger un enchaînement équitablement",
+        "excerpt": "Comment trois juges notent la même figure et ne sont toujours pas d'accord."
+      },
+      "calm-box": {
+        "title": "Le calme avant le box",
+        "excerpt": "La routine minute par minute d'un pilote avant la première figure."
+      },
+      "canopy-first": {
+        "title": "Votre premier briefing sous voile",
+        "excerpt": "Les cinq annonces qui gardent une zone d'atterrissage chargée calme."
+      },
+      "thermals": {
+        "title": "Les pompes sans instruments",
+        "excerpt": "Lire la poussière, les oiseaux et la forme d'un nuage."
+      },
+      "gate-tuning": {
+        "title": "Régler un quad pour des portes serrées",
+        "excerpt": "De petits réglages de rates qui font ressembler un 180 à un 90."
+      }
+    }
+  }
+}

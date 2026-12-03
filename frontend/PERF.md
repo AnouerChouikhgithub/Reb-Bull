@@ -1,52 +1,110 @@
-# Baseline performance snapshot
+# Performance notes — Prends tes ailes
 
-Recorded: 2026-12-03
+This file records the techniques the entry relies on and the fields where the
+measurements go. **Every measurement field is intentionally empty**: no number
+here is estimated or invented. Fill them in from a real run on your machine and
+state the machine, browser and build commit next to them.
 
-Environment: Windows (Git Bash), Node per `engines` (`>=22.13.0`), Vite 7.3.8.
-Commands: `npm ci` then `npm run build` (i18n check → client build → SSR build → prerender → build check).
-Raw sizes are bytes as written to disk; gzip sizes are `gzip -c <file> | wc -c`.
+## Budget
 
-## Totals
+| Item | Limit | Target | Measured |
+| --- | --- | --- | ---: |
+| Peak process memory while browsing the site | ≤ 300 MB | < 150 MB | |
+| Page JavaScript, transferred (gzip) | | | |
+| Page CSS, transferred (gzip) | | | |
 
-| Path | Size (bytes) | Size (MiB) | Files |
-| --- | ---: | ---: | ---: |
-| `dist/` (full build output) | 82,048,825 | 78.2 | 480 |
-| `public/` (static source assets) | 79,389,746 | 75.7 | 465 |
-| `dist/assets/` JS | 2,369,016 | 2.26 | — |
-| `dist/assets/` CSS | 100,767 | 0.10 | — |
+## How to fill the measurement fields
 
-`public/` is the dominant weight: media (334 `.webp`, 71 `.jpg`, 24 `.jfif`, 9 `.jpeg`, 7 `.mp4`, 4 `.pdf`, 3 `.png`, 3 `.JPG`, 8 `.svg`), copied verbatim into `dist/`.
+Run these from `frontend/`, then paste the real values into the tables.
 
-## Bundle sizes (client build)
+```bash
+npm ci
+npm run build
+npm run preview      # then open the printed loopback URL
+```
 
-| Asset | Raw (kB) | gzip (kB) |
-| --- | ---: | ---: |
-| `assets/pdfWorker-*.js` | 1,224.13 | 375.8 |
-| `assets/pdfjs-*.js` | 491.54 | 143.4 |
-| `assets/index-*.js` (app entry) | 224.48 | 66.2 |
-| `assets/react-vendor-*.js` | 153.69 | 49.3 |
-| `assets/vendor-*.js` | 137.57 | 50.7 |
-| `assets/modules-*.js` | 120.36 | 41.7 |
-| `assets/index-*.css` | 100.31 | 17.9 |
-| `assets/PetArchDiagram-*.js` | 8.70 | 2.8 |
-| `assets/PdfModal-*.js` | 8.55 | 3.4 |
-| `assets/vendor-*.css` | 0.46 | 0.2 |
-| `index.html` (prerendered per route) | ~45 | — |
+- Bundle sizes: the `vite build` output prints raw and gzip sizes per asset;
+  `dist/assets` holds the emitted files.
+- Memory: Chrome DevTools → Performance monitor or the browser's task manager,
+  with one tab on the page. Record the value at rest and the peak while
+  stepping through every gallery slide.
+- Core Web Vitals: DevTools → Lighthouse (mobile preset) or the Performance
+  panel trace.
 
-PDF tooling (`pdfWorker` + `pdfjs`) accounts for 1,675.4 kB raw / 519.1 kB gzip of the JS total; it is loaded for the PDF modal rather than the initial page. Prerendered routes: `/`, `/en/`, `/fr/`, `/ar/`.
+## Techniques in the build
 
-## `public/` breakdown (top directories)
+### JavaScript
 
-| Directory | Size (bytes) | Size (MiB) |
-| --- | ---: | ---: |
-| `public/Events` | 51,417,536 | 49.0 |
-| `public/Communities` | 19,598,396 | 18.7 |
-| `public/Projects` | 5,826,087 | 5.6 |
+| # | Technique | Where | Why it helps | Measured effect |
+| --- | --- | --- | --- | --- |
+| 1 | Detail dialog is `React.lazy` + `Suspense` | `src/sprints/B/index.jsx`, `src/sprints/D/index.jsx`, `src/components/DetailView.jsx` | The dialog code is not part of the first load; it is fetched only when a card is opened. | |
+| 2 | One React root, no animation or state library | `src/main.jsx` | Keeps the dependency graph limited to React, React DOM and the icon set already in `package.json`. | |
+| 3 | Sections render from small data modules, not generated markup | `src/data/disciplines.js`, `src/data/events.js` | Stable ids and arrays keep the components declarative and let the bundler drop unused branches. | |
+| 4 | Locale dictionaries are split per sprint and merged once | `src/i18n/parts/*.json`, `src/i18n/I18nProvider.jsx` | Copy is data, so no translation strings are hard-coded inside components. Trade-off: the eager `import.meta.glob` bundles all three locales — measure whether that is worth splitting. | |
+| 5 | Built-in `Intl` date formatting | `src/sprints/D/index.jsx` | No date library; dates follow the active locale. | |
 
-Largest single subfolders: `Events/AlgoArena2.0` (18.2 MB), `Communities/OTDDPH` (8.6 MB), `Events/ELAliaRobots1.0` (4.2 MB), `Events/SMC3.0` (4.0 MB), `Communities/IEEE` (3.9 MB).
+### Images and media
 
-## Build result
+| # | Technique | Where | Why it helps | Measured effect |
+| --- | --- | --- | --- | --- |
+| 6 | Every gallery scene ships exactly two widths, 320 px and 1280 px, as WebP | `src/sprints/C/images/`, `CREDITS.md` | No full-resolution originals are downloaded or published. | |
+| 7 | Only the displayed slide is mounted at 1280 px | `src/sprints/C/PhotoGallery.jsx` | The page never holds six full-size bitmaps at once. | |
+| 8 | Neighbouring slides are pre-warmed at the same 1280 px width, then dropped | `src/sprints/C/PhotoGallery.jsx` | Nav arrows feel instant without loading larger files than the stage shows. | |
+| 9 | Thumbnails use `loading="lazy"` and `decoding="async"` | `src/sprints/C/PhotoGallery.jsx` | The 320 px rail stays off the critical path. | |
+| 10 | Assets imported with `?no-inline` | `src/sprints/C/galleryImages.js` | WebP files are emitted as files instead of being inlined into the JavaScript bundle. | |
+| 11 | No third-party image, font or script request | `src/styles/tokens.css`, `index.html` | No CDN, no web font download, no analytics or tag manager on the page. | |
 
-Build completed successfully; `scripts/check-build.mjs` reported: 4 routes, sitemap, localized social metadata, local assets and bundle budgets verified (480 files).
+### CSS
 
-Note: `npm ci` reported 16 vulnerabilities (12 moderate, 3 high, 1 critical) at install time; no audit fixes were applied in this baseline.
+| # | Technique | Where | Why it helps | Measured effect |
+| --- | --- | --- | --- | --- |
+| 12 | Design tokens and one cascade, `@import`s inlined at build time | `src/styles/index.css` | One stylesheet request, one parse; no runtime style injection. | |
+| 13 | Section styles live next to their section | `src/sprints/A/design-system.css`, `src/sprints/B/disciplines.css`, `src/sprints/C/gallery.css`, `src/sprints/D/events.css` | Keeps each sprint's CSS reviewable and avoids dead selectors from a single global file. | |
+| 14 | Logical properties (`margin-block`, `padding-inline`, `text-align: start`) | section stylesheets | Arabic RTL needs no second stylesheet, so only one CSS bundle ships. | |
+| 15 | Transitions list explicit properties, never `transition: all` | `src/styles/tokens.css` | Avoids accidental layout/paint work on unrelated properties. | |
+| 16 | `prefers-reduced-motion` disables animation and transitions | `src/styles/tokens.css`, section stylesheets | Cheaper paint path for visitors who ask for less motion. | |
+
+### Rendering and interaction
+
+| # | Technique | Where | Why it helps | Measured effect |
+| --- | --- | --- | --- | --- |
+| 17 | Theme is one `data-theme` attribute on `<html>`, applied before first paint | `index.html`, `src/theme/ThemeProvider.jsx` | No flash of the wrong palette and no re-render of the page tree to switch palettes. | |
+| 18 | View Transitions is optional and feature-detected | `src/theme/ThemeProvider.jsx` | Browsers without it fall back to a short colour transition instead of extra work. | |
+| 19 | Language is a client route (`/en/`, `/fr/`, `/ar/`) with no reload | `src/i18n/I18nProvider.jsx`, `src/i18n/languageRoutes.js` | Switching language re-renders text only; nothing is fetched again. | |
+| 20 | Filtering and search run in memory over small arrays | `src/sprints/B/index.jsx`, `src/sprints/D/index.jsx` | No request per keystroke. | |
+| 21 | Forms validate locally before any network call | `src/hooks/useFormValidation.js`, `src/components/Contact.jsx` | Invalid submissions never reach the function. | |
+
+### Build configuration
+
+| # | Technique | Where | Why it helps | Measured effect |
+| --- | --- | --- | --- | --- |
+| 22 | `sourcemap: false` in the production build | `vite.config.js` | No map files are published with the build. | |
+| 23 | `target: 'es2020'` | `vite.config.js` | Avoids legacy transpilation output for browsers the entry supports. | |
+| 24 | Separate chunk for the lazy detail dialog | build output | Confirms technique 1 reaches the bundle. | |
+
+## Measurement log
+
+Fill one row per run. Leave "Measured" empty until it comes from a real run.
+
+| Date | Commit | Machine / browser | Metric | Method | Measured |
+| --- | --- | --- | --- | --- | ---: |
+| | | | Initial JS transferred (gzip) | build output | |
+| | | | Initial CSS transferred (gzip) | build output | |
+| | | | Gallery images, first slide only | DevTools network | |
+| | | | Heap at rest | DevTools memory | |
+| | | | Heap peak, all slides visited | DevTools memory | |
+| | | | LCP | Lighthouse mobile | |
+| | | | INP | Lighthouse / field data | |
+| | | | CLS | Lighthouse mobile | |
+
+## Known limits and things to measure before claiming a win
+
+- Rendering is client-side only: the first paint waits for the JavaScript
+  bundle. There is no prerender step in `npm run build`.
+- All three locale dictionaries are bundled because the i18n parts use an eager
+  glob. Splitting them per route is a candidate optimisation, not an
+  implemented one.
+- The gallery preloads two 1280 px neighbours; that is a deliberate
+  latency/bandwidth trade-off and should be checked against the memory budget.
+- No performance claim in this project should be made from the build output
+  alone: measure the running page.

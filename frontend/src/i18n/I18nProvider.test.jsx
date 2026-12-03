@@ -2,19 +2,14 @@ import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { I18nProvider, useI18n } from './I18nProvider';
 import { LANGUAGE_STORAGE_KEY } from '../constants/i18nConfig';
-import { PAGE_META } from './languageRoutes';
 
 const wrapper = ({ children }) => (
   <I18nProvider initialLanguage="en">{children}</I18nProvider>
 );
 
 describe('I18nProvider', () => {
-  it('switches to Arabic, updates the URL and applies RTL metadata', () => {
+  it('switches to Arabic, updates the URL and applies RTL direction', () => {
     window.history.replaceState({}, '', '/en/');
-    document.head.insertAdjacentHTML(
-      'beforeend',
-      '<meta name="description" content="old" /><link rel="canonical" href="/" />',
-    );
 
     const { result } = renderHook(() => useI18n(), { wrapper });
     expect(result.current.language).toBe('en');
@@ -27,15 +22,8 @@ describe('I18nProvider', () => {
     expect(window.location.pathname).toBe('/ar/');
     expect(document.documentElement.lang).toBe('ar');
     expect(document.documentElement.dir).toBe('rtl');
-    expect(document.title).toBe(PAGE_META.ar.title);
-    expect(document.querySelector('meta[name="description"]')).toHaveAttribute(
-      'content',
-      PAGE_META.ar.description,
-    );
-    expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute(
-      'href',
-      'https://anouer-chouikh.netlify.app/ar/',
-    );
+    // Page titles, canonicals and social tags belong to the route, not to
+    // the language switch; src/lib/meta.js owns them.
     expect(window.localStorage.getItem(LANGUAGE_STORAGE_KEY)).toBe('ar');
   });
 

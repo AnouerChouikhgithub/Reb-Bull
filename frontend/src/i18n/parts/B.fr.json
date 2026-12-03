@@ -1,0 +1,70 @@
+{
+  "sprintB": {
+    "eyebrow": "Disciplines",
+    "title": "Prendre de la hauteur",
+    "intro": "Six disciplines aériennes, du premier vol en tandem à l'acrobatie jugée. Filtrez par niveau pour trouver un point de départ.",
+    "filterLabel": "Filtrer par niveau",
+    "openDetails": "Ouvrir le détail de",
+    "noResults": "Aucune discipline ne correspond à ce niveau.",
+    "levels": {
+      "all": "Tous",
+      "advanced": "Avancé",
+      "beginner": "Accessible aux débutants",
+      "intermediate": "Intermédiaire",
+      "licensed": "Breveté",
+      "club": "Club",
+      "all-levels": "Tous niveaux"
+    },
+    "tags": {
+      "precision": "précision",
+      "solo": "solo",
+      "judged": "jugé",
+      "free-flight": "vol libre",
+      "outdoor": "plein air",
+      "weather": "météo",
+      "freefall": "chute libre",
+      "canopy": "voile",
+      "licensed": "breveté",
+      "powered": "motorisé",
+      "portable": "portable",
+      "sailplane": "planeur",
+      "thermals": "thermiques",
+      "club": "club",
+      "fpv": "fpv",
+      "racing": "course",
+      "arena": "arène"
+    },
+    "disciplines": {
+      "aerobatics": {
+        "name": "Acrobatie aérienne",
+        "summary": "Des figures de précision exécutées dans un volume défini.",
+        "description": "L'acrobatie récompense la précision et le contrôle. Les pilotes enchaînent tonneaux, boucles et vrilles dans un espace aérien balisé, jugés sur la ligne, le rythme et la gestion de l'énergie."
+      },
+      "paragliding": {
+        "name": "Parapente",
+        "summary": "Vol libre sous une voile en tissu, décollage à pied.",
+        "description": "Le parapente utilise une aile légère qui se lance à pied. Les nouveaux pilotes apprennent la lecture de la météo, la technique de décollage et l'atterrissage sûr avant de passer aux vols de distance."
+      },
+      "skydiving": {
+        "name": "Chute libre",
+        "summary": "Chute libre contrôlée, puis vol sous voile.",
+        "description": "La chute libre associe une phase de descente libre et une descente sous voile. La formation couvre la position du corps, la conscience de l'altitude, les procédures d'urgence et le pilotage de la voile."
+      },
+      "paramotor": {
+        "name": "Paramoteur",
+        "summary": "Parapente motorisé avec un moteur dorsal.",
+        "description": "Le paramoteur ajoute un petit moteur à une voile de parapente, ce qui permet un vol en palier et des montées douces. Il convient aux pilotes qui veulent voler sans piste."
+      },
+      "gliding": {
+        "name": "Vol à voile",
+        "summary": "Vol sans moteur en planeur, porté par l'air ascendant.",
+        "description": "Le vol à voile repose sur les thermiques et l'ascendance de pente. Les pilotes apprennent à économiser l'énergie, à naviguer et à se poser en campagne tout en profitant de longs vols silencieux."
+      },
+      "drone-racing": {
+        "name": "Course de drones",
+        "summary": "Course de quadricoptères en immersion à travers des portes.",
+        "description": "Les pilotes de course font voler de petits quadricoptères à grande vitesse dans un parcours de portes. La discipline mêle réflexes, réglages et esprit d'équipe dans une arène compacte."
+      }
+    }
+  }
+}

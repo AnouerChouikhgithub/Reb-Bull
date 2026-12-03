@@ -1,0 +1,197 @@
+{
+  "sprintF": {
+    "nav": {
+      "home": "Accueil",
+      "stories": "Carnets",
+      "athletes": "Athlètes",
+      "search": "Recherche",
+      "contact": "Contact"
+    },
+    "common": {
+      "minutes": "min de lecture",
+      "loading": "Chargement…",
+      "home": "Retour à l'accueil",
+      "fictional": "Toutes les personnes, les lieux et les événements de ce site sont fictifs.",
+      "notFoundTitle": "Cette page ne figure pas dans le carnet",
+      "notFoundBody": "Le lien est peut-être ancien, ou la page n'a jamais été classée.",
+      "notFoundAction": "Retour à l'accueil"
+    },
+    "story": {
+      "eyebrow": "Carnets de terrain",
+      "progressLabel": "Progression de lecture",
+      "published": "Publié le",
+      "athleteLink": "Rencontrer l'athlète",
+      "relatedTitle": "Dans le même air",
+      "relatedIntro": "Trois autres notes venues du même ciel."
+    },
+    "athlete": {
+      "eyebrow": "Visages",
+      "factDiscipline": "Discipline",
+      "factCountry": "Pays",
+      "factBase": "Basé à",
+      "factSince": "Vole depuis",
+      "railTitle": "Carnets de terrain",
+      "railIntro": "Des récits venus de l'espace aérien de ce pilote.",
+      "fictionalNote": "Athlète fictif créé pour ce projet étudiant."
+    },
+    "contact": {
+      "eyebrow": "Contact",
+      "title": "Écrire à la rédaction",
+      "intro": "Une question sur un récit, un vol ou le projet ? Choisissez un thème, lisez la réponse courte, puis écrivez à l'équipe étudiante.",
+      "unofficialLabel": "Projet étudiant non officiel — non affilié à Red Bull.",
+      "unofficialBody": "Votre message est adressé à l'équipe étudiante derrière ce site. Il n'est jamais envoyé à Red Bull, à un organisateur d'événement ou à un partenaire.",
+      "chooserLabel": "Quel est le sujet de votre message ?",
+      "chooserHint": "Choisissez un thème pour filtrer les réponses courtes. Le formulaire reprend ce choix, que vous pouvez modifier.",
+      "clearChoice": "Afficher tous les thèmes",
+      "faqTitle": "Réponses courtes",
+      "faqIntro": "Deux réponses par thème. Choisissez un thème ci-dessus pour les réduire.",
+      "formTitle": "Envoyer un message",
+      "categories": {
+        "field-notes": {
+          "label": "Récits et carnets",
+          "description": "Corrections, idées de sujets, réutilisation."
+        },
+        "flights": {
+          "label": "Vols et sécurité",
+          "description": "Formation, conditions, matériel."
+        },
+        "events": {
+          "label": "Événements et communauté",
+          "description": "Venir, aider, accès."
+        },
+        "project": {
+          "label": "Le projet étudiant",
+          "description": "Qui nous sommes, sources, crédits."
+        }
+      },
+      "faq": {
+        "field-notes": {
+          "suggest": {
+            "q": "Puis-je proposer un récit ?",
+            "a": "Oui. Indiquez le lieu, la discipline et ce qui le rend important en une ou deux phrases. Nous lisons chaque proposition, sans promettre de couverture."
+          },
+          "reuse": {
+            "q": "Puis-je réutiliser un article ou une image ?",
+            "a": "Les textes et les visuels ont été créés pour ce projet étudiant. Demandez d'abord et précisez où ils paraîtraient ; nous acceptons généralement un usage non commercial avec crédit."
+          }
+        },
+        "flights": {
+          "training": {
+            "q": "Proposez-vous une formation au pilotage ?",
+            "a": "Non. Ce projet étudiant est éditorial, pas une école de pilotage. Pour des leçons, contactez une école certifiée près de chez vous."
+          },
+          "safety": {
+            "q": "Pouvez-vous me dire si les conditions sont sûres ?",
+            "a": "Non. Nous ne prenons pas de décision de décollage. Les vols de nos récits sont fictifs ; les décisions réelles reviennent à des instructeurs et pilotes qualifiés."
+          }
+        },
+        "events": {
+          "attend": {
+            "q": "Puis-je assister aux événements du site ?",
+            "a": "Les événements sont des exemples fictifs créés pour le défi. Il n'y a ni lieu ni réservation."
+          },
+          "volunteer": {
+            "q": "Puis-je rejoindre l'équipe ou être bénévole ?",
+            "a": "Cette version est une participation étudiante fermée. Vous pouvez toutefois utiliser le thème du projet pour envoyer un retour ou une question."
+          }
+        },
+        "project": {
+          "who": {
+            "q": "Qui reçoit mon message ?",
+            "a": "L'équipe étudiante derrière cette participation non officielle. Les messages ne sont pas transmis à Red Bull ni à un organisateur d'événement."
+          },
+          "official": {
+            "q": "S'agit-il d'un site officiel de Red Bull ?",
+            "a": "Non. C'est un projet étudiant indépendant pour le défi de la Nuit de l'Info, non affilié à Red Bull, ni approuvé ni sponsorisé par elle."
+          }
+        }
+      }
+    },
+    "countries": {
+      "tn": "Tunisie",
+      "fr": "France",
+      "ng": "Nigeria"
+    },
+    "stories": {
+      "first-light-over-the-dunes": {
+        "title": "Première lumière sur les dunes",
+        "standfirst": "Une voile empruntée, un décollage côtier et l'heure où l'air devient enfin immobile.",
+        "body": {
+          "p1": "Les dunes sont encore froides quand la première voile est étalée sur le sable. Lina vérifie les suspentes deux fois, non pas parce que quelque chose semble faux, mais parce que le rituel rend l'attente supportable.",
+          "p2": "À cette heure, le vent n'a pas encore choisi ce qu'il veut être. Il glisse le long de la crête, soulève une poignée de sable, puis disparaît. Tout le monde regarde l'herbe au sommet.",
+          "p3": "Quand il se calme, le décollage tient en quatre pas. La voile se gonfle, le sable se dérobe, et le littoral s'ouvre en dessous comme une carte pliée depuis des années.",
+          "p4": "Aucun moteur ne couvre le silence. Seulement la toile au-dessus, le souffle de l'air et les petites corrections qui gardent le vol à niveau.",
+          "p5": "Quarante minutes plus tard, la plage est chaude et la journée appartient à d'autres. La voile est rangée, le carnet signé, et le matin semble déjà emprunté à ailleurs."
+        }
+      },
+      "the-quiet-line": {
+        "title": "La ligne silencieuse",
+        "standfirst": "Pas de moteur, pas de hâte : lire une ligne de crête depuis le cockpit d'un planeur.",
+        "body": {
+          "p1": "Un planeur ne monte pas parce que le pilote est courageux. Il monte parce que l'air fait quelque chose que les instruments ne font qu'esquisser.",
+          "p2": "Milo suit la crête d'une main sur le manche, l'autre posée sur le compensateur. Le variomètre émet un son fin et patient.",
+          "p3": "En dessous, la forêt est un tapis sombre couturé de brume. Au-dessus, le ciel n'offre aucune porte évidente. Tout l'art est de rester curieux sans courir après chaque suggestion.",
+          "p4": "La bonne ligne est rarement spectaculaire. C'est la montée lente et régulière qui garde le terrain à portée et l'après-midi devant soi.",
+          "p5": "Quand le son s'efface, il tourne sans regret. L'atterrissage n'est pas un échec : c'est la dernière ligne de la même phrase."
+        }
+      },
+      "one-breath-before-release": {
+        "title": "Un souffle avant le largage",
+        "standfirst": "Dans les trente dernières secondes avant l'ouverture de la porte.",
+        "body": {
+          "p1": "La cabine est plus bruyante que prévu. Chacun écoute à sa manière : les sangles, le moteur, un gant qui tape contre un genou.",
+          "p2": "La porte s'ouvre et le monde devient un rectangle lumineux. Le premier saute sans cérémonie. Puis le deuxième. Puis l'air est à vous.",
+          "p3": "Il n'y a pas le temps pour un discours. Un souffle, un signe à l'instructeur, et le pas qui transforme un corps familier en corps qui tombe.",
+          "p4": "La chute libre n'est pas vide. Elle est pleine de petites tâches : l'altitude, le cap, la forme des bras, le visage de la personne à côté.",
+          "p5": "La voile s'ouvre avec un bruit de note retenue enfin libérée. Le sol cesse de se précipiter et se met à attendre, et la fin du vol est assez silencieuse pour penser."
+        }
+      },
+      "gates-at-blue-hour": {
+        "title": "Les portes à l'heure bleue",
+        "standfirst": "Un parking vide devient un circuit quand la lumière tombe.",
+        "body": {
+          "p1": "Le parcours est fait de portes en plastique et de ruban adhésif. En plein jour, il ressemble à une erreur temporaire. À l'heure bleue, avec les LED allumées, il ressemble à une petite ville.",
+          "p2": "Aya parcourt la ligne une fois, puis deux, en comptant les virages à voix haute. Le trajet le plus rapide n'est pas toujours le plus court : c'est celui qu'elle peut répéter.",
+          "p3": "La première manche est prudente. La deuxième ne l'est pas. Le quadricoptère coupe la porte, s'incline fort et disparaît derrière une pile de pneus.",
+          "p4": "Sur l'écran, le monde bascule et tourne. Au sol, personne ne bouge. La course se décide dans le petit écart entre voir et réagir.",
+          "p5": "Quand la sirène finale retentit, le parking redevient un parking. Les portes sont empilées, les batteries comptées, et la nuit se rejoue déjà dans les conversations."
+        }
+      }
+    },
+    "athletes": {
+      "lina-sarraf": {
+        "name": "Lina Sarraf",
+        "intro": "Lina vole en parapente depuis Sousse et apprend aux débutants à lire le vent avant de toucher les suspentes.",
+        "base": "Sousse, Tunisie"
+      },
+      "milo-varenne": {
+        "name": "Milo Varenne",
+        "intro": "Milo a passé plus d'heures dans un planeur que dans une voiture, et décrit encore chaque vol comme une leçon de patience.",
+        "base": "Saint-Auban, France"
+      },
+      "aya-okonkwo": {
+        "name": "Aya Okonkwo",
+        "intro": "Aya construit et pilote de petits quadricoptères, et considère chaque parking vide comme un circuit possible.",
+        "base": "Lagos, Nigeria"
+      }
+    },
+    "search": {
+      "eyebrow": "Archives",
+      "title": "Chercher dans les carnets",
+      "intro": "Des histoires et des visages de ce terrain fictif. L'index est un petit fichier statique, chargé uniquement à l'ouverture de cette page.",
+      "label": "Rechercher par mot-clé",
+      "placeholder": "dunes, vol plané, nuit…",
+      "loading": "Chargement de l'index…",
+      "error": "L'index n'a pas pu être chargé. Vérifiez votre connexion et réessayez.",
+      "queryEcho": "Résultats pour",
+      "countOne": "1 résultat",
+      "countMany": "résultats",
+      "empty": "Aucun résultat pour cette recherche.",
+      "emptyHint": "Essayez une discipline, un lieu ou un mot plus court.",
+      "clear": "Effacer la recherche",
+      "typeStory": "Récit",
+      "typeAthlete": "Athlète",
+      "hint": "Saisissez un mot. Essayez « dunes », « vol plané » ou « Lina »."
+    }
+  }
+}

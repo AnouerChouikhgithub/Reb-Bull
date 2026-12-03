@@ -1,0 +1,97 @@
+{
+  "sprintG": {
+    "athletePortraitAlt": "Portrait of {name} on a fictional flight above the ridges.",
+    "storyFigureAlt": "A fictional dawn flight over the ridge line, used as an inline figure.",
+    "storyFigureCaption": "A fictional scene made for this student project.",
+    "event": {
+      "heroAlt": "A fictional scene for {title}."
+    },
+    "share": {
+      "title": "Share this story",
+      "copy": "Copy link",
+      "native": "Share…",
+      "copied": "Link copied",
+      "copyLabel": "Copy this link"
+    },
+    "chart": {
+      "title": "Career at a glance",
+      "intro": "Podium finishes per season for {name}.",
+      "season": "Season",
+      "podiums": "Podiums",
+      "caption": "Podium finishes per season, 2021–2025.",
+      "note": "Fictional results drawn for this student project."
+    },
+    "contact": {
+      "privacyNote": "Your name and email are used only to answer this message.",
+      "privacyLink": "How your message is handled"
+    },
+    "searchGroups": {
+      "sections": "Section",
+      "disciplines": "Discipline",
+      "events": "Event",
+      "story": "Story",
+      "athlete": "Athlete"
+    },
+    "storyAlt": {
+      "first-light-over-the-dunes": "A paraglider wing above coastal dunes at first light.",
+      "the-quiet-line": "A sailplane over wooded ridges with mist in the valleys.",
+      "one-breath-before-release": "A jumper above the coast in the last light of the afternoon.",
+      "gates-at-blue-hour": "A race gate lit against a deep blue evening sky."
+    },
+    "stories": {
+      "thermals-over-the-ridge": {
+        "title": "Thermals over the ridge",
+        "standfirst": "A morning of dust, birds and cloud reading, with the instruments switched off.",
+        "coverAlt": "A paraglider climbing in a thermal above a rocky ridge line.",
+        "body": {
+          "p1": "We left the instruments in the bag. A thermal announces itself first as dust lifted from a track, then as a kite of swallows turning above the pines.",
+          "p2": "The wing found the bubble before I did: a small slack in the brakes, a drift to the right, and the vario in my chest rather than on the bar.",
+          "p3": "The climb was slow enough to watch the valley wake up. A tractor crossed the same field twice while we turned in the same circle.",
+          "p4": "Clouds are the honest part of the sport. A flat base means the lift is weak; a sharp one means it is being cut short from above.",
+          "p5": "We landed before the day got strong, packed in the shade, and wrote down three signs: dust, birds, cloud. No numbers, no trace, and a better flight for it."
+        }
+      },
+      "cliffs-at-first-light": {
+        "title": "The coast at first light",
+        "standfirst": "Six frames from a single morning above the cliffs, when the water was still deciding on a colour.",
+        "coverAlt": "Sea cliffs and turquoise water seen from a light aircraft at dawn.",
+        "body": {
+          "p1": "The coast changes character every few hundred metres: a beach becomes a wall, the wall becomes a stack, and the stack collects a ring of white water.",
+          "p2": "We circled once with the sun still behind the headland and watched the shadow line slide across the bay like a slow curtain.",
+          "p3": "The water below was grey in one frame and green in the next. Nothing about the sea had changed; only the angle had.",
+          "p4": "Six frames later the light had won, the water had turned turquoise, and the morning belonged to the people on the beach.",
+          "p5": "We flew home over the same cliffs, now plain and bright, and landed with sand in the camera bag and salt on the lens."
+        }
+      }
+    },
+    "privacy": {
+      "eyebrow": "Legal",
+      "title": "Privacy, cookies and credits",
+      "intro": "What this student project does with your name and email, what it stores in your browser, and who made it.",
+      "updated": "Last updated 3 December 2026",
+      "contactLink": "Open the contact page",
+      "legalLabel": "Legal and privacy",
+      "footerPrivacy": "Privacy & data",
+      "footerCookies": "Cookies",
+      "footerCredit": "Credits",
+      "sections": {
+        "data": {
+          "title": "The contact form",
+          "body": "Your name, email, topic and message are sent to the project's contact function so the team can reply. Nothing is added to a mailing list, sold or shared with Red Bull or with an event partner. Messages are kept for the duration of the challenge and deleted afterwards."
+        },
+        "cookies": {
+          "title": "Cookies and browser storage",
+          "body": "No analytics, advertising or third-party cookies are set. The site stores two values in your browser: your theme and your language. They never leave the device, and clearing site data removes them."
+        },
+        "credit": {
+          "title": "Credits and affiliation",
+          "body": "An unofficial student entry for the Nuit de l'Info 2026 challenge. All stories, people, events and images are fictional and were made for this project. This site is not affiliated with, endorsed by or sponsored by Red Bull."
+        },
+        "contact": {
+          "title": "Questions about your data",
+          "body": "Use the contact page and choose The student project. You can ask for a copy of a message you sent, or for it to be deleted."
+        }
+      }
+    }
+  }
+}

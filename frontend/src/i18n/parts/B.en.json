@@ -1,0 +1,70 @@
+{
+  "sprintB": {
+    "eyebrow": "Disciplines",
+    "title": "Ways to take flight",
+    "intro": "Six aerial disciplines, from a first tandem flight to judged aerobatics. Filter by level to find a starting point.",
+    "filterLabel": "Filter by level",
+    "openDetails": "Open details for",
+    "noResults": "No disciplines match this level.",
+    "levels": {
+      "all": "All",
+      "advanced": "Advanced",
+      "beginner": "Beginner friendly",
+      "intermediate": "Intermediate",
+      "licensed": "Licensed",
+      "club": "Club",
+      "all-levels": "All levels"
+    },
+    "tags": {
+      "precision": "precision",
+      "solo": "solo",
+      "judged": "judged",
+      "free-flight": "free flight",
+      "outdoor": "outdoor",
+      "weather": "weather",
+      "freefall": "freefall",
+      "canopy": "canopy",
+      "licensed": "licensed",
+      "powered": "powered",
+      "portable": "portable",
+      "sailplane": "sailplane",
+      "thermals": "thermals",
+      "club": "club",
+      "fpv": "fpv",
+      "racing": "racing",
+      "arena": "arena"
+    },
+    "disciplines": {
+      "aerobatics": {
+        "name": "Aerobatics",
+        "summary": "Precision flight routines flown within a defined box.",
+        "description": "Aerobatics rewards accuracy and control. Pilots fly set sequences of rolls, loops and spins inside a marked airspace, judged on line, rhythm and energy management."
+      },
+      "paragliding": {
+        "name": "Paragliding",
+        "summary": "Free flight under a fabric wing launched on foot.",
+        "description": "Paragliding uses a lightweight, foot-launched glider. New pilots learn weather reading, launch technique and safe landing before moving to cross-country flights."
+      },
+      "skydiving": {
+        "name": "Skydiving",
+        "summary": "Controlled freefall followed by canopy flight.",
+        "description": "Skydiving combines a freefall phase with a canopy descent. Training covers body position, altitude awareness, emergency procedures and canopy control."
+      },
+      "paramotor": {
+        "name": "Paramotor",
+        "summary": "Powered paragliding with a backpack motor.",
+        "description": "A paramotor adds a small engine to a paraglider wing, allowing level flight and gentle climbs. It suits pilots who want powered freedom without a runway."
+      },
+      "gliding": {
+        "name": "Gliding",
+        "summary": "Unpowered flight in sailplanes using rising air.",
+        "description": "Gliding relies on thermals and ridge lift. Pilots learn energy conservation, navigation and field landing while enjoying long, quiet flights."
+      },
+      "drone-racing": {
+        "name": "Drone racing",
+        "summary": "First-person quadcopter racing through gate courses.",
+        "description": "Drone racing pilots fly small quadcopters through a course of gates at high speed. It blends reflexes, tuning and teamwork in a compact arena."
+      }
+    }
+  }
+}

@@ -5,7 +5,8 @@ import { useFormValidation } from './useFormValidation';
 const valid = {
   name: 'Anouer Chouikh',
   email: 'anouer@example.com',
-  phone: '+216 12 345 678',
+  category: 'field-notes',
+  subject: 'A question about the project',
   message: 'Hello, I would like to discuss a robotics project.',
 };
 
@@ -26,7 +27,8 @@ describe('useFormValidation', () => {
       result.current.validate({
         name: 'Anouer123',
         email: 'invalid',
-        phone: '12',
+        category: 'unknown',
+        subject: 'ab',
         message: 'x'.repeat(5001),
       });
     });
@@ -34,34 +36,59 @@ describe('useFormValidation', () => {
     expect(result.current.errors).toEqual({
       name: 'contact.nameLetters',
       email: 'contact.emailValid',
-      phone: 'contact.phoneValid',
+      category: 'contact.categoryValid',
+      subject: 'contact.subjectTooShort',
       message: 'contact.messageTooLong',
     });
   });
 
-  it('enforces the same name and email length caps as the server', () => {
+  it('enforces the same name, email and subject length caps as the server', () => {
     const { result } = renderHook(() => useFormValidation());
     act(() => {
       result.current.validate({
         ...valid,
         name: 'a'.repeat(201),
         email: `${'a'.repeat(250)}@example.com`,
+        subject: 'x'.repeat(121),
       });
     });
 
     expect(result.current.errors.name).toBe('contact.nameTooLong');
     expect(result.current.errors.email).toBe('contact.emailTooLong');
+    expect(result.current.errors.subject).toBe('contact.subjectTooLong');
   });
 
-  it('requires name, email and message', () => {
+  it('requires name, email, category, subject and message', () => {
     const { result } = renderHook(() => useFormValidation());
     act(() => {
-      result.current.validate({ name: '', email: '', phone: '', message: '' });
+      result.current.validate({
+        name: '',
+        email: '',
+        category: '',
+        subject: '',
+        message: '',
+      });
     });
     expect(result.current.errors).toEqual({
       name: 'contact.nameRequired',
       email: 'contact.emailRequired',
+      category: 'contact.categoryRequired',
+      subject: 'contact.subjectRequired',
       message: 'contact.messageRequired',
     });
+  });
+
+  it('validates one field without exposing errors for untouched fields', () => {
+    const { result } = renderHook(() => useFormValidation());
+    act(() => {
+      result.current.validateField('email', { ...valid, email: 'bad' });
+    });
+
+    expect(result.current.errors).toEqual({ email: 'contact.emailValid' });
+
+    act(() => {
+      result.current.validateField('email', valid);
+    });
+    expect(result.current.errors).toEqual({});
   });
 });

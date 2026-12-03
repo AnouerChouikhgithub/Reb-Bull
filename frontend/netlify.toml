@@ -33,3 +33,11 @@
   status = 301
   force = true
   query = {lang = "ar"}
+
+# The app is a single-page build: /en/, /fr/ and /ar/ are client routes, so a
+# direct visit or a reload on those URLs must serve index.html. Functions such
+# as /api/contact are resolved before this catch-all.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
