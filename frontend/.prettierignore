@@ -1,0 +1,8 @@
+dist/
+dist-ssr/
+coverage/
+node_modules/
+public/
+docs/screenshots/
+npm-audit.json
+package-lock.json

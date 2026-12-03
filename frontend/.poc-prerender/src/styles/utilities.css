@@ -1,0 +1,73 @@
+/* ========================================
+   Utility Classes
+   ======================================== */
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.section__title {
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--text);
+    position: relative;
+    --line: 1;
+}
+
+.section__title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    margin: 1rem auto 0;
+    border-radius: 2px;
+    transform: scaleX(var(--line, 1));
+    transform-origin: center;
+    transition: transform 0.3s ease;
+}
+
+/* <picture> wrappers (WebpImage) must not create a layout box — children
+   behave exactly as if the <img> were unwrapped. */
+picture {
+    display: contents;
+}
+
+/* Skip-to-content: hidden until keyboard-focused, then a clear pill that
+   lands the user (and their focus) right after the header. */
+.skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 50%;
+    z-index: 2000;
+    padding: 0.7rem 1.4rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-contrast);
+    font-weight: 600;
+    transform: translate(-50%, -300%);
+    transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.skip-link:focus-visible,
+.skip-link:focus {
+    transform: translate(-50%, 0);
+}
+
+/* Programmatic focus lands on <main> after the skip link is activated. */
+main:focus {
+    outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skip-link {
+        transform: translate(-50%, -200%);
+    }
+
+    .skip-link:focus-visible,
+    .skip-link:focus {
+        transform: translate(-50%, 0);
+    }
+}
+

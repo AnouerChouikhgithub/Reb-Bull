@@ -1,0 +1,12 @@
+
+_source/
+assets/
+scrape/
+scripts/
+docs/
+gallery.html
+.freebuff/
+node_modules/
+dist/
+.env
+*Bourse.pdf
