@@ -1,3 +1,3 @@
-import handler from '../netlify/functions/contact.mjs';
+import handler from '../server/contact.mjs';
 
 export default { fetch: handler };
