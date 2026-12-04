@@ -307,9 +307,11 @@ a heap snapshot (Chrome DevTools → Memory → Heap snapshot, compare two cycle
 | All Chrome processes, private | **484.9 MiB** (desktop) / 421.4 MiB (mobile) | **no** |
 | All Chrome processes, blank tab | 275.0 MiB | — |
 
-So: **the site's own tab stays far below 300 MB; the whole Chrome instance does not.** A blank tab
-already uses 265–275 MiB private on this machine, so the budget can only be judged on the tab/renderer
-metric (Chrome Task Manager's per-tab figure), where the peak is 58.9 MiB. Any claim must say which
+The two metrics are reported separately and are not compared. **Page renderer, private: peak
+58.9 MiB** (desktop) / 57.1 MiB (mobile). That is the tab figure and the one the 300 MB budget is
+judged on (Chrome Task Manager's per-tab figure). **All Chrome processes summed, private: peak
+484.9 MiB** (desktop) / 421.4 MiB (mobile). That is a whole-browser total, a different measurement;
+a blank tab's summed private total is already 275.0 MiB on this machine. Any claim must say which
 metric it uses, and the entry should not claim "under 300 MB" without that qualifier.
 
 ### Reproducing in Chrome's Task Manager (Shift+Esc)
@@ -672,9 +674,11 @@ Same protocol and machine as §2, rebuilt application:
 | 7 language switch + theme | 55.3 MiB (57.3 before) | 54.7 MiB (56.2 before) |
 
 * Peak renderer private: desktop 54.7 / 55.3 / 58.6 MiB, mobile 53.3 / 54.7 / 55.4 MiB
-  (before: 56.1 / 57.3 / 58.9 and 55.7 / 56.2 / 57.1). The 300 MB row is the **page renderer private**
-  metric; the whole Chrome instance peaks at 430.5 / 434.5 / 463.3 MiB desktop and 357.1 / 390.0 / 395.4 MiB
-  mobile (blank tab 45.8 / 46.1 / 49.0 MiB private), so the 300 MB budget is not met for the whole browser.
+  (before: 56.1 / 57.3 / 58.9 and 55.7 / 56.2 / 57.1). This is the **page renderer private** metric,
+  the tab figure the 300 MB budget is judged on.
+* All Chrome processes summed, private: peak 463.3 MiB desktop and 395.4 MiB mobile. That is a
+  whole-browser total, a different measurement that is not compared with the tab figure above; it
+  does not meet 300 MB. A blank tab's own renderer is 45.8 / 46.1 / 49.0 MiB private.
 * Zero console warnings and zero exceptions in all 10 runs.
 
 ### 9.3 Language split (M1) — plan, not done
@@ -693,5 +697,10 @@ page still shows the event's rules tab: `path:/ar/`, `dir:rtl`, `event-tab-rules
 «قواعد اليوم». The DOM and the URL disagree, and a refresh would land on the Arabic home page.
 Cause: `src/i18n/I18nProvider.jsx:96-102` builds the switch target with
 `buildLanguageUrl(nextLanguage, { search, hash })`, which returns only `/ar/` (`languageRoutes.js:66-71`),
-then pushes it without dispatching a navigation event. Not fixed: it changes what a language switch means
-(keep the current page or go home), which this task did not decide.
+then pushes it without dispatching a navigation event. **Fixed on branch `optimize`** (Step 0): the switch
+now builds the same page in the new language (`buildPageLanguageUrl`), keeps the query and hash,
+dispatches the router's navigation event so links, tabs and metadata follow the address bar, and
+leaves the scroll position alone. Checked in headless Chrome 158: `/fr/events/thermal-cup/rules?ref=mail#rules`
+→ `/ar/events/thermal-cup/rules?ref=mail#rules` with `lang=ar`, `dir=rtl`, the rules tab still
+selected, Arabic hero copy and scroll 420 → 420; back returns to French, forward to Arabic, and a
+reload lands on the Arabic rules page. No console errors.

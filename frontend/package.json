@@ -11,6 +11,7 @@
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr --emptyOutDir && node scripts/prerender.mjs",
     "preview": "vite preview",
     "check:i18n": "node scripts/check-i18n.mjs",
+    "measure:memory": "node scripts/measure-memory.mjs",
     "lint": "eslint src scripts server api vite.config.js",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

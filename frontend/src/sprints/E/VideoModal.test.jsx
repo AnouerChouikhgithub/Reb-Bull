@@ -3,6 +3,7 @@
 // Blink's text-track registry keeps the video element, and with it the dialog,
 // alive after React removed the portal. Detaching the track before unmount
 // releases the subtree. This test pins that cleanup.
+import { StrictMode } from 'react';
 import { describe, expect, it } from 'vitest';
 import { render } from '@testing-library/react';
 import VideoModal from './VideoModal';
@@ -20,6 +21,20 @@ describe('video dialog cleanup', () => {
       <I18nProvider initialLanguage="en">
         <VideoModal video={video} onClose={() => {}} />
       </I18nProvider>,
+    );
+
+    const player = document.querySelector('video');
+    expect(player).toBeTruthy();
+    expect(player.querySelectorAll('track')).toHaveLength(1);
+  });
+
+  it('keeps the captions after Strict Mode re-runs the effects', () => {
+    render(
+      <StrictMode>
+        <I18nProvider initialLanguage="en">
+          <VideoModal video={video} onClose={() => {}} />
+        </I18nProvider>
+      </StrictMode>,
     );
 
     const player = document.querySelector('video');

@@ -1,0 +1,1448 @@
+{
+  "label": "LOCAL BUILD, not the live site",
+  "liveUrlSupplied": false,
+  "liveUrlNote": "The URL field in the request contained the literal placeholder PASTE_URL_HERE, so no live site existed to measure. Everything here comes from a production build served on 127.0.0.1.",
+  "measuredUrl": "http://127.0.0.1:4173/fr/",
+  "measuredUrlNote": "vite preview of the local production build, loopback only",
+  "measuredAt": "2026-12-04T06:21:22.648Z",
+  "measuredAtLocal": "Fri Dec 04 2026 07:21:22 GMT+0100 (West Africa Time)",
+  "measurementWindow": {
+    "firstRunFileMtime": "2026-12-04T06:04:57.786Z",
+    "lastRunFileMtime": "2026-12-04T06:17:11.107Z",
+    "files": [
+      {
+        "file": "desktop-1.log",
+        "mtime": "2026-12-04T06:04:57.786Z"
+      },
+      {
+        "file": "desktop-2.log",
+        "mtime": "2026-12-04T06:07:05.058Z"
+      },
+      {
+        "file": "desktop-3.log",
+        "mtime": "2026-12-04T06:10:51.246Z"
+      },
+      {
+        "file": "mobile-1.log",
+        "mtime": "2026-12-04T06:12:57.954Z"
+      },
+      {
+        "file": "mobile-2.log",
+        "mtime": "2026-12-04T06:15:04.792Z"
+      },
+      {
+        "file": "mobile-3.log",
+        "mtime": "2026-12-04T06:17:11.107Z"
+      }
+    ]
+  },
+  "commit": {
+    "sha": "a0a1d07",
+    "verified": true,
+    "how": "git rev-parse --short HEAD in frontend/ of the tree that was built",
+    "branch": "step0-fixes",
+    "note": "Local build of the working tree; the only tracked-file difference from HEAD was an untracked frontend/docs/ directory that is not part of dist/."
+  },
+  "chrome": "158.0.8127.108",
+  "machine": "win32 10.0.26300 x64, 11th Gen Intel(R) Core(TM) i5-11300H @ 3.10GHz, 7.8 GB RAM",
+  "harness": {
+    "script": "frontend/scripts/measure-memory.mjs (on origin/step0-fixes)",
+    "copy": "copied unmodified to %TEMP%/proof-harness/measure-memory.mjs, outside the repository",
+    "command": "MM_VIEWPORT=<viewport> node measure-memory.mjs http://127.0.0.1:4173/fr/",
+    "runsPerViewport": 3,
+    "cyclesPerRun": 20,
+    "chromeFlags": "fresh --user-data-dir per run, --disable-extensions, --no-first-run, off-screen window, --disable-renderer-backgrounding",
+    "sampling": "JS heap from CDP Performance.getMetrics after HeapProfiler.collectGarbage; renderer private and all-Chrome total from Get-Process PrivateMemorySize64 over the process tree of that run only"
+  },
+  "budgetBytes": 300000000,
+  "units": "bytes; MB = 1,000,000 bytes (decimal), matching the 300,000,000 byte limit",
+  "verdict": "PASS",
+  "peakPageRendererPrivateBytes": 73211904,
+  "summary": {
+    "desktop": {
+      "runs": 3,
+      "samples": 87,
+      "limitBytes": 300000000,
+      "metricUnderLimit": "page renderer private memory, peak",
+      "peakPageRendererPrivateBytes": 73211904,
+      "pageRendererPrivate": {
+        "count": 87,
+        "min": 33935360,
+        "median": 65560576,
+        "peak": 73211904,
+        "minMB": 33.9,
+        "medianMB": 65.6,
+        "peakMB": 73.2
+      },
+      "jsHeap": {
+        "count": 87,
+        "min": 1747744,
+        "median": 4382364,
+        "peak": 5093020,
+        "minMB": 1.7,
+        "medianMB": 4.4,
+        "peakMB": 5.1
+      },
+      "chromeTotalPrivate": {
+        "count": 87,
+        "min": 348573696,
+        "median": 550817792,
+        "peak": 572383232,
+        "minMB": 348.6,
+        "medianMB": 550.8,
+        "peakMB": 572.4
+      },
+      "jsHeapPeakCycles": {
+        "count": 60,
+        "min": 4366100,
+        "median": 4384890,
+        "peak": 5093020,
+        "minMB": 4.4,
+        "medianMB": 4.4,
+        "peakMB": 5.1
+      },
+      "pageRendererPeakCycles": {
+        "count": 60,
+        "min": 62996480,
+        "median": 65896448,
+        "peak": 73211904,
+        "minMB": 63,
+        "medianMB": 65.9,
+        "peakMB": 73.2
+      },
+      "chromeTotalPeakCycles": {
+        "count": 60,
+        "min": 468287488,
+        "median": 552630272,
+        "peak": 566317056,
+        "minMB": 468.3,
+        "medianMB": 552.6,
+        "peakMB": 566.3
+      },
+      "cyclesPerRun": 20,
+      "pass": true,
+      "allChromeExceedsBudget": true,
+      "runPeaksBytes": [
+        71020544,
+        72433664,
+        73211904
+      ]
+    },
+    "mobile": {
+      "runs": 3,
+      "samples": 87,
+      "limitBytes": 300000000,
+      "metricUnderLimit": "page renderer private memory, peak",
+      "peakPageRendererPrivateBytes": 66945024,
+      "pageRendererPrivate": {
+        "count": 87,
+        "min": 33304576,
+        "median": 59768832,
+        "peak": 66945024,
+        "minMB": 33.3,
+        "medianMB": 59.8,
+        "peakMB": 66.9
+      },
+      "jsHeap": {
+        "count": 87,
+        "min": 1747992,
+        "median": 4363628,
+        "peak": 6424360,
+        "minMB": 1.7,
+        "medianMB": 4.4,
+        "peakMB": 6.4
+      },
+      "chromeTotalPrivate": {
+        "count": 87,
+        "min": 327069696,
+        "median": 421867520,
+        "peak": 494342144,
+        "minMB": 327.1,
+        "medianMB": 421.9,
+        "peakMB": 494.3
+      },
+      "jsHeapPeakCycles": {
+        "count": 60,
+        "min": 4360716,
+        "median": 4364306,
+        "peak": 6424360,
+        "minMB": 4.4,
+        "medianMB": 4.4,
+        "peakMB": 6.4
+      },
+      "pageRendererPeakCycles": {
+        "count": 60,
+        "min": 58712064,
+        "median": 61194240,
+        "peak": 66945024,
+        "minMB": 58.7,
+        "medianMB": 61.2,
+        "peakMB": 66.9
+      },
+      "chromeTotalPeakCycles": {
+        "count": 60,
+        "min": 394743808,
+        "median": 421537792,
+        "peak": 432603136,
+        "minMB": 394.7,
+        "medianMB": 421.5,
+        "peakMB": 432.6
+      },
+      "cyclesPerRun": 20,
+      "pass": true,
+      "allChromeExceedsBudget": true,
+      "runPeaksBytes": [
+        66678784,
+        66068480,
+        66945024
+      ]
+    }
+  },
+  "runs": [
+    {
+      "viewport": "desktop",
+      "run": 1,
+      "log": "harness log desktop-1.log",
+      "size": "1366x768",
+      "pageRendererPid": 20116,
+      "moments": [
+        {
+          "moment": "home idle",
+          "heap": 1750820,
+          "rendererPrivate": 33955840,
+          "chromeTotal": 348573696
+        },
+        {
+          "moment": "home scrolled",
+          "heap": 1945268,
+          "rendererPrivate": 36417536,
+          "chromeTotal": 412491776
+        },
+        {
+          "moment": "gallery slides",
+          "heap": 2006032,
+          "rendererPrivate": 36950016,
+          "chromeTotal": 430239744
+        },
+        {
+          "moment": "video open/close",
+          "heap": 2145184,
+          "rendererPrivate": 41517056,
+          "chromeTotal": 513806336
+        },
+        {
+          "moment": "search",
+          "heap": 2196008,
+          "rendererPrivate": 42307584,
+          "chromeTotal": 546435072
+        },
+        {
+          "moment": "story page",
+          "heap": 3138388,
+          "rendererPrivate": 43937792,
+          "chromeTotal": 539467776
+        },
+        {
+          "moment": "athlete page",
+          "heap": 4114264,
+          "rendererPrivate": 47833088,
+          "chromeTotal": 462016512
+        },
+        {
+          "moment": "event page, 3 tabs",
+          "heap": 4321628,
+          "rendererPrivate": 56356864,
+          "chromeTotal": 435175424
+        },
+        {
+          "moment": "language + theme",
+          "heap": 4748188,
+          "rendererPrivate": 62767104,
+          "chromeTotal": 487993344
+        },
+        {
+          "moment": "cycle 1",
+          "heap": 5090140,
+          "rendererPrivate": 65224704,
+          "chromeTotal": 545091584
+        },
+        {
+          "moment": "cycle 2",
+          "heap": 4388440,
+          "rendererPrivate": 69394432,
+          "chromeTotal": 551432192
+        },
+        {
+          "moment": "cycle 3",
+          "heap": 4389996,
+          "rendererPrivate": 69840896,
+          "chromeTotal": 559763456
+        },
+        {
+          "moment": "cycle 4",
+          "heap": 4384524,
+          "rendererPrivate": 70901760,
+          "chromeTotal": 557969408
+        },
+        {
+          "moment": "cycle 5",
+          "heap": 4378552,
+          "rendererPrivate": 71020544,
+          "chromeTotal": 555773952
+        },
+        {
+          "moment": "cycle 6",
+          "heap": 4382364,
+          "rendererPrivate": 64516096,
+          "chromeTotal": 539222016
+        },
+        {
+          "moment": "cycle 7",
+          "heap": 4369692,
+          "rendererPrivate": 65024000,
+          "chromeTotal": 549601280
+        },
+        {
+          "moment": "cycle 8",
+          "heap": 4388888,
+          "rendererPrivate": 62996480,
+          "chromeTotal": 540385280
+        },
+        {
+          "moment": "cycle 9",
+          "heap": 4379996,
+          "rendererPrivate": 66220032,
+          "chromeTotal": 543256576
+        },
+        {
+          "moment": "cycle 10",
+          "heap": 4391384,
+          "rendererPrivate": 65560576,
+          "chromeTotal": 548483072
+        },
+        {
+          "moment": "cycle 11",
+          "heap": 4381152,
+          "rendererPrivate": 65323008,
+          "chromeTotal": 552607744
+        },
+        {
+          "moment": "cycle 12",
+          "heap": 4382840,
+          "rendererPrivate": 66138112,
+          "chromeTotal": 550817792
+        },
+        {
+          "moment": "cycle 13",
+          "heap": 4384236,
+          "rendererPrivate": 65896448,
+          "chromeTotal": 556900352
+        },
+        {
+          "moment": "cycle 14",
+          "heap": 4387608,
+          "rendererPrivate": 65662976,
+          "chromeTotal": 552833024
+        },
+        {
+          "moment": "cycle 15",
+          "heap": 4378776,
+          "rendererPrivate": 65585152,
+          "chromeTotal": 547487744
+        },
+        {
+          "moment": "cycle 16",
+          "heap": 4385900,
+          "rendererPrivate": 65589248,
+          "chromeTotal": 545492992
+        },
+        {
+          "moment": "cycle 17",
+          "heap": 4379984,
+          "rendererPrivate": 67272704,
+          "chromeTotal": 551821312
+        },
+        {
+          "moment": "cycle 18",
+          "heap": 4386212,
+          "rendererPrivate": 65896448,
+          "chromeTotal": 551739392
+        },
+        {
+          "moment": "cycle 19",
+          "heap": 4386296,
+          "rendererPrivate": 66301952,
+          "chromeTotal": 468287488
+        },
+        {
+          "moment": "cycle 20",
+          "heap": 4390196,
+          "rendererPrivate": 66560000,
+          "chromeTotal": 531283968
+        }
+      ],
+      "peakAllMoments": {
+        "heap": 5090140,
+        "rendererPrivate": 71020544,
+        "chromeTotal": 559763456
+      },
+      "peakCycles": {
+        "heap": 5090140,
+        "rendererPrivate": 71020544,
+        "chromeTotal": 559763456
+      },
+      "peakRendererPrivate": 71020544,
+      "underBudget": true
+    },
+    {
+      "viewport": "desktop",
+      "run": 2,
+      "log": "harness log desktop-2.log",
+      "size": "1366x768",
+      "pageRendererPid": 11448,
+      "moments": [
+        {
+          "moment": "home idle",
+          "heap": 1747744,
+          "rendererPrivate": 34209792,
+          "chromeTotal": 367874048
+        },
+        {
+          "moment": "home scrolled",
+          "heap": 1946224,
+          "rendererPrivate": 36012032,
+          "chromeTotal": 399785984
+        },
+        {
+          "moment": "gallery slides",
+          "heap": 2006516,
+          "rendererPrivate": 37916672,
+          "chromeTotal": 415621120
+        },
+        {
+          "moment": "video open/close",
+          "heap": 2145668,
+          "rendererPrivate": 42557440,
+          "chromeTotal": 481427456
+        },
+        {
+          "moment": "search",
+          "heap": 2195676,
+          "rendererPrivate": 43417600,
+          "chromeTotal": 562233344
+        },
+        {
+          "moment": "story page",
+          "heap": 3140764,
+          "rendererPrivate": 44916736,
+          "chromeTotal": 568045568
+        },
+        {
+          "moment": "athlete page",
+          "heap": 4113924,
+          "rendererPrivate": 47788032,
+          "chromeTotal": 570892288
+        },
+        {
+          "moment": "event page, 3 tabs",
+          "heap": 4324964,
+          "rendererPrivate": 57073664,
+          "chromeTotal": 534028288
+        },
+        {
+          "moment": "language + theme",
+          "heap": 4751572,
+          "rendererPrivate": 63307776,
+          "chromeTotal": 481280000
+        },
+        {
+          "moment": "cycle 1",
+          "heap": 5093020,
+          "rendererPrivate": 66330624,
+          "chromeTotal": 532979712
+        },
+        {
+          "moment": "cycle 2",
+          "heap": 4386892,
+          "rendererPrivate": 70074368,
+          "chromeTotal": 550125568
+        },
+        {
+          "moment": "cycle 3",
+          "heap": 4377216,
+          "rendererPrivate": 69242880,
+          "chromeTotal": 554672128
+        },
+        {
+          "moment": "cycle 4",
+          "heap": 4387376,
+          "rendererPrivate": 71118848,
+          "chromeTotal": 554315776
+        },
+        {
+          "moment": "cycle 5",
+          "heap": 4377944,
+          "rendererPrivate": 71700480,
+          "chromeTotal": 558489600
+        },
+        {
+          "moment": "cycle 6",
+          "heap": 4382140,
+          "rendererPrivate": 72433664,
+          "chromeTotal": 564211712
+        },
+        {
+          "moment": "cycle 7",
+          "heap": 4379700,
+          "rendererPrivate": 65949696,
+          "chromeTotal": 552984576
+        },
+        {
+          "moment": "cycle 8",
+          "heap": 4386852,
+          "rendererPrivate": 64495616,
+          "chromeTotal": 552513536
+        },
+        {
+          "moment": "cycle 9",
+          "heap": 4389228,
+          "rendererPrivate": 65781760,
+          "chromeTotal": 502165504
+        },
+        {
+          "moment": "cycle 10",
+          "heap": 4390888,
+          "rendererPrivate": 65925120,
+          "chromeTotal": 537264128
+        },
+        {
+          "moment": "cycle 11",
+          "heap": 4385892,
+          "rendererPrivate": 65581056,
+          "chromeTotal": 549707776
+        },
+        {
+          "moment": "cycle 12",
+          "heap": 4389808,
+          "rendererPrivate": 65372160,
+          "chromeTotal": 553627648
+        },
+        {
+          "moment": "cycle 13",
+          "heap": 4381276,
+          "rendererPrivate": 65622016,
+          "chromeTotal": 553328640
+        },
+        {
+          "moment": "cycle 14",
+          "heap": 4388904,
+          "rendererPrivate": 65261568,
+          "chromeTotal": 550457344
+        },
+        {
+          "moment": "cycle 15",
+          "heap": 4386500,
+          "rendererPrivate": 65265664,
+          "chromeTotal": 560029696
+        },
+        {
+          "moment": "cycle 16",
+          "heap": 4370724,
+          "rendererPrivate": 65974272,
+          "chromeTotal": 561094656
+        },
+        {
+          "moment": "cycle 17",
+          "heap": 4385764,
+          "rendererPrivate": 66019328,
+          "chromeTotal": 562249728
+        },
+        {
+          "moment": "cycle 18",
+          "heap": 4390880,
+          "rendererPrivate": 65867776,
+          "chromeTotal": 554098688
+        },
+        {
+          "moment": "cycle 19",
+          "heap": 4383344,
+          "rendererPrivate": 65585152,
+          "chromeTotal": 557371392
+        },
+        {
+          "moment": "cycle 20",
+          "heap": 4389564,
+          "rendererPrivate": 66220032,
+          "chromeTotal": 485826560
+        }
+      ],
+      "peakAllMoments": {
+        "heap": 5093020,
+        "rendererPrivate": 72433664,
+        "chromeTotal": 570892288
+      },
+      "peakCycles": {
+        "heap": 5093020,
+        "rendererPrivate": 72433664,
+        "chromeTotal": 564211712
+      },
+      "peakRendererPrivate": 72433664,
+      "underBudget": true
+    },
+    {
+      "viewport": "desktop",
+      "run": 3,
+      "log": "harness log desktop-3.log",
+      "size": "1366x768",
+      "pageRendererPid": 24468,
+      "moments": [
+        {
+          "moment": "home idle",
+          "heap": 1747744,
+          "rendererPrivate": 33935360,
+          "chromeTotal": 367128576
+        },
+        {
+          "moment": "home scrolled",
+          "heap": 1946300,
+          "rendererPrivate": 35774464,
+          "chromeTotal": 405544960
+        },
+        {
+          "moment": "gallery slides",
+          "heap": 2006492,
+          "rendererPrivate": 38207488,
+          "chromeTotal": 418938880
+        },
+        {
+          "moment": "video open/close",
+          "heap": 2145692,
+          "rendererPrivate": 42618880,
+          "chromeTotal": 483569664
+        },
+        {
+          "moment": "search",
+          "heap": 2195756,
+          "rendererPrivate": 43270144,
+          "chromeTotal": 564314112
+        },
+        {
+          "moment": "story page",
+          "heap": 3138148,
+          "rendererPrivate": 44974080,
+          "chromeTotal": 569565184
+        },
+        {
+          "moment": "athlete page",
+          "heap": 4114068,
+          "rendererPrivate": 47919104,
+          "chromeTotal": 572383232
+        },
+        {
+          "moment": "event page, 3 tabs",
+          "heap": 4321176,
+          "rendererPrivate": 56840192,
+          "chromeTotal": 534528000
+        },
+        {
+          "moment": "language + theme",
+          "heap": 4749128,
+          "rendererPrivate": 63467520,
+          "chromeTotal": 482725888
+        },
+        {
+          "moment": "cycle 1",
+          "heap": 5084112,
+          "rendererPrivate": 65888256,
+          "chromeTotal": 540577792
+        },
+        {
+          "moment": "cycle 2",
+          "heap": 4383780,
+          "rendererPrivate": 69640192,
+          "chromeTotal": 547115008
+        },
+        {
+          "moment": "cycle 3",
+          "heap": 4380488,
+          "rendererPrivate": 69300224,
+          "chromeTotal": 552652800
+        },
+        {
+          "moment": "cycle 4",
+          "heap": 4389364,
+          "rendererPrivate": 70909952,
+          "chromeTotal": 554962944
+        },
+        {
+          "moment": "cycle 5",
+          "heap": 4385256,
+          "rendererPrivate": 71495680,
+          "chromeTotal": 560762880
+        },
+        {
+          "moment": "cycle 6",
+          "heap": 4383804,
+          "rendererPrivate": 73211904,
+          "chromeTotal": 560623616
+        },
+        {
+          "moment": "cycle 7",
+          "heap": 4378636,
+          "rendererPrivate": 65855488,
+          "chromeTotal": 543408128
+        },
+        {
+          "moment": "cycle 8",
+          "heap": 4367064,
+          "rendererPrivate": 65744896,
+          "chromeTotal": 546799616
+        },
+        {
+          "moment": "cycle 9",
+          "heap": 4382380,
+          "rendererPrivate": 65974272,
+          "chromeTotal": 551272448
+        },
+        {
+          "moment": "cycle 10",
+          "heap": 4385912,
+          "rendererPrivate": 65286144,
+          "chromeTotal": 555950080
+        },
+        {
+          "moment": "cycle 11",
+          "heap": 4380256,
+          "rendererPrivate": 65396736,
+          "chromeTotal": 551854080
+        },
+        {
+          "moment": "cycle 12",
+          "heap": 4389340,
+          "rendererPrivate": 65056768,
+          "chromeTotal": 559083520
+        },
+        {
+          "moment": "cycle 13",
+          "heap": 4380204,
+          "rendererPrivate": 65515520,
+          "chromeTotal": 557613056
+        },
+        {
+          "moment": "cycle 14",
+          "heap": 4385400,
+          "rendererPrivate": 65966080,
+          "chromeTotal": 566317056
+        },
+        {
+          "moment": "cycle 15",
+          "heap": 4366100,
+          "rendererPrivate": 65310720,
+          "chromeTotal": 556019712
+        },
+        {
+          "moment": "cycle 16",
+          "heap": 4383612,
+          "rendererPrivate": 65019904,
+          "chromeTotal": 555663360
+        },
+        {
+          "moment": "cycle 17",
+          "heap": 4387000,
+          "rendererPrivate": 66314240,
+          "chromeTotal": 554393600
+        },
+        {
+          "moment": "cycle 18",
+          "heap": 4383328,
+          "rendererPrivate": 65077248,
+          "chromeTotal": 558374912
+        },
+        {
+          "moment": "cycle 19",
+          "heap": 4382400,
+          "rendererPrivate": 66195456,
+          "chromeTotal": 557146112
+        },
+        {
+          "moment": "cycle 20",
+          "heap": 4369540,
+          "rendererPrivate": 65560576,
+          "chromeTotal": 473628672
+        }
+      ],
+      "peakAllMoments": {
+        "heap": 5084112,
+        "rendererPrivate": 73211904,
+        "chromeTotal": 572383232
+      },
+      "peakCycles": {
+        "heap": 5084112,
+        "rendererPrivate": 73211904,
+        "chromeTotal": 566317056
+      },
+      "peakRendererPrivate": 73211904,
+      "underBudget": true
+    },
+    {
+      "viewport": "mobile",
+      "run": 1,
+      "log": "harness log mobile-1.log",
+      "size": "390x844",
+      "pageRendererPid": 24060,
+      "moments": [
+        {
+          "moment": "home idle",
+          "heap": 1748568,
+          "rendererPrivate": 33304576,
+          "chromeTotal": 328515584
+        },
+        {
+          "moment": "home scrolled",
+          "heap": 1944160,
+          "rendererPrivate": 35680256,
+          "chromeTotal": 340205568
+        },
+        {
+          "moment": "gallery slides",
+          "heap": 2010636,
+          "rendererPrivate": 36962304,
+          "chromeTotal": 367554560
+        },
+        {
+          "moment": "video open/close",
+          "heap": 2148372,
+          "rendererPrivate": 41017344,
+          "chromeTotal": 447524864
+        },
+        {
+          "moment": "search",
+          "heap": 2198872,
+          "rendererPrivate": 42127360,
+          "chromeTotal": 493232128
+        },
+        {
+          "moment": "story page",
+          "heap": 3160484,
+          "rendererPrivate": 44052480,
+          "chromeTotal": 484544512
+        },
+        {
+          "moment": "athlete page",
+          "heap": 4114892,
+          "rendererPrivate": 47124480,
+          "chromeTotal": 482500608
+        },
+        {
+          "moment": "event page, 3 tabs",
+          "heap": 4320880,
+          "rendererPrivate": 55074816,
+          "chromeTotal": 468336640
+        },
+        {
+          "moment": "language + theme",
+          "heap": 4644808,
+          "rendererPrivate": 56344576,
+          "chromeTotal": 378171392
+        },
+        {
+          "moment": "cycle 1",
+          "heap": 5077236,
+          "rendererPrivate": 61591552,
+          "chromeTotal": 409559040
+        },
+        {
+          "moment": "cycle 2",
+          "heap": 4360744,
+          "rendererPrivate": 63528960,
+          "chromeTotal": 416735232
+        },
+        {
+          "moment": "cycle 3",
+          "heap": 4362552,
+          "rendererPrivate": 64937984,
+          "chromeTotal": 423292928
+        },
+        {
+          "moment": "cycle 4",
+          "heap": 4361480,
+          "rendererPrivate": 66252800,
+          "chromeTotal": 422014976
+        },
+        {
+          "moment": "cycle 5",
+          "heap": 4363356,
+          "rendererPrivate": 65650688,
+          "chromeTotal": 423817216
+        },
+        {
+          "moment": "cycle 6",
+          "heap": 4361400,
+          "rendererPrivate": 66678784,
+          "chromeTotal": 425287680
+        },
+        {
+          "moment": "cycle 7",
+          "heap": 4364312,
+          "rendererPrivate": 59441152,
+          "chromeTotal": 414711808
+        },
+        {
+          "moment": "cycle 8",
+          "heap": 4363628,
+          "rendererPrivate": 59330560,
+          "chromeTotal": 418217984
+        },
+        {
+          "moment": "cycle 9",
+          "heap": 4363788,
+          "rendererPrivate": 58712064,
+          "chromeTotal": 415203328
+        },
+        {
+          "moment": "cycle 10",
+          "heap": 4364428,
+          "rendererPrivate": 59076608,
+          "chromeTotal": 415821824
+        },
+        {
+          "moment": "cycle 11",
+          "heap": 4364980,
+          "rendererPrivate": 58748928,
+          "chromeTotal": 417828864
+        },
+        {
+          "moment": "cycle 12",
+          "heap": 4365040,
+          "rendererPrivate": 59961344,
+          "chromeTotal": 421011456
+        },
+        {
+          "moment": "cycle 13",
+          "heap": 4364636,
+          "rendererPrivate": 58925056,
+          "chromeTotal": 421593088
+        },
+        {
+          "moment": "cycle 14",
+          "heap": 4363876,
+          "rendererPrivate": 59842560,
+          "chromeTotal": 423567360
+        },
+        {
+          "moment": "cycle 15",
+          "heap": 4365452,
+          "rendererPrivate": 59310080,
+          "chromeTotal": 419717120
+        },
+        {
+          "moment": "cycle 16",
+          "heap": 4365540,
+          "rendererPrivate": 59113472,
+          "chromeTotal": 415580160
+        },
+        {
+          "moment": "cycle 17",
+          "heap": 4365560,
+          "rendererPrivate": 58834944,
+          "chromeTotal": 415518720
+        },
+        {
+          "moment": "cycle 18",
+          "heap": 4364700,
+          "rendererPrivate": 59203584,
+          "chromeTotal": 418045952
+        },
+        {
+          "moment": "cycle 19",
+          "heap": 4365880,
+          "rendererPrivate": 59600896,
+          "chromeTotal": 419999744
+        },
+        {
+          "moment": "cycle 20",
+          "heap": 4364200,
+          "rendererPrivate": 59908096,
+          "chromeTotal": 395444224
+        }
+      ],
+      "peakAllMoments": {
+        "heap": 5077236,
+        "rendererPrivate": 66678784,
+        "chromeTotal": 493232128
+      },
+      "peakCycles": {
+        "heap": 5077236,
+        "rendererPrivate": 66678784,
+        "chromeTotal": 425287680
+      },
+      "peakRendererPrivate": 66678784,
+      "underBudget": true
+    },
+    {
+      "viewport": "mobile",
+      "run": 2,
+      "log": "harness log mobile-2.log",
+      "size": "390x844",
+      "pageRendererPid": 12208,
+      "moments": [
+        {
+          "moment": "home idle",
+          "heap": 1747992,
+          "rendererPrivate": 34078720,
+          "chromeTotal": 333209600
+        },
+        {
+          "moment": "home scrolled",
+          "heap": 1944156,
+          "rendererPrivate": 36372480,
+          "chromeTotal": 356765696
+        },
+        {
+          "moment": "gallery slides",
+          "heap": 2010568,
+          "rendererPrivate": 38117376,
+          "chromeTotal": 369778688
+        },
+        {
+          "moment": "video open/close",
+          "heap": 2148304,
+          "rendererPrivate": 42270720,
+          "chromeTotal": 454496256
+        },
+        {
+          "moment": "search",
+          "heap": 2198780,
+          "rendererPrivate": 43286528,
+          "chromeTotal": 494342144
+        },
+        {
+          "moment": "story page",
+          "heap": 3160360,
+          "rendererPrivate": 44920832,
+          "chromeTotal": 487526400
+        },
+        {
+          "moment": "athlete page",
+          "heap": 4114748,
+          "rendererPrivate": 47480832,
+          "chromeTotal": 492425216
+        },
+        {
+          "moment": "event page, 3 tabs",
+          "heap": 4320816,
+          "rendererPrivate": 55169024,
+          "chromeTotal": 472129536
+        },
+        {
+          "moment": "language + theme",
+          "heap": 4644716,
+          "rendererPrivate": 57085952,
+          "chromeTotal": 383021056
+        },
+        {
+          "moment": "cycle 1",
+          "heap": 5076772,
+          "rendererPrivate": 62574592,
+          "chromeTotal": 417849344
+        },
+        {
+          "moment": "cycle 2",
+          "heap": 4361644,
+          "rendererPrivate": 62779392,
+          "chromeTotal": 419774464
+        },
+        {
+          "moment": "cycle 3",
+          "heap": 4361680,
+          "rendererPrivate": 64614400,
+          "chromeTotal": 422821888
+        },
+        {
+          "moment": "cycle 4",
+          "heap": 4361392,
+          "rendererPrivate": 66068480,
+          "chromeTotal": 426921984
+        },
+        {
+          "moment": "cycle 5",
+          "heap": 4363940,
+          "rendererPrivate": 65081344,
+          "chromeTotal": 428351488
+        },
+        {
+          "moment": "cycle 6",
+          "heap": 4362724,
+          "rendererPrivate": 64471040,
+          "chromeTotal": 425447424
+        },
+        {
+          "moment": "cycle 7",
+          "heap": 4363924,
+          "rendererPrivate": 61132800,
+          "chromeTotal": 419160064
+        },
+        {
+          "moment": "cycle 8",
+          "heap": 4360716,
+          "rendererPrivate": 60559360,
+          "chromeTotal": 419708928
+        },
+        {
+          "moment": "cycle 9",
+          "heap": 4364300,
+          "rendererPrivate": 59654144,
+          "chromeTotal": 417894400
+        },
+        {
+          "moment": "cycle 10",
+          "heap": 4364984,
+          "rendererPrivate": 59408384,
+          "chromeTotal": 419880960
+        },
+        {
+          "moment": "cycle 11",
+          "heap": 4364216,
+          "rendererPrivate": 59772928,
+          "chromeTotal": 422088704
+        },
+        {
+          "moment": "cycle 12",
+          "heap": 4364552,
+          "rendererPrivate": 59117568,
+          "chromeTotal": 422981632
+        },
+        {
+          "moment": "cycle 13",
+          "heap": 4361216,
+          "rendererPrivate": 60346368,
+          "chromeTotal": 423788544
+        },
+        {
+          "moment": "cycle 14",
+          "heap": 4366148,
+          "rendererPrivate": 59478016,
+          "chromeTotal": 420732928
+        },
+        {
+          "moment": "cycle 15",
+          "heap": 4364668,
+          "rendererPrivate": 59768832,
+          "chromeTotal": 422649856
+        },
+        {
+          "moment": "cycle 16",
+          "heap": 4362728,
+          "rendererPrivate": 59813888,
+          "chromeTotal": 423108608
+        },
+        {
+          "moment": "cycle 17",
+          "heap": 4364012,
+          "rendererPrivate": 59772928,
+          "chromeTotal": 423620608
+        },
+        {
+          "moment": "cycle 18",
+          "heap": 4364736,
+          "rendererPrivate": 59273216,
+          "chromeTotal": 421482496
+        },
+        {
+          "moment": "cycle 19",
+          "heap": 4365304,
+          "rendererPrivate": 60194816,
+          "chromeTotal": 424095744
+        },
+        {
+          "moment": "cycle 20",
+          "heap": 4364244,
+          "rendererPrivate": 60567552,
+          "chromeTotal": 398680064
+        }
+      ],
+      "peakAllMoments": {
+        "heap": 5076772,
+        "rendererPrivate": 66068480,
+        "chromeTotal": 494342144
+      },
+      "peakCycles": {
+        "heap": 5076772,
+        "rendererPrivate": 66068480,
+        "chromeTotal": 428351488
+      },
+      "peakRendererPrivate": 66068480,
+      "underBudget": true
+    },
+    {
+      "viewport": "mobile",
+      "run": 3,
+      "log": "harness log mobile-3.log",
+      "size": "390x844",
+      "pageRendererPid": 29124,
+      "moments": [
+        {
+          "moment": "home idle",
+          "heap": 1748544,
+          "rendererPrivate": 33894400,
+          "chromeTotal": 327069696
+        },
+        {
+          "moment": "home scrolled",
+          "heap": 1944168,
+          "rendererPrivate": 35934208,
+          "chromeTotal": 353263616
+        },
+        {
+          "moment": "gallery slides",
+          "heap": 2010632,
+          "rendererPrivate": 37306368,
+          "chromeTotal": 365486080
+        },
+        {
+          "moment": "video open/close",
+          "heap": 2148392,
+          "rendererPrivate": 41144320,
+          "chromeTotal": 454287360
+        },
+        {
+          "moment": "search",
+          "heap": 2198816,
+          "rendererPrivate": 42266624,
+          "chromeTotal": 490262528
+        },
+        {
+          "moment": "story page",
+          "heap": 3160384,
+          "rendererPrivate": 43855872,
+          "chromeTotal": 480194560
+        },
+        {
+          "moment": "athlete page",
+          "heap": 4114772,
+          "rendererPrivate": 47194112,
+          "chromeTotal": 485572608
+        },
+        {
+          "moment": "event page, 3 tabs",
+          "heap": 4320780,
+          "rendererPrivate": 55431168,
+          "chromeTotal": 470749184
+        },
+        {
+          "moment": "language + theme",
+          "heap": 4644728,
+          "rendererPrivate": 56713216,
+          "chromeTotal": 385155072
+        },
+        {
+          "moment": "cycle 1",
+          "heap": 5078552,
+          "rendererPrivate": 61698048,
+          "chromeTotal": 411926528
+        },
+        {
+          "moment": "cycle 2",
+          "heap": 4362856,
+          "rendererPrivate": 63201280,
+          "chromeTotal": 422486016
+        },
+        {
+          "moment": "cycle 3",
+          "heap": 4363360,
+          "rendererPrivate": 64466944,
+          "chromeTotal": 425959424
+        },
+        {
+          "moment": "cycle 4",
+          "heap": 4362584,
+          "rendererPrivate": 64258048,
+          "chromeTotal": 423141376
+        },
+        {
+          "moment": "cycle 5",
+          "heap": 4364912,
+          "rendererPrivate": 65343488,
+          "chromeTotal": 424906752
+        },
+        {
+          "moment": "cycle 6",
+          "heap": 4362104,
+          "rendererPrivate": 66945024,
+          "chromeTotal": 427970560
+        },
+        {
+          "moment": "cycle 7",
+          "heap": 6424360,
+          "rendererPrivate": 63647744,
+          "chromeTotal": 418734080
+        },
+        {
+          "moment": "cycle 8",
+          "heap": 4362580,
+          "rendererPrivate": 63848448,
+          "chromeTotal": 394743808
+        },
+        {
+          "moment": "cycle 9",
+          "heap": 4363356,
+          "rendererPrivate": 62013440,
+          "chromeTotal": 418095104
+        },
+        {
+          "moment": "cycle 10",
+          "heap": 4365200,
+          "rendererPrivate": 61894656,
+          "chromeTotal": 421867520
+        },
+        {
+          "moment": "cycle 11",
+          "heap": 4365840,
+          "rendererPrivate": 62541824,
+          "chromeTotal": 425259008
+        },
+        {
+          "moment": "cycle 12",
+          "heap": 4365156,
+          "rendererPrivate": 62468096,
+          "chromeTotal": 425263104
+        },
+        {
+          "moment": "cycle 13",
+          "heap": 4365520,
+          "rendererPrivate": 61992960,
+          "chromeTotal": 432603136
+        },
+        {
+          "moment": "cycle 14",
+          "heap": 4365088,
+          "rendererPrivate": 61317120,
+          "chromeTotal": 425426944
+        },
+        {
+          "moment": "cycle 15",
+          "heap": 4364500,
+          "rendererPrivate": 61378560,
+          "chromeTotal": 405274624
+        },
+        {
+          "moment": "cycle 16",
+          "heap": 4363984,
+          "rendererPrivate": 61157376,
+          "chromeTotal": 420519936
+        },
+        {
+          "moment": "cycle 17",
+          "heap": 4364620,
+          "rendererPrivate": 61190144,
+          "chromeTotal": 422559744
+        },
+        {
+          "moment": "cycle 18",
+          "heap": 4365424,
+          "rendererPrivate": 61198336,
+          "chromeTotal": 423329792
+        },
+        {
+          "moment": "cycle 19",
+          "heap": 4362252,
+          "rendererPrivate": 62787584,
+          "chromeTotal": 424415232
+        },
+        {
+          "moment": "cycle 20",
+          "heap": 4364552,
+          "rendererPrivate": 61976576,
+          "chromeTotal": 396926976
+        }
+      ],
+      "peakAllMoments": {
+        "heap": 6424360,
+        "rendererPrivate": 66945024,
+        "chromeTotal": 490262528
+      },
+      "peakCycles": {
+        "heap": 6424360,
+        "rendererPrivate": 66945024,
+        "chromeTotal": 432603136
+      },
+      "peakRendererPrivate": 66945024,
+      "underBudget": true
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "screenshots/01-home-1366.jpg",
+      "source": "01-home-1366.png (CDP Page.captureScreenshot)",
+      "bytes": 73933,
+      "rawPngBytes": 788505,
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "file": "screenshots/02-gallery-1366.jpg",
+      "source": "02-gallery-1366.png (CDP Page.captureScreenshot)",
+      "bytes": 64414,
+      "rawPngBytes": 450301,
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "file": "screenshots/03-video-open-1366.jpg",
+      "source": "03-video-open-1366.png (CDP Page.captureScreenshot)",
+      "bytes": 38749,
+      "rawPngBytes": 216270,
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "file": "screenshots/04-search-1366.jpg",
+      "source": "04-search-1366.png (CDP Page.captureScreenshot)",
+      "bytes": 31655,
+      "rawPngBytes": 150674,
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "file": "screenshots/05-event-rules-fr-1366.jpg",
+      "source": "05-event-rules-fr-1366.png (CDP Page.captureScreenshot)",
+      "bytes": 89944,
+      "rawPngBytes": 433873,
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "file": "screenshots/06-event-rules-ar-1366.jpg",
+      "source": "06-event-rules-ar-1366.png (CDP Page.captureScreenshot)",
+      "bytes": 80835,
+      "rawPngBytes": 432177,
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "file": "screenshots/07-home-390.jpg",
+      "source": "07-home-390.png (CDP Page.captureScreenshot)",
+      "bytes": 32371,
+      "rawPngBytes": 223292,
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "screenshotContext": {
+    "browser": "Chrome/158.0.8127.108",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "profile": "fresh throw-away Chrome profile, no extensions, no sign-in",
+    "frEventUrl": "http://127.0.0.1:4173/fr/events/desert-gate-sprint",
+    "arEventUrl": "http://127.0.0.1:4173/ar/events/desert-gate-sprint",
+    "rulesTabClicked": "event-tab-rules",
+    "arabicRulesTabClicked": "event-tab-rules",
+    "arabicPage": {
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    "mobilePage": {
+      "lang": "fr",
+      "overflow": 0
+    }
+  }
+}

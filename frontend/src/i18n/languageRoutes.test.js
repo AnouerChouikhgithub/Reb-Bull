@@ -28,6 +28,26 @@ describe('language routes', () => {
       .toBe('/fr/?ref=mail#projects');
   });
 
+  it('keeps the current page, query and hash when the language changes', () => {
+    expect(buildLanguageUrl('ar', {
+      pathname: '/fr/events/thermal-cup/rules',
+      search: '?ref=mail',
+      hash: '#rules',
+    })).toBe('/ar/events/thermal-cup/rules?ref=mail#rules');
+    expect(buildLanguageUrl('fr', { pathname: '/ar/story/the-quiet-line' }))
+      .toBe('/fr/story/the-quiet-line');
+    expect(buildLanguageUrl('en', { pathname: '/', hash: '#gallery' })).toBe('/en/#gallery');
+    expect(buildLanguageUrl('ar', { pathname: '/en' })).toBe('/ar/');
+  });
+
+  it('treats an inner page in any language as its own canonical URL', () => {
+    expect(resolveRouteLanguage({
+      pathname: '/ar/events/thermal-cup/rules',
+      search: '?ref=mail',
+      hash: '#rules',
+    })).toEqual({ language: 'ar', redirect: null });
+  });
+
   it('redirects a legacy query language to its path', () => {
     expect(resolveRouteLanguage({
       pathname: '/',

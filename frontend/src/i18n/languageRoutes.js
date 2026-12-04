@@ -67,11 +67,19 @@ export function languageFromSearch(search) {
  * Canonical URL for a language. Keeps every query parameter except `lang`
  * and keeps the hash.
  */
-export function buildLanguageUrl(language, { search = '', hash = '' } = {}) {
+/**
+ * Canonical URL for the same page in another language. Everything after the
+ * language segment of `pathname` is kept, so a switch on an inner page stays
+ * on that page; the query (minus the legacy `lang`) and the hash are kept.
+ * Without a pathname the language root is returned (legacy ?lang= redirect).
+ */
+export function buildLanguageUrl(language, { pathname = '/', search = '', hash = '' } = {}) {
   const params = new URLSearchParams(search);
   params.delete('lang');
   const query = params.toString();
-  return `${LANGUAGE_PATHS[language]}${query ? `?${query}` : ''}${hash}`;
+  const rest = String(pathname || '/').replace(/^\/(en|fr|ar)(?=\/|$)/, '');
+  const path = rest.startsWith('/') && rest !== '/' ? `/${language}${rest}` : LANGUAGE_PATHS[language];
+  return `${path}${query ? `?${query}` : ''}${hash}`;
 }
 
 /**
