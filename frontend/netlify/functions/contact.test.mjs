@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import handler from './contact.mjs';
 
-const url = 'https://portfolio.test/api/contact';
+const url = 'https://site.test/api/contact';
 let ipCounter = 0;
 
 function request(body, { method = 'POST', headers = {}, ip = `203.0.113.${++ipCounter}` } = {}) {
@@ -10,7 +10,7 @@ function request(body, { method = 'POST', headers = {}, ip = `203.0.113.${++ipCo
     method,
     headers: {
       'content-type': 'application/json',
-      origin: 'https://portfolio.test',
+      origin: 'https://site.test',
       'x-nf-client-connection-ip': ip,
       ...headers,
     },
@@ -19,8 +19,8 @@ function request(body, { method = 'POST', headers = {}, ip = `203.0.113.${++ipCo
 }
 
 const validBody = {
-  from_name: 'Anouer Chouikh',
-  from_email: 'anouer@example.com',
+  from_name: 'Alex Martin',
+  from_email: 'alex@example.com',
   category: 'field-notes',
   subject: 'A question about the project',
   message: 'Hello from the test suite.',
@@ -65,7 +65,7 @@ describe('contact function', () => {
   it('rejects malformed JSON and non-object bodies', async () => {
     const malformed = new Request(url, {
       method: 'POST',
-      headers: { 'content-type': 'application/json', origin: 'https://portfolio.test' },
+      headers: { 'content-type': 'application/json', origin: 'https://site.test' },
       body: '{',
     });
     expect((await handler(malformed)).status).toBe(400);
@@ -81,7 +81,7 @@ describe('contact function', () => {
 
   it('rejects invalid names, topics, subjects and oversized messages', async () => {
     for (const body of [
-      { ...validBody, from_name: 'Anouer123' },
+      { ...validBody, from_name: 'Alex123' },
       { ...validBody, from_name: 'a'.repeat(201) },
       { ...validBody, from_email: 'invalid' },
       { ...validBody, category: 'unknown-topic' },

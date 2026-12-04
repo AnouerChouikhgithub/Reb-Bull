@@ -1,8 +1,6 @@
 /* Base layer — reset, document defaults and shared primitives.
-   These rules used to live in the legacy tokens, typography and utilities
-   slices from the portfolio build. Only the parts the editorial site still
-   uses are kept here; sprint A's design-system.css is imported last and
-   still has the final say on tokens, chrome and components. */
+   Sprint A's design-system.css is imported last and has the final say on
+   tokens, chrome and components. */
 
 /* ── Reset ─────────────────────────────────────────────────── */
 * {

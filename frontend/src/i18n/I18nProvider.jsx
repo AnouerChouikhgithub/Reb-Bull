@@ -5,7 +5,6 @@ import ar from './ar.json';
 import { readStorage, writeStorage } from '../utils/storage';
 import {
   LANGUAGE_STORAGE_KEY,
-  LEGACY_LANGUAGE_STORAGE_KEY,
   DEFAULT_LANGUAGE,
   RTL_LANGUAGES,
 } from '../constants/i18nConfig';
@@ -54,7 +53,7 @@ export function resolveBrowserLanguage() {
     search,
     hash,
     storedLanguage:
-      readStorage(LANGUAGE_STORAGE_KEY) ?? readStorage(LEGACY_LANGUAGE_STORAGE_KEY),
+      readStorage(LANGUAGE_STORAGE_KEY),
     browserLanguage,
   });
 }

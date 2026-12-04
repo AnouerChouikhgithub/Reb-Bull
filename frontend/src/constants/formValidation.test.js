@@ -31,10 +31,10 @@ describe('shared contact validation', () => {
     expect(VALIDATION.maxEmailLength).toBe(254);
     expect(VALIDATION.maxMessageLength).toBe(5000);
     expect(VALIDATION.maxRequestBodyBytes).toBe(16 * 1024);
-    expect(VALIDATION.namePattern.test('Anouer Chouikh')).toBe(true);
+    expect(VALIDATION.namePattern.test('Alex Martin')).toBe(true);
     expect(VALIDATION.namePattern.test('أنور شويخ')).toBe(true);
-    expect(VALIDATION.namePattern.test('Anouer123')).toBe(false);
-    expect(VALIDATION.emailPattern.test('anouer@example.com')).toBe(true);
+    expect(VALIDATION.namePattern.test('Alex123')).toBe(false);
+    expect(VALIDATION.emailPattern.test('alex@example.com')).toBe(true);
     expect(VALIDATION.emailPattern.test('not-an-email')).toBe(false);
   });
 });

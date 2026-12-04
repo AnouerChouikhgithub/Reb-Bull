@@ -209,23 +209,6 @@ html[dir='rtl'] .se-card__cta {
   transform: scaleX(-1);
 }
 
-.se-rail {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(16rem, 82vw);
-  gap: 0.85rem;
-  margin: 0;
-  padding: 0 0 0.75rem;
-  overflow-x: auto;
-  list-style: none;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: thin;
-}
-
-.se-rail > .se-card {
-  scroll-snap-align: start;
-}
-
 /* ── Fictional athlete ─────────────────────────────────────── */
 .se-athlete {
   padding-block: clamp(2.5rem, 7vw, 5rem) clamp(3rem, 7vw, 6rem);
@@ -404,13 +387,6 @@ html[dir='rtl'] .se-card__cta {
   font-size: var(--text-sm);
 }
 
-.se-search__status--error {
-  padding: 0.85rem 1rem;
-  border: 1px solid var(--danger);
-  border-radius: var(--radius-sm);
-  color: var(--danger);
-}
-
 .se-search__echo {
   margin-block-start: 0.25rem;
   color: var(--text);
@@ -524,11 +500,6 @@ html[dir='rtl'] .se-card__cta {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .se-rail {
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
-    overflow-x: visible;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -595,7 +566,6 @@ html[dir='rtl'] .se-card__cta {
   line-height: 1.55;
 }
 
-.se-contact__topics,
 .se-contact__faq {
   margin-block-start: clamp(2rem, 5vw, 3rem);
 }
