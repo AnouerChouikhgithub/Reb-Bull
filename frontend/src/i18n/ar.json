@@ -2,9 +2,6 @@
   "a11y": {
     "skipToContent": "تخطَّ إلى المحتوى"
   },
-  "sections": {
-    "contact": "تواصل معي"
-  },
   "contact": {
     "nameLabel": "الاسم",
     "emailLabel": "البريد الإلكتروني",

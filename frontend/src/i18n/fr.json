@@ -2,9 +2,6 @@
   "a11y": {
     "skipToContent": "Aller au contenu"
   },
-  "sections": {
-    "contact": "Contact"
-  },
   "contact": {
     "nameLabel": "Nom",
     "emailLabel": "E-mail",

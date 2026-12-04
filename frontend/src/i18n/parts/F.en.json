@@ -1,11 +1,9 @@
 {
   "sprintF": {
     "nav": {
-      "home": "Home",
       "stories": "Field notes",
       "athletes": "Athletes",
-      "search": "Search",
-      "contact": "Contact"
+      "search": "Search"
     },
     "common": {
       "minutes": "min read",
@@ -41,7 +39,6 @@
       "unofficialLabel": "Unofficial student project — not affiliated with Red Bull.",
       "unofficialBody": "Your message goes to the student team behind this site. It is never sent to Red Bull, to an event organiser or to a partner.",
       "chooserLabel": "What is your message about?",
-      "chooserHint": "Pick one topic to filter the short answers. The form keeps the same choice, and you can change it there.",
       "clearChoice": "Show all topics",
       "faqTitle": "Short answers",
       "faqIntro": "Two answers per topic. Pick a topic above to narrow them down.",
@@ -181,8 +178,6 @@
       "intro": "Stories and people from this fictional airfield. The index is a small static file, loaded only when you open this page.",
       "label": "Search by keyword",
       "placeholder": "dunes, glide, night…",
-      "loading": "Loading the index…",
-      "error": "The index could not be loaded. Check your connection and try again.",
       "queryEcho": "Results for",
       "countOne": "1 result",
       "countMany": "results",

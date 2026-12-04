@@ -27,56 +27,6 @@
         "title": "Short films"
       }
     },
-    "stories": {
-      "thermals": {
-        "title": "The four a.m. launch window",
-        "category": "Flight notes",
-        "readTime": "7 min read",
-        "alt": "A paraglider wing above coastal dunes in late golden light.",
-        "excerpt": "Why the first thermals of the day are worth the early alarm, and how to read a valley that is still asleep.",
-        "body": "A thermal is not a lift you find, it is a lift you agree to. Before sunrise the valley is one cold layer, and the first bubble of warm air arrives without warning: a ripple across the wing, then a turn that suddenly holds. We waited on the north launch with the lines sorted and watched the mist slide downhill like water finding a drain. At 06:12 we climbed above the ridge line, and the whole day was available."
-      },
-      "delta": {
-        "title": "Reading a river from 900 metres",
-        "category": "Navigation",
-        "readTime": "5 min read",
-        "alt": "Turquoise channels and ochre sediment banks forming a river delta at dusk.",
-        "excerpt": "Sandbars, channels and bridges make a map you can memorise from the air — if you know what to look for.",
-        "body": "From height, a river stops being a line and becomes a decision. The wide, pale bars are shallow and slow; the dark water is deep and keeps its shape. We practised naming three features before each turn: a bridge, a confluence, a bend that catches the light. By the third pass the map was in our heads instead of on our knees, and the way home was simply the widest channel running west."
-      },
-      "murmuration": {
-        "title": "What a flock knows",
-        "category": "Air",
-        "readTime": "6 min read",
-        "alt": "A dense flock of starlings rippling above flat wetlands under a pale sky.",
-        "excerpt": "Starlings have no leader. They have a rule: stay close, keep space, match your neighbour.",
-        "body": "The shape changes before you hear it. One bird turns, then the turn travels through the flock like a hand brushing cloth. Nobody is in charge; each bird watches a handful of neighbours and copies the smallest movement. We spent an hour on the ground trying to predict the next fold and managed two out of ten. The flock is not showing off. It is solving a problem we can only watch."
-      },
-      "ridge": {
-        "title": "Ridge lift, slowly",
-        "category": "Technique",
-        "readTime": "8 min read",
-        "alt": "A small white sailplane gliding above wooded ridges with mist in the valleys.",
-        "excerpt": "A long, low pass along a wooded ridge teaches patience faster than any briefing.",
-        "body": "Ridge lift rewards the pilot who arrives early and leaves late. The band of rising air is narrow, sometimes no wider than a road, and the trees below make it feel narrower still. We flew the same kilometre six times, each pass a little higher and a little quieter. The lesson was not about speed. It was about holding a line, letting the ground come up slowly, and trusting that the ridge would still be there on the next pass."
-      },
-      "summit": {
-        "title": "Night hours, quiet air",
-        "category": "Field notes",
-        "readTime": "4 min read",
-        "alt": "A hang glider wing silhouetted against a star-filled sky above a distant city glow.",
-        "excerpt": "Flying after dark is a different sport: fewer cues, softer air, and a horizon you have to trust.",
-        "body": "At night the usual landmarks disappear and the instruments become colleagues rather than backups. The air is smoother, the radio quieter, and every light below is a reminder of how far the ground really is. We kept the flight short: one climb, one wide turn, one approach. The point was not to be brave. It was to leave the sky exactly as calm as we found it."
-      },
-      "cliffs": {
-        "title": "The coast at first light",
-        "category": "Photo essay",
-        "readTime": "9 min read",
-        "alt": "Sea cliffs and breaking turquoise waves seen from a light aircraft, seabirds nearby.",
-        "excerpt": "Six frames from a single morning above the cliffs, when the water was still deciding on a colour.",
-        "body": "The coast changes character every few hundred metres. A beach becomes a wall, the wall becomes a stack, and the stack collects a ring of white water that never quite repeats. We circled once with the sun still behind the headland and watched the shadow line slide across the bay. Six frames later the light had won, the water had turned green, and the morning was over."
-      }
-    },
     "athletes": {
       "nour": {
         "name": "Nour Belkacem",
@@ -95,18 +45,6 @@
         "discipline": "Aerobatics",
         "country": "Nigeria",
         "note": "Builds judged sequences around smooth lines and early mornings."
-      },
-      "tomas": {
-        "name": "Tomás Ferrer",
-        "discipline": "Skydiving",
-        "country": "Spain",
-        "note": "Canopy coach who believes landings deserve as much practice as exits."
-      },
-      "aline": {
-        "name": "Aline Rocher",
-        "discipline": "Drone racing",
-        "country": "Canada",
-        "note": "Builds her own quads and races gates in a converted warehouse."
       }
     },
     "videos": {
@@ -139,9 +77,6 @@
   },
   "dialog": {
     "close": "Close"
-  },
-  "story": {
-    "note": "A fictional story written for this student project."
   },
   "video": {
     "label": "Film player",
