@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { useI18n } from '../../i18n/I18nProvider';
 import Dialog from './Dialog';
 import captions from './media/dawn-line.en.vtt?url';
@@ -10,6 +11,21 @@ import captions from './media/dawn-line.en.vtt?url';
 export default function VideoModal({ video, onClose }) {
   const { t } = useI18n();
   const base = `home.videos.${video.id}`;
+  const playerRef = useRef(null);
+
+  // Blink keeps a text track's owner alive through its track registry, so a
+  // closed dialog would otherwise retain the video element and the whole
+  // modal subtree (AUDIT.md, investigation 6). Detaching the track before the
+  // portal is removed releases it; captions stay attached for the whole time
+  // the dialog is open.
+  useEffect(() => {
+    // Captured at mount: React clears the ref before the unmount cleanup.
+    const player = playerRef.current;
+    if (!player) return undefined;
+    return () => {
+      player.querySelectorAll('track').forEach((track) => track.remove());
+    };
+  }, []);
 
   return (
     <Dialog
@@ -27,6 +43,7 @@ export default function VideoModal({ video, onClose }) {
         {t(`${base}.title`)}
       </h2>
       <video
+        ref={playerRef}
         className="video-modal__player"
         controls
         playsInline

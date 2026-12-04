@@ -7,6 +7,7 @@ Nothing in the application was changed.
 | --- | --- |
 | Date | 2026-12-04 |
 | Commit | `a7aa87d` (branch `audit`, cut from `main`) |
+| Fixes | branch `fix-audit`, cut from `7b99653` (the merged audit); H1–H4, M2, M3 and M5 fixed and re-measured, §4 still not measured, §9 |
 | Node / npm | v22.23.3 / 10.9.9 |
 | Machine | Windows 11 Pro 10.0.26300, Intel Core i5-11300H @ 3.10 GHz, 8 GB RAM (8 589 934 592 B), C: 137 GB free |
 | Browser | Chrome 158.0.8127.108 (the Chrome installed on this PC) |
@@ -38,6 +39,15 @@ which one it claims.
 | M5 | medium | Rate-limit map can grow without bound per instance |
 | M6 | medium | Docs describe 81 pages and a Netlify deployment that no longer exists |
 | L1–L6 | low | See §6 |
+
+Status on `fix-audit` (§9): **H1, H2, H3, H4, M2, M3 and M5 are fixed and re-measured**; M1 and M6
+are left open (M1 is a proposal with an expected effect only), M4 is the metric caveat above, §4 is
+still not measured because the only URL supplied is a protected deployment preview, and one further bug
+(H7, below) was found while testing H1 and is reported, not fixed.
+
+H3 (relative canonical/sitemap) is **skipped**, not fixed: the production URL given for it
+redirects to `https://vercel.com/sso-api?…` (HTTP 302) and answers with `X-Robots-Tag: noindex`,
+so it is a protected deployment preview and the brief forbids guessing or using one.
 
 ---
 
@@ -604,3 +614,84 @@ if older than the 10-minute window. A caller that sends a new `x-nf-client-conne
 5. **Settle the memory claim**: state the metric (page renderer 58.9 MiB peak). Then stop preloading
    the two 1280 px neighbours until the gallery is near the viewport, and re-run the 20-cycle test
    with a heap snapshot to confirm or close M3.
+
+---
+
+## 9. Fixes on `fix-audit` and their proofs
+
+Branch `fix-audit`, cut from `7b99653` (the merge of `audit`), 2026-12-04. Same machine, Chrome
+158.0.8127.108, headless CDP harness and `npm run preview` from `%TEMP%\pta-audit`, as in §1–§3.
+Each fix was written test-first: the new test failed before the change and passed after it.
+
+| # | Bug | Cause | Change | Proof |
+| --- | --- | --- | --- | --- |
+| H1 | Event pages render the hub | `SprintD.jsx` never forwarded `route` | Pass `route` to `<Events />` | 90/90 event pages now carry `event-hero` + the right panel (0/90 before); new test 3/4 failing → 4/4 passing |
+| H2 | Two meta descriptions per page | The stripper regexes required `<meta name="…"` on one line; `index.html` writes them across lines | Whole-tag stripper in `src/lib/head.js`, used by `scripts/prerender.mjs` | Old patterns left 1 description on the template; after: 141/141 pages exactly 1 title, description, canonical, `og:title`, `og:url`, `og:image`; 4 new tests |
+| H3 | Relative canonical, `og:url`, `og:image`, sitemap | `SITE_ORIGIN = ''` | **Skipped** — no usable production origin (§0) | The supplied URL answers 302 → `vercel.com/sso-api` with `X-Robots-Tag: noindex` |
+| H4 | Rate limit bypassable by a client header | `getClientIp` trusted `x-nf-client-connection-ip` | Read `x-real-ip` / `x-forwarded-for`, which Vercel overwrites itself; drop `URL`/`DEPLOY_PRIME_URL` | 2 new tests: rotating `x-nf-client-connection-ip` failed (6th request 200, expected 429) before, passes now; 11/11 contact tests pass |
+| M2 | 1280 px gallery images on first load | The stage image was eager and the neighbours were pre-warmed on mount | The prerendered markup carries the 320 px photo; the 1280 px slide and the neighbours wait for an `IntersectionObserver` (320 px margin) | `/fr/` first load: **20 requests / 518 169 B → 17 requests / 311 832 B**; image bytes 379 126 → 172 742; 1280 px gallery images 3 → 0 |
+| M3 | 20-cycle memory/listener growth of unknown cause | A closed video dialog was retained by its `<track>` via Blink's text-track registry | Detach the track in the dialog's unmount cleanup | Retainer chain measured, listener/DOM growth flat after the fix (§9.1) |
+| M5 | Unbounded rate-limit map | Pruned only expired entries, only for ≥ 500 keys | Drop expired entries, then the oldest, above 500 keys | New test: first client still allowed after 600 fresh clients (was 429) |
+| M1 | Three locales in the main bundle | Eager `import.meta.glob('./parts/*.json')` | **Not done** — plan only (§9.3) | — |
+| M6 | Docs describe 81 pages and Netlify | Stale docs | **Not done** — out of scope | — |
+
+### 9.1 Investigation 6 — retention: confirmed cause and fixed
+
+*Retainer chain* (heap snapshot after 60 cycles, read with a script in `%TEMP%\pta-audit`):
+5 detached `div.dialog` roots (18 nodes each) were held through
+`<video>` → `<track>` → `TextTrack` → a document-level `TextTrack` hash table →
+`StyleEngine` → `HTMLDocument` → global handles. Removing the `<track>` before unmount, with no other
+change, took a 5-cycle run from **1533 nodes / 466 listeners** back to **698 nodes / 331 listeners**
+(the load baseline is 669 / 331). Pausing the video alone changed nothing (1533 / 466).
+
+*The 131 listeners on first search open are React's.* Before the first open, `document.body` has **0**
+listeners; after it, **131 listeners over 80 types**, and 131 again after close. `#root` already carries
+131 (the React root), `window` 11; the portal container `document.body` is marked with
+`__reactFiber$…` on `.search-overlay` and `__reactContainer$…` on `#root`. So the first open registers
+React's delegated listeners once on the portal container and they are never removed: one-time, not per cycle.
+
+*60 cycles before the fix:* listeners 338 → 1931, DOM nodes 669 → 10 943, renderer private
+34.3 → 172.2 MiB, heap snapshot file 6.2 → 10.8 MB. *20 cycles before:* 338 → 851 listeners,
+669 → 4023 nodes, 34.3 → 103.4 MiB. The series did **not** level off.
+
+*After the fix* (same 20-cycle series, rebuilt): listeners **338 → 338**, DOM nodes 669 → 850 (one-time
+lazy-section mount), renderer private 33.5 → 67.3 MiB and heap snapshot file 6 → 8 MB. The renderer figure
+still rises because the decoded 1280 px images stay in Chrome's image cache during the gallery moments; what
+no longer grows is the retained DOM, the listener count and the JS heap. That is the leak this audit could
+prove, and it is closed.
+
+### 9.2 Memory protocol after the fixes
+
+Same protocol and machine as §2, rebuilt application:
+
+| Moment (median of 5) | Renderer private, desktop | Renderer private, mobile |
+| --- | --- | --- |
+| 1 idle 10 s | 33.9 MiB (33.5 before) | 32.8 MiB (33.5 before) |
+| 3 six gallery slides | 37.3 MiB (37.7 before) | 36.8 MiB (37.8 before) |
+| 4 video open/play/close | 40.7 MiB (47.4 before) | 40.8 MiB (48.2 before) |
+| 7 language switch + theme | 55.3 MiB (57.3 before) | 54.7 MiB (56.2 before) |
+
+* Peak renderer private: desktop 54.7 / 55.3 / 58.6 MiB, mobile 53.3 / 54.7 / 55.4 MiB
+  (before: 56.1 / 57.3 / 58.9 and 55.7 / 56.2 / 57.1). The 300 MB row is the **page renderer private**
+  metric; the whole Chrome instance peaks at 430.5 / 434.5 / 463.3 MiB desktop and 357.1 / 390.0 / 395.4 MiB
+  mobile (blank tab 45.8 / 46.1 / 49.0 MiB private), so the 300 MB budget is not met for the whole browser.
+* Zero console warnings and zero exceptions in all 10 runs.
+
+### 9.3 Language split (M1) — plan, not done
+
+Keep English in the main chunk and load `fr`/`ar` dictionaries on demand from their own chunks, awaiting
+the active language before the first paint. Expected effect (an expectation, not a measurement): the main
+chunk loses the two inactive dictionaries. The only measured figure available is that the main chunk
+contains 14 756 Arabic characters; the French and Arabic byte shares were not isolated, so no byte saving is
+claimed. Risk: the first paint in `fr`/`ar` would need one more request, which this change must measure
+before it is adopted.
+
+### 9.4 H7 — new bug found while testing H1 (reported, not fixed)
+
+On `/fr/events/thermal-cup/rules`, choosing **AR** in the header leaves the address bar at `/ar/` while the
+page still shows the event's rules tab: `path:/ar/`, `dir:rtl`, `event-tab-rules` selected, heading
+«قواعد اليوم». The DOM and the URL disagree, and a refresh would land on the Arabic home page.
+Cause: `src/i18n/I18nProvider.jsx:96-102` builds the switch target with
+`buildLanguageUrl(nextLanguage, { search, hash })`, which returns only `/ar/` (`languageRoutes.js:66-71`),
+then pushes it without dispatching a navigation event. Not fixed: it changes what a language switch means
+(keep the current page or go home), which this task did not decide.

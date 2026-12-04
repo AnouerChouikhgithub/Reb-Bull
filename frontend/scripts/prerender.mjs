@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { stripDynamicHead } from '../src/lib/head.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -94,20 +95,11 @@ const { renderRoute, routeData, prerenderRoutes, routeMeta, metaHtml, routePath 
 
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 
-const DYNAMIC_HEAD = [
-  /<title>[\s\S]*?<\/title>/gi,
-  /<meta (?:name|property)="(?:description|og:[a-z:_]+|twitter:[a-z:_]+)"[^>]*>/gi,
-  /<link rel="(?:canonical|alternate)"[^>]*>/gi,
-  /<script id="route-jsonld"[^>]*>[\s\S]*?<\/script>/gi,
-  /<script type="application\/ld\+json">[\s\S]*?<\/script>/gi,
-];
-
 for (const route of prerenderRoutes()) {
   const pathname = routePath(route);
   const html = template.replace('<div id="root"></div>', `<div id="root">${renderRoute(route)}</div>`);
 
-  let head = html;
-  for (const pattern of DYNAMIC_HEAD) head = head.replace(pattern, '');
+  const head = stripDynamicHead(html);
 
   const meta = routeMeta(route, translator(route.language), routeData(route));
   const dir = route.language === 'ar' ? 'rtl' : 'ltr';

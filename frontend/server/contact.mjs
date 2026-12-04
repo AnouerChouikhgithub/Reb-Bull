@@ -40,21 +40,6 @@ function isAllowedOrigin(req, requestOrigin) {
   const requestUrl = new URL(req.url);
   const allowed = new Set([requestUrl.origin]);
 
-  // Use deployment configuration, not request-supplied forwarding headers, to
-  // establish trusted public origins. Forwarding headers can be spoofed by a
-  // direct caller if the edge does not overwrite them.
-  for (const value of [process.env.URL, process.env.DEPLOY_PRIME_URL]) {
-    if (!value) continue;
-    try {
-      const origin = new URL(value);
-      if (origin.protocol === "http:" || origin.protocol === "https:") {
-        allowed.add(origin.origin);
-      }
-    } catch {
-      // Ignore malformed platform configuration rather than trusting it.
-    }
-  }
-
   const configured = (process.env.ALLOWED_ORIGINS ?? "")
     .split(",")
     .map((value) => value.trim())
@@ -75,20 +60,34 @@ function isAllowedOrigin(req, requestOrigin) {
 
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 5;
+// Hard ceiling for the per-instance map, so a flood of unique addresses cannot
+// grow it without limit when nothing inside the window has expired yet.
+const RATE_LIMIT_MAX_ENTRIES = 500;
 const rateLimitBuckets = new Map();
 
+/**
+ * Vercel overwrites the client address headers itself, which is what makes
+ * them safe to key on: https://vercel.com/docs/headers/request-headers
+ * (`x-forwarded-for` is overwritten and `x-real-ip` carries the same value).
+ * Other platform headers such as x-nf-client-connection-ip are caller-supplied
+ * here and must never identify a client.
+ */
 function getClientIp(req) {
-  return req.headers.get("x-nf-client-connection-ip")
+  return req.headers.get("x-real-ip")
     || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
     || "unknown";
 }
 
 function pruneRateLimitBuckets(now) {
-  if (rateLimitBuckets.size < 500) return;
+  if (rateLimitBuckets.size <= RATE_LIMIT_MAX_ENTRIES) return;
   for (const [key, bucket] of rateLimitBuckets) {
     if (now - bucket.startedAt >= RATE_LIMIT_WINDOW_MS) {
       rateLimitBuckets.delete(key);
     }
+  }
+  // Map iteration follows insertion order, so the first keys are the oldest.
+  while (rateLimitBuckets.size > RATE_LIMIT_MAX_ENTRIES) {
+    rateLimitBuckets.delete(rateLimitBuckets.keys().next().value);
   }
 }
 

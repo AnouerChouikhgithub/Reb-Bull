@@ -3,19 +3,25 @@
 This file records the techniques the entry relies on and the fields where the
 measurements go. Every number below comes from a real run; nothing is estimated.
 
-Measured 2026-12-04 on commit `a7aa87d`, Windows 11 Pro 10.0.26300, Intel Core
-i5-11300H, 8 GB RAM, Chrome 158.0.8127.108, production build served by
-`npm run preview` on 127.0.0.1:4173. MiB = 1024² B. Method and full tables:
-`AUDIT.md` §2 and §1.
+Measured 2026-12-04 on commit `a7aa87d`, re-measured the same day on branch `fix-audit` (cut from
+
+`7b99653`) after the audit fixes, Windows 11 Pro 10.0.26300, Intel Core i5-11300H, 8 GB RAM,
+
+Chrome 158.0.8127.108, production build served by `npm run preview` on 127.0.0.1:4173.
+
+MiB = 1024² B. Method and full tables: `AUDIT.md` §1–§3 (before) and §9 (after).
 
 ## Budget
 
 | Item | Limit | Target | Measured |
 | --- | --- | --- | ---: |
-| Peak process memory while browsing the site | ≤ 300 MB | < 150 MB | 58.9 MiB page renderer private (peak, 5 runs); 484.9 MiB for all Chrome processes private (a blank tab already uses 265–275 MiB) |
-| Page JavaScript, transferred (gzip) | | | 100 557 B |
+| Peak process memory while browsing the site | ≤ 300 MB | < 150 MB | 58.6 MiB page renderer private (peak, 5 runs; 58.9 before the fixes); 463.3 MiB for all Chrome processes private (484.9 before; a blank tab uses 45.8–49.3 MiB private) |
+
+| Page JavaScript, transferred (gzip) | | | 100 685 B (100 557 B before the fixes) |
+
 | Page CSS, transferred (gzip) | | | 12 173 B |
-| First load of `/fr/`, all requests | | | 20 requests, 518 169 B on the wire (cache disabled) |
+
+| First load of `/fr/`, all requests | | | 17 requests, 311 832 B on the wire (cache disabled; 20 / 518 169 B before the gallery fix) |
 
 ## How to fill the measurement fields
 
@@ -52,9 +58,9 @@ npm run preview      # then open the printed loopback URL
 | # | Technique | Where | Why it helps | Measured effect |
 | --- | --- | --- | --- | --- |
 | 6 | Every gallery scene ships exactly two widths, 320 px and 1280 px, as WebP | `src/sprints/C/images/`, `CREDITS.md` | No full-resolution originals are downloaded or published. | 12 files, 665 885 B for the whole image set; the two widest slides are 119 422 B and 118 506 B |
-| 7 | Only the displayed slide is mounted at 1280 px | `src/sprints/C/PhotoGallery.jsx` | The page never holds six full-size bitmaps at once. | |
-| 8 | Neighbouring slides are pre-warmed at the same 1280 px width, then dropped | `src/sprints/C/PhotoGallery.jsx` | Nav arrows feel instant without loading larger files than the stage shows. | Costs 206 384 B on the first load of `/fr/` (current + 2 neighbours, 54 % of the 379 126 image bytes) because the preload starts before the gallery is visible |
-| 9 | Thumbnails use `loading="lazy"` and `decoding="async"` | `src/sprints/C/PhotoGallery.jsx` | The 320 px rail stays off the critical path. | |
+| 7 | No 1280 px gallery image is requested before the gallery is near the viewport | `src/sprints/C/PhotoGallery.jsx` | The page never holds six full-size bitmaps at once and never spends those bytes on a page the visitor may not reach. | 3 → 0 1280 px gallery requests on the first load of `/fr/` (AUDIT.md §9) |
+| 8 | Neighbouring slides are pre-warmed at the same 1280 px width, then dropped, once the gallery is near | `src/sprints/C/PhotoGallery.jsx` | Nav arrows feel instant without loading larger files than the stage shows, and nothing is pre-warmed on a page where the gallery is never reached. | Before the fix it cost 206 384 B on the first load of `/fr/` (current + 2 neighbours, 54 % of the image bytes); after the fix that warm-up is gone from the first load |
+| 9 | The prerendered stage photo and every thumbnail are 320 px, `loading="lazy"`, `decoding="async"`; the 1280 px slide replaces the stage photo only when the gallery is near | `src/sprints/C/PhotoGallery.jsx` | The 1280 px rail stays off the critical path, and a no-JavaScript reader still gets a real photo. | First load of `/fr/`: 3 × 1280 px gallery images → 0 (AUDIT.md §9) |
 | 10 | Assets imported with `?no-inline` | `src/sprints/C/galleryImages.js` | WebP files are emitted as files instead of being inlined into the JavaScript bundle. | |
 | 11 | No third-party image, font or script request | `src/styles/fonts.css`, `index.html` | No CDN, no third-party font download (both faces are self-hosted), no analytics or tag manager on the page. | |
 
@@ -97,6 +103,14 @@ Fill one row per run. Leave "Measured" empty until it comes from a real run.
 | 2026-12-04 | `a7aa87d` | i5-11300H / Chrome 158.0.8127.108 | Gallery images, first slide only | CDP network, cache disabled | 206 384 B (3 × 1280 px images) |
 | 2026-12-04 | `a7aa87d` | i5-11300H / Chrome 158.0.8127.108 | Heap at rest | CDP heap after forced GC, 5 runs | 1.92 MiB |
 | 2026-12-04 | `a7aa87d` | i5-11300H / Chrome 158.0.8127.108 | Heap peak, all slides visited | CDP heap after forced GC, 5 runs | 2.16 MiB |
+| 2026-12-04 | `7b99653` + fixes | i5-11300H / Chrome 158.0.8127.108 | First load of `/fr/` | CDP network, cache disabled | 17 requests, 311 832 B (20 / 518 169 B before) |
+
+| 2026-12-04 | `7b99653` + fixes | i5-11300H / Chrome 158.0.8127.108 | Peak renderer private, 5 runs | CDP heap + process counters, desktop 1366×768 | 58.6 MiB (58.9 before) |
+
+| 2026-12-04 | `7b99653` + fixes | i5-11300H / Chrome 158.0.8127.108 | Peak renderer private, 5 runs | CDP heap + process counters, mobile 390×844 | 55.4 MiB (57.1 before) |
+
+| 2026-12-04 | `7b99653` + fixes | i5-11300H / Chrome 158.0.8127.108 | 20-cycle retention series | CDP listeners, DOM counters, heap snapshots | 338 → 338 listeners, 669 → 850 nodes (before: 338 → 851 and 669 → 4023) |
+
 | — | — | — | LCP | Lighthouse mobile | not measured (Lighthouse not installed) |
 | — | — | — | INP | Lighthouse / field data | not measured |
 | — | — | — | CLS | Lighthouse mobile | not measured |
@@ -117,8 +131,16 @@ alone: measure the running page.
 - The 300 MB budget only means something per tab. Measured: the page renderer
   peaks at 58.9 MiB private, while the whole Chrome instance peaks at 484.9 MiB
   private and a blank tab already uses 265–275 MiB. Always name the metric.
-- Repeated browsing is not proven stable: 20 cycles of scroll → gallery → video
-  → filters → pages → language/theme raised renderer private memory from 62.0
-  to 107.1 MiB while the JS heap stayed flat (2.84 → 3.38 MiB) and the live DOM
-  returned to 358 nodes. A heap snapshot comparison is still needed; see
-  `AUDIT.md` §2.
+- Repeated browsing was not stable before the fixes: 20 cycles of scroll → gallery
+  → video → filters → pages → language/theme raised the listener count from 338 to
+  851 and DOM nodes from 669 to 4023, and a 60-cycle run reached 1931 listeners
+  and 10 943 nodes. A heap snapshot retainer chain found the cause (a closed video
+  dialog held by its captions `<track>`) and the fix in `src/sprints/E/VideoModal.jsx`
+  closes it: the same 20-cycle series now keeps listeners at 338 and DOM nodes at
+  850 after their one-time lazy mount; see `AUDIT.md` §9.1.
+- Renderer private memory still rises in that series (33.5 → 67.3 MiB, 103.4 before)
+  because Chrome caches the decoded 1280 px images the series views; the JS heap
+  grew 1.92 → 2.75 MiB (1.92 → 3.38 before). The image-cache share was not
+  isolated from the retained-node share, so the residual rise is not claimed as
+  fixed or as a leak.
+- This file claimed 81 pages during the audit; it now matches the build: 141.
