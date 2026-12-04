@@ -1,19 +1,12 @@
-import { useEffect } from 'react';
 import AppShell from './AppShell';
 import { useRoute } from './lib/router';
 
 export default function App() {
   const route = useRoute();
 
-  useEffect(() => {
-    if (route.name === 'home' && !window.location.hash) return;
-    if (window.location.hash) return;
-    const root = document.documentElement;
-    const previous = root.style.scrollBehavior;
-    root.style.scrollBehavior = 'auto';
-    window.scrollTo(0, 0);
-    root.style.scrollBehavior = previous;
-  }, [route]);
-
+  // Scrolling belongs to AppShell: it starts a new page at the top, lands on
+  // an anchor, and keeps the reader's place when only the language changes.
+  // A second effect here scrolled to the top on every route change, including
+  // a language switch on an inner page.
   return <AppShell route={route} />;
 }
