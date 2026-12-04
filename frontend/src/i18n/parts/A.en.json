@@ -30,19 +30,7 @@
       "placeholder": "Discipline, event, section…",
       "hint": "Search sections, disciplines and events.",
       "resultsLabel": "Results",
-      "noResults": "No match. Try another word.",
-      "sections": "Sections",
-      "disciplines": "Disciplines",
-      "events": "Events"
-    },
-    "hero": {
-      "eyebrow": "Nuit de l'Info · Student project",
-      "title": "Prends tes ailes",
-      "lead": "Twenty-four hours to imagine, build and launch an idea. Our team is taking on the challenge with a site that is lightweight, accessible and made entirely from scratch.",
-      "fact1": "24 hours to create",
-      "fact2": "3 languages, Arabic included",
-      "fact3": "No brand artwork reused",
-      "cta": "About this project"
+      "noResults": "No match. Try another word."
     },
     "footer": {
       "disclaimer": "Unofficial student project, not affiliated with Red Bull",
@@ -51,8 +39,6 @@
       "noticeTitle": "Unofficial student project",
       "notice": "This site is an independent student entry for the Nuit de l'Info challenge. It is not affiliated with, endorsed by or sponsored by Red Bull or the event's organisers and partners. All artwork and copy are original: no third-party logos, photographs or typefaces are used.",
       "madeBy": "Designed and coded by a student team during the challenge.",
-      "linksLabel": "Site links",
-      "disclaimer": "Unofficial student project, not affiliated with Red Bull",
       "year": "Nuit de l'Info · 2026",
       "backToTop": "Back to top"
     }

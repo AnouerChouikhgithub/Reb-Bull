@@ -198,40 +198,6 @@
         "q2": "Are there seats?",
         "a2": "Bleachers run along the long side, with the pit area behind glass."
       }
-    },
-    "stories": {
-      "ridge-reading": {
-        "title": "Reading a valley before launch",
-        "excerpt": "Three wind signs to check before you clip in, from the flag to the water."
-      },
-      "pack-light": {
-        "title": "Packing a wing in a crosswind",
-        "excerpt": "A calmer, faster fold for days when the grass will not stay still."
-      },
-      "night-lines": {
-        "title": "Night lines over the dunes",
-        "excerpt": "What it takes to light a four-kilometre course without a single dark gate."
-      },
-      "fair-judging": {
-        "title": "Judging a sequence fairly",
-        "excerpt": "How three judges score the same figure and still disagree."
-      },
-      "calm-box": {
-        "title": "The calm before the box",
-        "excerpt": "A pilot's minute-by-minute routine before the first figure."
-      },
-      "canopy-first": {
-        "title": "Your first canopy briefing",
-        "excerpt": "The five calls that keep a busy landing area calm."
-      },
-      "thermals": {
-        "title": "Thermals without instruments",
-        "excerpt": "Reading dust, birds and the shape of a cloud."
-      },
-      "gate-tuning": {
-        "title": "Tuning a quad for tight gates",
-        "excerpt": "Small changes to rates that make a 180 feel like a 90."
-      }
     }
   }
 }

@@ -191,10 +191,6 @@ export function athleteIntroKey(athlete) {
     : `${athlete.copy}.intro`;
 }
 
-export function athletePortraitAltKey() {
-  return 'sprintG.athletePortraitAlt';
-}
-
 export function athleteBaseKey(athlete) {
   return athlete.copy.startsWith('home.athletes')
     ? `${athlete.copy}.country`

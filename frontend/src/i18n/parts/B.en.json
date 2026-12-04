@@ -5,7 +5,6 @@
     "intro": "Six aerial disciplines, from a first tandem flight to judged aerobatics. Filter by level to find a starting point.",
     "filterLabel": "Filter by level",
     "openDetails": "Open details for",
-    "noResults": "No disciplines match this level.",
     "levels": {
       "all": "All",
       "advanced": "Advanced",

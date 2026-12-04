@@ -5,7 +5,6 @@
     "intro": "Six disciplines aériennes, du premier vol en tandem à l'acrobatie jugée. Filtrez par niveau pour trouver un point de départ.",
     "filterLabel": "Filtrer par niveau",
     "openDetails": "Ouvrir le détail de",
-    "noResults": "Aucune discipline ne correspond à ce niveau.",
     "levels": {
       "all": "Tous",
       "advanced": "Avancé",

@@ -1,17 +1,12 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { readStorage, writeStorage } from '../utils/storage';
-import { STORAGE_KEYS, LEGACY_STORAGE_KEYS, THEMES, DEFAULT_THEME } from '../constants/theme';
+import { writeStorage } from '../utils/storage';
+import { STORAGE_KEYS, THEMES, DEFAULT_THEME } from '../constants/theme';
 
 const ThemeContext = createContext(null);
 
 const getInitialTheme = () => {
   if (typeof document === 'undefined') return DEFAULT_THEME;
   const theme = document.documentElement.dataset.theme === THEMES.light ? THEMES.light : DEFAULT_THEME;
-  // One-time migration from the portfolio-era key.
-  const legacy = readStorage(LEGACY_STORAGE_KEYS.theme);
-  if (legacy && !readStorage(STORAGE_KEYS.theme)) {
-    writeStorage(STORAGE_KEYS.theme, theme);
-  }
   return theme;
 };
 

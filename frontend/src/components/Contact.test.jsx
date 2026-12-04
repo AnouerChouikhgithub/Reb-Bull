@@ -19,10 +19,10 @@ function renderContact() {
 
 function fillValidForm() {
   fireEvent.change(screen.getByLabelText(/^name/i), {
-    target: { value: 'Anouer Chouikh' },
+    target: { value: 'Alex Martin' },
   });
   fireEvent.change(screen.getByLabelText(/^email/i), {
-    target: { value: 'anouer@example.com' },
+    target: { value: 'alex@example.com' },
   });
   fireEvent.change(screen.getByLabelText(/^category/i), {
     target: { value: 'field-notes' },
@@ -77,7 +77,7 @@ describe('Contact', () => {
     expect(email).toHaveAttribute('aria-invalid', 'true');
     expect(screen.getByText('Valid email must contain an "@" and a domain.')).toBeInTheDocument();
 
-    fireEvent.change(email, { target: { value: 'anouer@example.com' } });
+    fireEvent.change(email, { target: { value: 'alex@example.com' } });
     expect(email).toHaveAttribute('aria-invalid', 'false');
     expect(screen.queryByText('Valid email must contain an "@" and a domain.')).not.toBeInTheDocument();
   });
@@ -94,8 +94,8 @@ describe('Contact', () => {
     expect(document.activeElement).toBe(status);
     expect(sendContact).toHaveBeenCalledWith(
       expect.objectContaining({
-        from_name: 'Anouer Chouikh',
-        from_email: 'anouer@example.com',
+        from_name: 'Alex Martin',
+        from_email: 'alex@example.com',
         category: 'field-notes',
         subject: 'A question about the project',
       }),

@@ -1,11 +1,9 @@
 {
   "sprintF": {
     "nav": {
-      "home": "Accueil",
       "stories": "Carnets",
       "athletes": "Athlètes",
-      "search": "Recherche",
-      "contact": "Contact"
+      "search": "Recherche"
     },
     "common": {
       "minutes": "min de lecture",
@@ -41,7 +39,6 @@
       "unofficialLabel": "Projet étudiant non officiel — non affilié à Red Bull.",
       "unofficialBody": "Votre message est adressé à l'équipe étudiante derrière ce site. Il n'est jamais envoyé à Red Bull, à un organisateur d'événement ou à un partenaire.",
       "chooserLabel": "Quel est le sujet de votre message ?",
-      "chooserHint": "Choisissez un thème pour filtrer les réponses courtes. Le formulaire reprend ce choix, que vous pouvez modifier.",
       "clearChoice": "Afficher tous les thèmes",
       "faqTitle": "Réponses courtes",
       "faqIntro": "Deux réponses par thème. Choisissez un thème ci-dessus pour les réduire.",
@@ -181,8 +178,6 @@
       "intro": "Des histoires et des visages de ce terrain fictif. L'index est un petit fichier statique, chargé uniquement à l'ouverture de cette page.",
       "label": "Rechercher par mot-clé",
       "placeholder": "dunes, vol plané, nuit…",
-      "loading": "Chargement de l'index…",
-      "error": "L'index n'a pas pu être chargé. Vérifiez votre connexion et réessayez.",
       "queryEcho": "Résultats pour",
       "countOne": "1 résultat",
       "countMany": "résultats",

@@ -198,40 +198,6 @@
         "q2": "Y a-t-il des places assises ?",
         "a2": "Des gradins longent le grand côté, avec la zone des stands derrière une vitre."
       }
-    },
-    "stories": {
-      "ridge-reading": {
-        "title": "Lire une vallée avant le décollage",
-        "excerpt": "Trois signes de vent à vérifier avant de s'attacher, du drapeau à l'eau."
-      },
-      "pack-light": {
-        "title": "Plier une aile dans le travers",
-        "excerpt": "Un pliage plus calme et plus rapide pour les jours où l'herbe ne tient pas en place."
-      },
-      "night-lines": {
-        "title": "Lignes de nuit au-dessus des dunes",
-        "excerpt": "Ce qu'il faut pour éclairer un parcours de quatre kilomètres sans une seule porte sombre."
-      },
-      "fair-judging": {
-        "title": "Juger un enchaînement équitablement",
-        "excerpt": "Comment trois juges notent la même figure et ne sont toujours pas d'accord."
-      },
-      "calm-box": {
-        "title": "Le calme avant le box",
-        "excerpt": "La routine minute par minute d'un pilote avant la première figure."
-      },
-      "canopy-first": {
-        "title": "Votre premier briefing sous voile",
-        "excerpt": "Les cinq annonces qui gardent une zone d'atterrissage chargée calme."
-      },
-      "thermals": {
-        "title": "Les pompes sans instruments",
-        "excerpt": "Lire la poussière, les oiseaux et la forme d'un nuage."
-      },
-      "gate-tuning": {
-        "title": "Régler un quad pour des portes serrées",
-        "excerpt": "De petits réglages de rates qui font ressembler un 180 à un 90."
-      }
     }
   }
 }

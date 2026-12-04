@@ -3,8 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { useFormValidation } from './useFormValidation';
 
 const valid = {
-  name: 'Anouer Chouikh',
-  email: 'anouer@example.com',
+  name: 'Alex Martin',
+  email: 'alex@example.com',
   category: 'field-notes',
   subject: 'A question about the project',
   message: 'Hello, I would like to discuss a robotics project.',
@@ -25,7 +25,7 @@ describe('useFormValidation', () => {
     const { result } = renderHook(() => useFormValidation());
     act(() => {
       result.current.validate({
-        name: 'Anouer123',
+        name: 'Alex123',
         email: 'invalid',
         category: 'unknown',
         subject: 'ab',

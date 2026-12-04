@@ -24,18 +24,18 @@ describe('language routes', () => {
   });
 
   it('builds a canonical URL while preserving unrelated query and hash', () => {
-    expect(buildLanguageUrl('fr', { search: '?lang=en&ref=cv', hash: '#projects' }))
-      .toBe('/fr/?ref=cv#projects');
+    expect(buildLanguageUrl('fr', { search: '?lang=en&ref=mail', hash: '#projects' }))
+      .toBe('/fr/?ref=mail#projects');
   });
 
   it('redirects a legacy query language to its path', () => {
     expect(resolveRouteLanguage({
       pathname: '/',
-      search: '?lang=ar&ref=cv',
+      search: '?lang=ar&ref=mail',
       hash: '#contact',
     })).toEqual({
       language: 'ar',
-      redirect: '/ar/?ref=cv#contact',
+      redirect: '/ar/?ref=mail#contact',
     });
   });
 

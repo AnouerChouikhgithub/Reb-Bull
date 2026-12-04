@@ -13,7 +13,6 @@ export default [
       'public/**',
       'coverage/**',
       'docs/screenshots/**',
-      'npm-audit.json',
     ],
   },
   js.configs.recommended,
