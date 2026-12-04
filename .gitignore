@@ -2,8 +2,8 @@
 _source/
 assets/
 scrape/
-scripts/
-docs/
+/scripts/
+/docs/
 gallery.html
 .freebuff/
 node_modules/
