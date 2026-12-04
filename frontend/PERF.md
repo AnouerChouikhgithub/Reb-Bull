@@ -37,7 +37,7 @@ npm run preview      # then open the printed loopback URL
 
 | # | Technique | Where | Why it helps | Measured effect |
 | --- | --- | --- | --- | --- |
-| 1 | Detail dialog is `React.lazy` + `Suspense` | `src/sprints/B/index.jsx`, `src/sprints/D/index.jsx`, `src/components/DetailView.jsx` | The dialog code is not part of the first load; it is fetched only when a card is opened. | |
+| 1 | Secondary pages are `React.lazy` + `Suspense` | `src/AppShell.jsx` | Story, athlete, search, contact and privacy code are not part of the first load; each is fetched when its route opens. | |
 | 2 | One React root, no animation or state library | `src/main.jsx` | Keeps the dependency graph limited to React, React DOM and the icon set already in `package.json`. | |
 | 3 | Sections render from small data modules, not generated markup | `src/data/disciplines.js`, `src/data/events.js` | Stable ids and arrays keep the components declarative and let the bundler drop unused branches. | |
 | 4 | Locale dictionaries are split per sprint and merged once | `src/i18n/parts/*.json`, `src/i18n/I18nProvider.jsx` | Copy is data, so no translation strings are hard-coded inside components. Trade-off: the eager `import.meta.glob` bundles all three locales — measure whether that is worth splitting. | |
@@ -52,7 +52,7 @@ npm run preview      # then open the printed loopback URL
 | 8 | Neighbouring slides are pre-warmed at the same 1280 px width, then dropped | `src/sprints/C/PhotoGallery.jsx` | Nav arrows feel instant without loading larger files than the stage shows. | |
 | 9 | Thumbnails use `loading="lazy"` and `decoding="async"` | `src/sprints/C/PhotoGallery.jsx` | The 320 px rail stays off the critical path. | |
 | 10 | Assets imported with `?no-inline` | `src/sprints/C/galleryImages.js` | WebP files are emitted as files instead of being inlined into the JavaScript bundle. | |
-| 11 | No third-party image, font or script request | `src/styles/tokens.css`, `index.html` | No CDN, no web font download, no analytics or tag manager on the page. | |
+| 11 | No third-party image, font or script request | `src/styles/fonts.css`, `index.html` | No CDN, no third-party font download (both faces are self-hosted), no analytics or tag manager on the page. | |
 
 ### CSS
 
@@ -61,8 +61,8 @@ npm run preview      # then open the printed loopback URL
 | 12 | Design tokens and one cascade, `@import`s inlined at build time | `src/styles/index.css` | One stylesheet request, one parse; no runtime style injection. | |
 | 13 | Section styles live next to their section | `src/sprints/A/design-system.css`, `src/sprints/B/disciplines.css`, `src/sprints/C/gallery.css`, `src/sprints/D/events.css` | Keeps each sprint's CSS reviewable and avoids dead selectors from a single global file. | |
 | 14 | Logical properties (`margin-block`, `padding-inline`, `text-align: start`) | section stylesheets | Arabic RTL needs no second stylesheet, so only one CSS bundle ships. | |
-| 15 | Transitions list explicit properties, never `transition: all` | `src/styles/tokens.css` | Avoids accidental layout/paint work on unrelated properties. | |
-| 16 | `prefers-reduced-motion` disables animation and transitions | `src/styles/tokens.css`, section stylesheets | Cheaper paint path for visitors who ask for less motion. | |
+| 15 | Transitions list explicit properties, never `transition: all` | `src/styles/base.css`, `src/sprints/A/design-system.css` | Avoids accidental layout/paint work on unrelated properties. | |
+| 16 | `prefers-reduced-motion` disables animation and transitions | `src/styles/base.css`, `src/sprints/A/design-system.css` | Cheaper paint path for visitors who ask for less motion. | |
 
 ### Rendering and interaction
 
@@ -99,8 +99,10 @@ Fill one row per run. Leave "Measured" empty until it comes from a real run.
 
 ## Known limits and things to measure before claiming a win
 
-- Rendering is client-side only: the first paint waits for the JavaScript
-  bundle. There is no prerender step in `npm run build`.
+- Every route is prerendered to static HTML (81 pages) so the first paint
+  carries real markup, but the browser still renders the tree again with
+  `createRoot` before it is interactive; hydration is the first item in
+  `docs/ROADMAP.md`.
 - All three locale dictionaries are bundled because the i18n parts use an eager
   glob. Splitting them per route is a candidate optimisation, not an
   implemented one.

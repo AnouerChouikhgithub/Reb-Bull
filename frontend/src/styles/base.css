@@ -1,0 +1,156 @@
+/* Base layer — reset, document defaults and shared primitives.
+   These rules used to live in the legacy tokens, typography and utilities
+   slices from the portfolio build. Only the parts the editorial site still
+   uses are kept here; sprint A's design-system.css is imported last and
+   still has the final say on tokens, chrome and components. */
+
+/* ── Reset ─────────────────────────────────────────────────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+  scroll-padding-top: var(--scroll-offset);
+}
+
+body {
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* One scroll offset for every anchored section; design-system.css keeps the
+   same value through --scroll-offset. */
+section,
+#events,
+#disciplines,
+#gallery,
+#contact {
+  scroll-margin-top: var(--scroll-offset);
+}
+
+/* ── Theme reveal ─────────────────────────────────────────────
+   View Transitions API: the new palette is uncovered with a circular
+   clip-path expanding from the toggle button (--theme-reveal-x/y are set by
+   src/theme/ThemeProvider.jsx). Without support, or under reduced motion,
+   the explicit colour transitions on body and cards take over. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-old(root) {
+    z-index: 1;
+  }
+
+  ::view-transition-new(root) {
+    z-index: 2;
+    animation: themeReveal 320ms var(--ease-out) both;
+    clip-path: circle(0 at var(--theme-reveal-x, 90%) var(--theme-reveal-y, 40px));
+  }
+
+  @keyframes themeReveal {
+    to {
+      clip-path: circle(150vmax at var(--theme-reveal-x, 90%) var(--theme-reveal-y, 40px));
+    }
+  }
+}
+
+/* ── Typography defaults ───────────────────────────────────── */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  line-height: 1.2;
+  font-weight: 700;
+  font-family: var(--font-display);
+  font-feature-settings: 'ss01' 1, 'tnum' 1;
+}
+
+h1 {
+  font-size: var(--text-h1);
+}
+
+h2 {
+  font-size: var(--text-h2);
+}
+
+h3 {
+  font-size: var(--text-h3);
+}
+
+p {
+  line-height: 1.7;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color var(--transition);
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* Inputs keep their own focus ring (border + box-shadow) — no double outline. */
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+}
+
+/* ── Shared primitives ─────────────────────────────────────── */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* <picture> wrappers (ResponsiveImage) must not create a layout box —
+   children behave exactly as if the <img> were unwrapped. */
+picture {
+  display: contents;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  user-select: none;
+}
+
+/* Programmatic focus lands on <main> after the skip link is activated. */
+main:focus {
+  outline: none;
+}
+
+/* ── Reduced motion: a global safety net ───────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
