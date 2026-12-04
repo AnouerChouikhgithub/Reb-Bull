@@ -1,17 +1,21 @@
 # Performance notes — Prends tes ailes
 
 This file records the techniques the entry relies on and the fields where the
-measurements go. **Every measurement field is intentionally empty**: no number
-here is estimated or invented. Fill them in from a real run on your machine and
-state the machine, browser and build commit next to them.
+measurements go. Every number below comes from a real run; nothing is estimated.
+
+Measured 2026-12-04 on commit `a7aa87d`, Windows 11 Pro 10.0.26300, Intel Core
+i5-11300H, 8 GB RAM, Chrome 158.0.8127.108, production build served by
+`npm run preview` on 127.0.0.1:4173. MiB = 1024² B. Method and full tables:
+`AUDIT.md` §2 and §1.
 
 ## Budget
 
 | Item | Limit | Target | Measured |
 | --- | --- | --- | ---: |
-| Peak process memory while browsing the site | ≤ 300 MB | < 150 MB | |
-| Page JavaScript, transferred (gzip) | | | |
-| Page CSS, transferred (gzip) | | | |
+| Peak process memory while browsing the site | ≤ 300 MB | < 150 MB | 58.9 MiB page renderer private (peak, 5 runs); 484.9 MiB for all Chrome processes private (a blank tab already uses 265–275 MiB) |
+| Page JavaScript, transferred (gzip) | | | 100 557 B |
+| Page CSS, transferred (gzip) | | | 12 173 B |
+| First load of `/fr/`, all requests | | | 20 requests, 518 169 B on the wire (cache disabled) |
 
 ## How to fill the measurement fields
 
@@ -37,19 +41,19 @@ npm run preview      # then open the printed loopback URL
 
 | # | Technique | Where | Why it helps | Measured effect |
 | --- | --- | --- | --- | --- |
-| 1 | Secondary pages are `React.lazy` + `Suspense` | `src/AppShell.jsx` | Story, athlete, search, contact and privacy code are not part of the first load; each is fetched when its route opens. | |
+| 1 | Secondary pages are `React.lazy` + `Suspense` | `src/AppShell.jsx` | Story, athlete, search, contact and privacy code are not part of the first load; each is fetched when its route opens. | Five separate chunks, 24 453 B raw / 8 254 B gzip in total, absent from the 20-request first load |
 | 2 | One React root, no animation or state library | `src/main.jsx` | Keeps the dependency graph limited to React, React DOM and the icon set already in `package.json`. | |
 | 3 | Sections render from small data modules, not generated markup | `src/data/disciplines.js`, `src/data/events.js` | Stable ids and arrays keep the components declarative and let the bundler drop unused branches. | |
-| 4 | Locale dictionaries are split per sprint and merged once | `src/i18n/parts/*.json`, `src/i18n/I18nProvider.jsx` | Copy is data, so no translation strings are hard-coded inside components. Trade-off: the eager `import.meta.glob` bundles all three locales — measure whether that is worth splitting. | |
+| 4 | Locale dictionaries are split per sprint and merged once | `src/i18n/parts/*.json`, `src/i18n/I18nProvider.jsx` | Copy is data, so no translation strings are hard-coded inside components. Trade-off: the eager `import.meta.glob` bundles all three locales — measure whether that is worth splitting. | The eager glob ships all three locales: the main chunk is 311 341 B raw and contains 14 756 Arabic characters (see `AUDIT.md` §5.3) |
 | 5 | Built-in `Intl` date formatting | `src/sprints/D/index.jsx` | No date library; dates follow the active locale. | |
 
 ### Images and media
 
 | # | Technique | Where | Why it helps | Measured effect |
 | --- | --- | --- | --- | --- |
-| 6 | Every gallery scene ships exactly two widths, 320 px and 1280 px, as WebP | `src/sprints/C/images/`, `CREDITS.md` | No full-resolution originals are downloaded or published. | |
+| 6 | Every gallery scene ships exactly two widths, 320 px and 1280 px, as WebP | `src/sprints/C/images/`, `CREDITS.md` | No full-resolution originals are downloaded or published. | 12 files, 665 885 B for the whole image set; the two widest slides are 119 422 B and 118 506 B |
 | 7 | Only the displayed slide is mounted at 1280 px | `src/sprints/C/PhotoGallery.jsx` | The page never holds six full-size bitmaps at once. | |
-| 8 | Neighbouring slides are pre-warmed at the same 1280 px width, then dropped | `src/sprints/C/PhotoGallery.jsx` | Nav arrows feel instant without loading larger files than the stage shows. | |
+| 8 | Neighbouring slides are pre-warmed at the same 1280 px width, then dropped | `src/sprints/C/PhotoGallery.jsx` | Nav arrows feel instant without loading larger files than the stage shows. | Costs 206 384 B on the first load of `/fr/` (current + 2 neighbours, 54 % of the 379 126 image bytes) because the preload starts before the gallery is visible |
 | 9 | Thumbnails use `loading="lazy"` and `decoding="async"` | `src/sprints/C/PhotoGallery.jsx` | The 320 px rail stays off the critical path. | |
 | 10 | Assets imported with `?no-inline` | `src/sprints/C/galleryImages.js` | WebP files are emitted as files instead of being inlined into the JavaScript bundle. | |
 | 11 | No third-party image, font or script request | `src/styles/fonts.css`, `index.html` | No CDN, no third-party font download (both faces are self-hosted), no analytics or tag manager on the page. | |
@@ -88,18 +92,18 @@ Fill one row per run. Leave "Measured" empty until it comes from a real run.
 
 | Date | Commit | Machine / browser | Metric | Method | Measured |
 | --- | --- | --- | --- | --- | ---: |
-| | | | Initial JS transferred (gzip) | build output | |
-| | | | Initial CSS transferred (gzip) | build output | |
-| | | | Gallery images, first slide only | DevTools network | |
-| | | | Heap at rest | DevTools memory | |
-| | | | Heap peak, all slides visited | DevTools memory | |
-| | | | LCP | Lighthouse mobile | |
-| | | | INP | Lighthouse / field data | |
-| | | | CLS | Lighthouse mobile | |
+| 2026-12-04 | `a7aa87d` | i5-11300H / Chrome 158.0.8127.108 | Initial JS transferred (gzip) | build output + CDP network, cache disabled | 100 557 B |
+| 2026-12-04 | `a7aa87d` | i5-11300H / Chrome 158.0.8127.108 | Initial CSS transferred (gzip) | build output + CDP network, cache disabled | 12 173 B |
+| 2026-12-04 | `a7aa87d` | i5-11300H / Chrome 158.0.8127.108 | Gallery images, first slide only | CDP network, cache disabled | 206 384 B (3 × 1280 px images) |
+| 2026-12-04 | `a7aa87d` | i5-11300H / Chrome 158.0.8127.108 | Heap at rest | CDP heap after forced GC, 5 runs | 1.92 MiB |
+| 2026-12-04 | `a7aa87d` | i5-11300H / Chrome 158.0.8127.108 | Heap peak, all slides visited | CDP heap after forced GC, 5 runs | 2.16 MiB |
+| — | — | — | LCP | Lighthouse mobile | not measured (Lighthouse not installed) |
+| — | — | — | INP | Lighthouse / field data | not measured |
+| — | — | — | CLS | Lighthouse mobile | not measured |
 
 ## Known limits and things to measure before claiming a win
 
-- Every route is prerendered to static HTML (81 pages) so the first paint
+- Every route is prerendered to static HTML (141 pages) so the first paint
   carries real markup, but the browser still renders the tree again with
   `createRoot` before it is interactive; hydration is the first item in
   `docs/ROADMAP.md`.
@@ -109,4 +113,12 @@ Fill one row per run. Leave "Measured" empty until it comes from a real run.
 - The gallery preloads two 1280 px neighbours; that is a deliberate
   latency/bandwidth trade-off and should be checked against the memory budget.
 - No performance claim in this project should be made from the build output
-  alone: measure the running page.
+alone: measure the running page.
+- The 300 MB budget only means something per tab. Measured: the page renderer
+  peaks at 58.9 MiB private, while the whole Chrome instance peaks at 484.9 MiB
+  private and a blank tab already uses 265–275 MiB. Always name the metric.
+- Repeated browsing is not proven stable: 20 cycles of scroll → gallery → video
+  → filters → pages → language/theme raised renderer private memory from 62.0
+  to 107.1 MiB while the JS heap stayed flat (2.84 → 3.38 MiB) and the live DOM
+  returned to 358 nodes. A heap snapshot comparison is still needed; see
+  `AUDIT.md` §2.
