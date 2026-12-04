@@ -12,18 +12,22 @@ export default function VideoModal({ video, onClose }) {
   const { t } = useI18n();
   const base = `home.videos.${video.id}`;
   const playerRef = useRef(null);
+  const trackRef = useRef(null);
 
   // Blink keeps a text track's owner alive through its track registry, so a
   // closed dialog would otherwise retain the video element and the whole
-  // modal subtree (AUDIT.md, investigation 6). Detaching the track before the
-  // portal is removed releases it; captions stay attached for the whole time
-  // the dialog is open.
+  // modal subtree (AUDIT.md, investigation 6). The track is detached in the
+  // cleanup and put back if the effect runs a second time, so captions survive
+  // Strict Mode's mount → cleanup → mount and stay attached while it is open.
   useEffect(() => {
-    // Captured at mount: React clears the ref before the unmount cleanup.
     const player = playerRef.current;
     if (!player) return undefined;
+    const track = player.querySelector('track') ?? trackRef.current;
+    if (track && !track.isConnected) player.appendChild(track);
     return () => {
-      player.querySelectorAll('track').forEach((track) => track.remove());
+      if (!track) return;
+      trackRef.current = track;
+      track.remove();
     };
   }, []);
 

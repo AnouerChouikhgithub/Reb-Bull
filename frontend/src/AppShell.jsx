@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useMemo } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef } from 'react';
 import { useI18n } from './i18n/I18nProvider';
 import SprintB from './components/SprintB';
 import SprintC from './components/SprintC';
@@ -67,6 +67,7 @@ export function RouteContent({ route, pages }) {
 
 export default function AppShell({ route, pages = LAZY_PAGES, eager = false }) {
   const { t } = useI18n();
+  const lastPage = useRef(null);
 
   const data = useMemo(() => {
     if (route.name === 'story') {
@@ -83,9 +84,14 @@ export default function AppShell({ route, pages = LAZY_PAGES, eager = false }) {
     applyMeta(routeMeta(route, t, data));
   }, [route, t, data]);
 
-  // A page starts at the top; an anchor link lands on its section.
+  // A page starts at the top; an anchor link lands on its section. A language
+  // switch keeps the same page, so it keeps the reader's place too.
   useEffect(() => {
     const hash = window.location.hash;
+    const key = [route.name, route.slug, route.eventId, route.tab, hash].join('|');
+    const lastRoute = lastPage.current;
+    lastPage.current = { key, language: route.language };
+    if (lastRoute && lastRoute.key === key && lastRoute.language !== route.language) return;
     scrollToHash(hash, { smooth: hash !== '' });
   }, [route]);
 

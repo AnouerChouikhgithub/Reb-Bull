@@ -60,7 +60,7 @@ npm run preview      # then open the printed loopback URL
 | 6 | Every gallery scene ships exactly two widths, 320 px and 1280 px, as WebP | `src/sprints/C/images/`, `CREDITS.md` | No full-resolution originals are downloaded or published. | 12 files, 665 885 B for the whole image set; the two widest slides are 119 422 B and 118 506 B |
 | 7 | No 1280 px gallery image is requested before the gallery is near the viewport | `src/sprints/C/PhotoGallery.jsx` | The page never holds six full-size bitmaps at once and never spends those bytes on a page the visitor may not reach. | 3 → 0 1280 px gallery requests on the first load of `/fr/` (AUDIT.md §9) |
 | 8 | Neighbouring slides are pre-warmed at the same 1280 px width, then dropped, once the gallery is near | `src/sprints/C/PhotoGallery.jsx` | Nav arrows feel instant without loading larger files than the stage shows, and nothing is pre-warmed on a page where the gallery is never reached. | Before the fix it cost 206 384 B on the first load of `/fr/` (current + 2 neighbours, 54 % of the image bytes); after the fix that warm-up is gone from the first load |
-| 9 | The prerendered stage photo and every thumbnail are 320 px, `loading="lazy"`, `decoding="async"`; the 1280 px slide replaces the stage photo only when the gallery is near | `src/sprints/C/PhotoGallery.jsx` | The 1280 px rail stays off the critical path, and a no-JavaScript reader still gets a real photo. | First load of `/fr/`: 3 × 1280 px gallery images → 0 (AUDIT.md §9) |
+| 9 | The prerendered stage photo and every thumbnail are 320 px, `loading="lazy"`, `decoding="async"`; the 1280 px slide replaces the stage photo only when the gallery is near | `src/sprints/C/PhotoGallery.jsx` | The 320 px rail stays off the critical path, and a no-JavaScript reader still gets a real photo. | First load of `/fr/`: 3 × 1280 px gallery images → 0 (AUDIT.md §9) |
 | 10 | Assets imported with `?no-inline` | `src/sprints/C/galleryImages.js` | WebP files are emitted as files instead of being inlined into the JavaScript bundle. | |
 | 11 | No third-party image, font or script request | `src/styles/fonts.css`, `index.html` | No CDN, no third-party font download (both faces are self-hosted), no analytics or tag manager on the page. | |
 
@@ -128,9 +128,13 @@ Fill one row per run. Leave "Measured" empty until it comes from a real run.
   latency/bandwidth trade-off and should be checked against the memory budget.
 - No performance claim in this project should be made from the build output
 alone: measure the running page.
-- The 300 MB budget only means something per tab. Measured: the page renderer
-  peaks at 58.9 MiB private, while the whole Chrome instance peaks at 484.9 MiB
-  private and a blank tab already uses 265–275 MiB. Always name the metric.
+- The 300 MB budget is only ever a per-tab claim, and each metric is reported on
+  its own. Page renderer, private: peak 58.6 MiB (desktop) and 55.4 MiB (mobile),
+  the tab figure the budget is judged on.
+- All Chrome processes summed, private: peak 463.3 MiB (desktop) and 395.4 MiB
+  (mobile). That is a whole-browser total, a different measurement that is never
+  compared with the tab figure; it does not meet 300 MB. A blank tab's own
+  renderer is 45.8–49.0 MiB private. Always name the metric.
 - Repeated browsing was not stable before the fixes: 20 cycles of scroll → gallery
   → video → filters → pages → language/theme raised the listener count from 338 to
   851 and DOM nodes from 669 to 4023, and a 60-cycle run reached 1931 listeners

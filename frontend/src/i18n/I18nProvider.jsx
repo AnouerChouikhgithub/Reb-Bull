@@ -16,6 +16,7 @@ import {
   languageFromSearch,
   resolveRouteLanguage,
 } from './languageRoutes';
+import { navigate } from '../lib/router';
 
 const dictionaries = { en, fr, ar };
 
@@ -88,12 +89,12 @@ export function I18nProvider({ children, initialLanguage }) {
   // displayed language stay in step, and the back/forward buttons work.
   const setLanguage = useCallback((nextLanguage) => {
     if (!isSupportedLanguage(nextLanguage)) return;
-    const { search, hash } = window.location;
-    const target = buildLanguageUrl(nextLanguage, { search, hash });
-    const current = window.location.pathname + search + hash;
-    if (target !== current) {
-      window.history.pushState({ language: nextLanguage }, '', target);
-    }
+    const { pathname, search, hash } = window.location;
+    const target = buildLanguageUrl(nextLanguage, { pathname, search, hash });
+    // navigate() pushes the URL and tells the route hook to re-read the path,
+    // so the header links, the canonical URL and the event tabs follow the
+    // address bar. The route name does not change, so the page stays mounted.
+    if (target !== pathname + search + hash) navigate(target);
     setLanguageState(nextLanguage);
   }, []);
 
