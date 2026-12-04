@@ -13,7 +13,7 @@ import PrivacyPage from './sprints/F/PrivacyPage';
 import { I18nProvider } from './i18n/I18nProvider';
 import { ThemeProvider } from './theme/ThemeProvider';
 import { STORIES, ATHLETES, getStory, getAthlete } from './data/editorial';
-import { EVENTS, findEvent } from './data/events';
+import { EVENTS, EVENT_TABS, findEvent } from './data/events';
 import { SUPPORTED_LANGUAGES } from './i18n/languageRoutes';
 import { routeMeta, metaHtml } from './lib/meta';
 import { routePath } from './lib/router';
@@ -44,7 +44,9 @@ export function prerenderRoutes() {
       routes.push({ name: 'athlete', language, slug: athlete.slug });
     }
     for (const event of EVENTS) {
-      routes.push({ name: 'event', language, eventId: event.id, tab: 'info' });
+      for (const tab of EVENT_TABS) {
+        routes.push({ name: 'event', language, eventId: event.id, tab });
+      }
     }
   }
   return routes;

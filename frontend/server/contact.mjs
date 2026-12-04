@@ -1,7 +1,7 @@
 import {
   VALIDATION,
   isContactCategory,
-} from "../../src/constants/formValidation.js";
+} from "../src/constants/formValidation.js";
 
 const JSON_HEADERS = {
   "Content-Type": "application/json",
@@ -30,8 +30,9 @@ const getHeaderOrigin = (req) => {
 };
 
 /**
- * Netlify sets x-forwarded-host/proto at its edge. ALLOWED_ORIGINS supports an
- * explicit custom origin (comma-separated) when a proxy changes those headers.
+ * The hosting edge sets x-forwarded-host/proto and terminates TLS. The request
+ * URL origin is trusted; ALLOWED_ORIGINS adds an explicit custom origin
+ * (comma-separated) when a proxy changes those headers.
  */
 function isAllowedOrigin(req, requestOrigin) {
   if (!requestOrigin || requestOrigin === "invalid") return false;

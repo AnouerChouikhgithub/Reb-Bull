@@ -11,8 +11,7 @@ dist/
 .env.*
 !.env.example
 
-# ── Netlify local state ────────────────────────────────────────
-.netlify/
+# ── Local tool state ───────────────────────────────────────────
 deno.lock
 
 # ── AI agent tooling (local only, not part of the site) ────────

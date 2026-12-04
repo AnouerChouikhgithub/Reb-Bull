@@ -41,7 +41,7 @@ function pageName(route, t) {
     case 'contact':
       return t('sprintF.contact.eyebrow');
     case 'privacy':
-      return t('sprintF.privacy.eyebrow');
+      return t('sprintG.privacy.eyebrow');
     case 'notFound':
       return t('sprintF.common.notFoundTitle');
     default:
@@ -73,13 +73,16 @@ export function routeMeta(route, t, data = {}) {
   };
 
   if (route.name === 'story' && data.story) {
-    title = `${t(`sprintF.stories.${data.story.slug}.title`)} — ${SITE_NAME}`;
-    description = clip(t(`sprintF.stories.${data.story.slug}.standfirst`));
+    // `copy` is the story's own i18n prefix: the four F stories and the two G
+    // stories live in different dictionaries, so never assume one of them.
+    const copy = data.story.copy;
+    title = `${t(`${copy}.title`)} — ${SITE_NAME}`;
+    description = clip(t(`${copy}.standfirst`));
     type = 'article';
     jsonLd = {
       '@context': 'https://schema.org',
       '@type': 'Article',
-      headline: t(`sprintF.stories.${data.story.slug}.title`),
+      headline: t(`${data.story.copy}.title`),
       description,
       datePublished: data.story.date,
       inLanguage: route.language,
@@ -106,7 +109,12 @@ export function routeMeta(route, t, data = {}) {
       url: site ? `${site}${path}` : path,
     };
   } else if (route.name === 'event' && data.event) {
-    title = `${t(`sprintD.events.${data.event.id}.title`)} — ${SITE_NAME}`;
+    const eventTitle = t(`sprintD.events.${data.event.id}.title`);
+    // The Rules and FAQ pages are prerendered too, so each tab names itself
+    // instead of repeating the Info page title.
+    title = route.tab && route.tab !== 'info'
+      ? `${t(`sprintD.eventPage.${route.tab}`)} — ${eventTitle} — ${SITE_NAME}`
+      : `${eventTitle} — ${SITE_NAME}`;
     description = clip(t(`sprintD.events.${data.event.id}.description`));
     type = 'article';
     jsonLd = {
@@ -134,8 +142,8 @@ export function routeMeta(route, t, data = {}) {
     title = `${t('sprintF.contact.title')} — ${SITE_NAME}`;
     description = clip(t('sprintF.contact.intro'));
   } else if (route.name === 'privacy') {
-    title = `${t('sprintF.privacy.title')} — ${SITE_NAME}`;
-    description = clip(t('sprintF.privacy.intro'));
+    title = `${t('sprintG.privacy.title')} — ${SITE_NAME}`;
+    description = clip(t('sprintG.privacy.intro'));
   } else if (route.name === 'notFound') {
     title = `${t('sprintF.common.notFoundTitle')} — ${SITE_NAME}`;
     description = clip(t('sprintF.common.notFoundBody'));

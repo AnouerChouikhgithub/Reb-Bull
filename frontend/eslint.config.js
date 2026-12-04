@@ -58,7 +58,7 @@ export default [
     },
   },
   {
-    files: ['scripts/**/*.mjs', 'netlify/**/*.mjs'],
+    files: ['scripts/**/*.mjs', 'server/**/*.mjs', 'api/**/*.mjs'],
     rules: {
       'no-console': 'off',
       'react-hooks/rules-of-hooks': 'off',

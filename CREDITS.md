@@ -2,8 +2,7 @@
 
 All images and video in this project are original to it: they were generated
 for this entry with an AI image model (Codebuff image generation), then
-resized and compressed locally. They carry no third-party photographs, logos,
-fonts or copied text. No asset is loaded from a third-party host at runtime.
+resized and compressed locally. They carry no third-party photographs, logos or copied text. No asset is loaded from a third-party host at runtime.
 
 Each scene is exported to WebP at the widths the layout actually needs. Full
 resolution originals are not kept in the repository or the build.
@@ -40,3 +39,14 @@ from which the home card widths are derived.
 
 No image is loaded from a third-party host at runtime; all files above are
 served from this repository.
+
+## Fonts (`frontend/public/fonts/`)
+
+| Family | Files | Licence |
+| --- | --- | --- |
+| Archivo Black | `archivo-black-latin.woff2` | SIL Open Font License 1.1 |
+| Cairo | `cairo-arabic-400.woff2`, `cairo-arabic-700.woff2` | SIL Open Font License 1.1 |
+
+Both families are self-hosted and subset for the glyphs the site needs, so no
+font is requested from a third-party host. The full licence text and both
+copyright notices are in `frontend/public/fonts/OFL.txt`.

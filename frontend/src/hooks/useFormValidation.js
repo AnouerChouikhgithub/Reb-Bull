@@ -3,7 +3,7 @@ import { VALIDATION, isContactCategory } from '../constants/formValidation'
 
 /**
  * Contact-form validation hook — mirrors the server-side rules in
- * netlify/functions/contact.mjs (keep both in sync via VALIDATION constants).
+ * server/contact.mjs (keep both in sync via VALIDATION constants).
  *
  * validate(values) → boolean, with errors stored as i18n keys.
  * validateField(field, values) → validates one field for inline feedback.

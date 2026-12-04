@@ -1,6 +1,6 @@
 /**
- * Contact-form validation rules shared by the browser and the Netlify
- * Function. The server always re-validates; these limits are not a security
+ * Contact-form validation rules shared by the browser and the contact
+ * function. The server always re-validates; these limits are not a security
  * boundary on their own.
  */
 
