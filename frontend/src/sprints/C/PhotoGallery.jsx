@@ -12,6 +12,12 @@ import './gallery.css';
 export default function PhotoGallery() {
   const { t } = useI18n();
   const [currentIndex, setCurrentIndex] = useState(0);
+  // Without IntersectionObserver (prerender, old browsers) the gallery warms
+  // its neighbours straight away, as before.
+  // Starts false on the server and in the browser alike, so the prerendered
+  // markup (a 320 px photo) hydrates without a mismatch. A browser without
+  // IntersectionObserver turns the full slide on from the effect below.
+  const [nearViewport, setNearViewport] = useState(false);
   const stageRef = useRef(null);
   const total = galleryImages.length;
   const current = galleryImages[currentIndex];
@@ -24,9 +30,37 @@ export default function PhotoGallery() {
     [total],
   );
 
-  // Warm the two neighbours at the same 1280 px size the stage uses. The
-  // original uploads are never part of the build, so nothing larger can load.
+  // The stage sits far below the fold, and a browser's own lazy threshold can
+  // still be several thousand pixels down. So the static markup shows the
+  // 320 px thumbnail (a real photo for no-JavaScript readers, already needed
+  // by the thumb rail) and the 1280 px slide is requested only once the
+  // gallery is 320 px from the viewport. width/height and the CSS aspect-ratio
+  // reserve the box, so swapping the source shifts nothing.
   useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') {
+      setNearViewport(true);
+      return undefined;
+    }
+    if (nearViewport) return undefined;
+    const stage = stageRef.current;
+    if (!stage) return undefined;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setNearViewport(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '320px 0px' },
+    );
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, [nearViewport]);
+
+  // Warm the two neighbours at the same 1280 px size the stage uses, once the
+  // gallery is close. The originals are never part of the build.
+  useEffect(() => {
+    if (!nearViewport) return undefined;
     const preloaded = [currentIndex - 1, currentIndex + 1].map((position) => {
       const image = new Image();
       image.decoding = 'async';
@@ -39,7 +73,7 @@ export default function PhotoGallery() {
         image.onerror = null;
       });
     };
-  }, [currentIndex, total]);
+  }, [currentIndex, total, nearViewport]);
 
   const handleKeyDown = (event) => {
     if (event.key === 'ArrowRight') {
@@ -81,10 +115,11 @@ export default function PhotoGallery() {
             <img
               key={current.id}
               className="gallery__image"
-              src={current.src}
+              src={nearViewport ? current.src : current.thumb}
               width={SLIDE_WIDTH}
               height={SLIDE_HEIGHT}
               alt={t(current.altKey)}
+              loading="lazy"
               decoding="async"
             />
             <figcaption className="gallery__caption" aria-live="polite">

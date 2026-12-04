@@ -11,6 +11,7 @@ function request(body, { method = 'POST', headers = {}, ip = `203.0.113.${++ipCo
     headers: {
       'content-type': 'application/json',
       origin: 'https://site.test',
+      'x-real-ip': ip,
       'x-nf-client-connection-ip': ip,
       ...headers,
     },
@@ -115,6 +116,46 @@ describe('contact function', () => {
     expect(limited.status).toBe(429);
     expect(limited.headers.get('retry-after')).toBe('600');
     expect(await limited.json()).toEqual({ error: 'Too many requests' });
+  });
+
+  it('cannot be bypassed by rotating x-nf-client-connection-ip', async () => {
+    const realIp = '198.51.100.201';
+    for (let i = 0; i < 5; i += 1) {
+      const response = await handler(request({ ...validBody, website: 'bot' }, {
+        headers: {
+          'x-real-ip': realIp,
+          'x-nf-client-connection-ip': `10.0.0.${i}`,
+        },
+      }));
+      expect(response.status).toBe(200);
+    }
+
+    const limited = await handler(request({ ...validBody, website: 'bot' }, {
+      headers: {
+        'x-real-ip': realIp,
+        'x-nf-client-connection-ip': '10.0.0.250',
+      },
+    }));
+    expect(limited.status).toBe(429);
+  });
+
+  it('keeps the bucket map bounded when no entry has expired', async () => {
+    const firstIp = '198.51.100.250';
+    for (let i = 0; i < 5; i += 1) {
+      const response = await handler(request({ ...validBody, website: 'bot' }, { ip: firstIp }));
+      expect(response.status).toBe(200);
+    }
+
+    // More distinct clients than the cap, all inside the window: a map that
+    // only drops expired entries would keep the first client forever.
+    for (let i = 0; i < 600; i += 1) {
+      await handler(request({ ...validBody, website: 'bot' }, {
+        ip: `10.${i >> 8}.${i % 256}.7`,
+      }));
+    }
+
+    const afterFlood = await handler(request({ ...validBody, website: 'bot' }, { ip: firstIp }));
+    expect(afterFlood.status).toBe(200);
   });
 
   it('returns JSON with no-store caching on errors', async () => {
